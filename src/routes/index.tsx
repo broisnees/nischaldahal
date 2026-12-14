@@ -1,9 +1,16 @@
+import {
+  Billiard01Icon,
+  FileAttachmentIcon,
+  GithubIcon,
+  NewTwitterIcon,
+} from "@hugeicons/core-free-icons";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { More, RowBody, rowClass, Section } from "~/components/list";
+import { Icon } from "~/components/icon";
+import { More, pill, RowBody, rowClass, Section } from "~/components/list";
+import { ProjectList } from "~/components/project-tile";
 import { listPosts } from "~/lib/posts.functions";
 import { jsonLd, PERSON, seo, WEBSITE } from "~/lib/seo";
-import { ProjectList } from "~/components/project-tile";
-import { FEATURED, formatDate, SETUP } from "~/lib/site";
+import { FEATURED, formatDate, PROJECTS, SETUP } from "~/lib/site";
 
 export const Route = createFileRoute("/")({
   loader: () => listPosts(),
@@ -19,42 +26,63 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
+/** Pool Clash, my online 8-ball game. */
+const POOL = "https://pool.ewiz.app";
+
+const LINKS = [
+  { label: "GitHub", href: "https://github.com/broisnees", icon: GithubIcon },
+  { label: "X", href: "https://x.com/broisnees", icon: NewTwitterIcon },
+  { label: "Resume", href: "/resume.pdf", icon: FileAttachmentIcon },
+];
+
 function Home() {
   const posts = Route.useLoaderData().slice(0, 5);
 
   return (
     <>
-      <h1 className="sr-only">Nischal Dahal</h1>
-      <div className="space-y-4 text-[1.0625rem]/[1.6] tracking-[-0.01em] text-pretty">
-        <p>
-          <strong className="font-[575] text-fg">
-            I’m an AI/ML-based full-stack engineer in Kathmandu.
-          </strong>{" "}
-          Platform-agnostic, allergic to bloat, and I pipe things into{" "}
-          <code className="code-inline">{"<(...)"}</code> for fun.
+      <header>
+        <img
+          src="/avatar.jpg"
+          alt=""
+          width={64}
+          height={64}
+          className="size-16 rounded-full outline-1 -outline-offset-1 outline-(--image-outline)"
+        />
+        <h1 className="display mt-6 text-[2rem]/[1.15] sm:text-[2.5rem]/[1.1]">
+          Nischal Dahal
+        </h1>
+        <p className="mt-2 text-lg/[1.5] tracking-[-0.01em] text-muted">
+          Full-stack engineer in Kathmandu.
         </p>
-        <p>
-          <strong className="font-[575] text-fg">By day</strong> I lead projects
-          at AITC International, across web, Flutter apps and infra.{" "}
-          <strong className="font-[575] text-fg">On the side</strong> I build my
-          own tools, like{" "}
+        <p className="mt-6 text-[1.0625rem]/[1.65] tracking-[-0.01em] text-pretty">
+          I lead projects at AITC International, across web, Flutter apps and
+          infra. On the side I build my own tools: desktop apps like{" "}
           <a href="https://stroke.click" className="link">
             Stroke
           </a>
-          , a fast desktop database client.
+          , developer tools, and skills for AI coding agents. Platform-agnostic
+          and allergic to bloat.
         </p>
-      </div>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {LINKS.map((link) => (
+            <a key={link.label} href={link.href} className={pill}>
+              <Icon icon={link.icon} size={14} className="text-muted" />
+              {link.label}
+            </a>
+          ))}
+          <Link to="/about" className={pill}>
+            More about me
+          </Link>
+          <a href={POOL} className={pill}>
+            <Icon icon={Billiard01Icon} size={14} className="text-accent" />
+            Play pool
+          </a>
+        </div>
+      </header>
 
       <Section title="Projects">
         <ProjectList items={FEATURED} />
-        <More to="/projects">All projects</More>
-      </Section>
-
-      <Section title="Setup">
-        <p className="-mt-2 mb-4 text-pretty text-muted">
-          My machine, keyboard, and agent setup.
-        </p>
-        <ProjectList items={SETUP} />
+        <More to="/projects">All {PROJECTS.length} projects</More>
       </Section>
 
       {posts.length > 0 && (
@@ -79,22 +107,16 @@ function Home() {
         </Section>
       )}
 
-      <Section title="More">
-        <p className="text-[1.0625rem]/[1.6] tracking-[-0.01em] text-pretty">
-          More of my code lives on{" "}
-          <a href="https://github.com/broisnees" className="link">
-            GitHub
-          </a>
-          , and I post on{" "}
-          <a href="https://x.com/broisnees" className="link">
-            X
-          </a>
-          . Everything else is on the{" "}
-          <Link to="/links" className="link">
-            links
-          </Link>{" "}
-          page.
+      <Section title="Setup">
+        <p className="-mt-2 mb-4 text-pretty text-muted">
+          The machine, keyboard and agents I work with every day. Every layer of
+          the keyboard is on the{" "}
+          <Link to="/keymap" className="link">
+            keymap
+          </Link>
+          .
         </p>
+        <ProjectList items={SETUP} />
       </Section>
     </>
   );

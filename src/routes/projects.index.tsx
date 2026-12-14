@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { Icon } from "~/components/icon";
 import { PageHeader } from "~/components/list";
+import { SearchField } from "~/components/search-field";
 import { ProjectList } from "~/components/project-tile";
 import { CATEGORY_ICONS, FILTER_OPTIONS } from "~/components/tags";
 import { getStars } from "~/lib/github.functions";
@@ -10,8 +11,10 @@ import { CATEGORIES, FILTERS, type Filter, PROJECTS, slugOf } from "~/lib/site";
 import { cn } from "~/lib/utils";
 
 // `/projects?filter=mcp` shows one category; anything else is ignored.
+// `?q=mac` narrows the list by name, one-liner and platform.
 const searchSchema = z.object({
   filter: z.enum(FILTERS).optional().catch(undefined),
+  q: z.string().trim().max(60).optional().catch(undefined),
 });
 
 export const Route = createFileRoute("/projects/")({
@@ -73,11 +76,27 @@ const count = (filter?: Filter) =>
     : PROJECTS.length;
 
 function Projects() {
-  const { filter } = Route.useSearch();
+  const { filter, q } = Route.useSearch();
   const { stars } = Route.useLoaderData();
+  const navigate = Route.useNavigate();
   const categories = filter
     ? CATEGORIES.filter((c) => c.id === filter)
     : CATEGORIES;
+
+  // About 40 projects: a plain filter per keystroke costs well under a millisecond.
+  const query = q?.toLowerCase();
+  const matches = (category: Filter) =>
+    PROJECTS.filter(
+      (p) =>
+        p.category === category &&
+        (!query ||
+          `${p.name} ${p.description} ${p.platforms?.join(" ") ?? ""}`
+            .toLowerCase()
+            .includes(query)),
+    );
+  const groups = categories
+    .map((category) => ({ category, items: matches(category.id) }))
+    .filter((group) => group.items.length > 0);
 
   return (
     <>
@@ -91,8 +110,23 @@ function Projects() {
       <div className="directory">
         <Categories current={filter} />
         <div className="min-w-0">
-          {categories.map((category) => {
-            const items = PROJECTS.filter((p) => p.category === category.id);
+          <div className="mb-8">
+            <SearchField
+              label="Search projects"
+              defaultValue={q}
+              onChange={(value) =>
+                navigate({
+                  search: (prev) => ({ ...prev, q: value.trim() || undefined }),
+                  replace: true,
+                  resetScroll: false,
+                })
+              }
+            />
+          </div>
+          {groups.length === 0 && (
+            <p className="text-muted">Nothing matches “{q}”.</p>
+          )}
+          {groups.map(({ category, items }) => {
             return (
               <section
                 key={category.id}
@@ -125,7 +159,7 @@ function Categories({ current }: { current?: Filter }) {
           <Link
             key={option.label}
             to="/projects"
-            search={option.value ? { filter: option.value } : {}}
+            search={(prev) => ({ q: prev.q, filter: option.value })}
             replace
             resetScroll={false}
             aria-current={active ? "page" : undefined}

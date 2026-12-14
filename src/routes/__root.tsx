@@ -42,6 +42,9 @@ export const Route = createRootRoute({
         name: "google-site-verification",
         content: "edGz_5Jr5VsLbGpxvQ3AZBAKtuEyNBgc_qtdthOPJKU",
       },
+      // Keeps the site verified with AdSense without loading its ~290 KB of
+      // scripts on every page; there are no ad slots on the site.
+      { name: "google-adsense-account", content: "ca-pub-6430477215422762" },
     ],
     links: [
       {
@@ -81,17 +84,6 @@ export const Route = createRootRoute({
         children:
           "document.documentElement.style.setProperty('--sbw',innerWidth-document.documentElement.clientWidth+'px')",
       },
-      {
-        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6430477215422762",
-        async: true,
-        crossOrigin: "anonymous",
-      },
-      {
-        children: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-L2HXER3J9C');`,
-      },
     ],
   }),
   shellComponent: RootDocument,
@@ -115,6 +107,17 @@ const NAV = [
   { to: "/links", label: "Links" },
 ] as const;
 
+/** Everything a visitor might look for, at the end of every page. */
+const FOOTER = [
+  ...NAV,
+  { to: "/gallery", label: "Gallery" },
+  { to: "/keymap", label: "Keymap" },
+  { href: "/resume.pdf", label: "Resume" },
+  { href: "/blogs.rss", label: "RSS" },
+  { href: "https://github.com/broisnees", label: "GitHub" },
+  { href: "https://x.com/broisnees", label: "X" },
+] as const;
+
 /** The full HTML document. Header and main wrap every page, 404s included. */
 function RootDocument({ children }: { children: ReactNode }) {
   // Undefined when the root itself errored; fall back to following the OS.
@@ -134,8 +137,8 @@ function RootDocument({ children }: { children: ReactNode }) {
         className="min-h-dvh font-sans text-base/[1.6] antialiased"
         suppressHydrationWarning
       >
-        {/* 38rem of text at 17px keeps lines near 70 characters. */}
-        <div className="mx-auto max-w-[38rem] px-5 pt-6 pb-10 sm:px-6 sm:pt-8">
+        {/* 44rem at 17px: room for lists and tables, lines near 80 characters. */}
+        <div className="mx-auto max-w-[44rem] px-5 pt-6 pb-10 sm:px-6 sm:pt-8">
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-bg focus:px-3 focus:py-2"
@@ -184,11 +187,37 @@ function RootDocument({ children }: { children: ReactNode }) {
           <main id="main" className="mt-16 sm:mt-24">
             {children}
           </main>
-          <footer className="mt-28 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-            <span className={`text-muted ${metaClass}`}>
-              Kathmandu <KathmanduTime />
-            </span>
-            <ThemeSwitch theme={theme} />
+          <footer className="mt-28 border-t border-line pt-6">
+            <nav
+              aria-label="Footer"
+              className="-mx-2 flex flex-wrap text-sm text-muted"
+            >
+              {FOOTER.map((item) =>
+                "to" in item ? (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    className="rounded-md px-2 py-1 transition-[color] duration-150 ease-out hover:text-fg"
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="rounded-md px-2 py-1 transition-[color] duration-150 ease-out hover:text-fg"
+                  >
+                    {item.label}
+                  </a>
+                ),
+              )}
+            </nav>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <span className={`text-muted ${metaClass}`}>
+                Kathmandu <KathmanduTime />
+              </span>
+              <ThemeSwitch theme={theme} />
+            </div>
           </footer>
         </div>
         <Scripts />

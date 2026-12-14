@@ -27,7 +27,9 @@ function Runs({ item }: { item: Item }) {
     <span className="flex items-center gap-1.5 text-muted">
       <span className="sr-only">{marks.map((m) => m.label).join(", ")}</span>
       {marks.map((m) => (
-        <Icon key={m.label} icon={m.icon} size={14} />
+        <span key={m.label} title={m.label} className="grid">
+          <Icon icon={m.icon} size={14} />
+        </span>
       ))}
     </span>
   );
@@ -55,7 +57,7 @@ export function ProjectRow({
       <ProjectIcon item={item} size={40} />
       <span className="min-w-0 flex-1">
         <span className="block truncate font-[550] text-fg">{item.name}</span>
-        <span className="block text-sm/[1.45] text-pretty text-muted sm:truncate">
+        <span className="line-clamp-2 block text-sm/[1.45] text-pretty text-muted">
           {item.description}
         </span>
       </span>

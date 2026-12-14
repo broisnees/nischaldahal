@@ -122,10 +122,10 @@
   }
 }
 
-/* Steps out of the 38rem text column to 48rem on roomy screens. */
+/* Steps out of the 44rem column to 52rem on roomy screens. */
 @utility wide {
-  @media (min-width: 56rem) {
-    margin-inline: -5rem;
+  @media (min-width: 60rem) {
+    margin-inline: -4rem;
   }
 }
 
@@ -141,7 +141,7 @@
 
 /*
  * Projects directory. Wide screens: a sticky category sidebar beside the list,
- * the pair stepping out to 56rem. Narrow screens: the categories become one
+ * the pair stepping out to 58rem. Narrow screens: the categories become one
  * swipeable row above the list.
  */
 .directory {
@@ -151,7 +151,7 @@
   @media (min-width: 64rem) {
     grid-template-columns: 11.5rem minmax(0, 1fr);
     gap: 2.5rem;
-    margin-inline: -9rem;
+    margin-inline: -7rem;
   }
 }
 
@@ -384,12 +384,17 @@
     outline-offset: -1px;
   }
 
+  /* Fills the text column; on a phone a wide table scrolls sideways instead. */
   & table {
     width: 100%;
     font-size: 0.875rem;
     border-collapse: collapse;
     display: block;
     overflow-x: auto;
+
+    @media (min-width: 40rem) {
+      display: table;
+    }
   }
 
   & th,
@@ -398,6 +403,11 @@
     padding: 0.5em 0.75em 0.5em 0;
     text-align: left;
     vertical-align: top;
+
+    /* Phones: readable columns that scroll, not words stacked one per line. */
+    @media (max-width: 39.99rem) {
+      min-width: 8rem;
+    }
   }
 
   & th {
@@ -484,14 +494,14 @@
 }
 
 /*
- * Wide blocks: on roomy screens code, tables and lone images step out of the
- * 38rem text column to 48rem, so code wraps less and screenshots read bigger.
+ * Wide blocks: on roomy screens code and lone images step out of the 44rem
+ * column to 52rem, so code wraps less and screenshots read bigger. Tables stay
+ * in the column so they line up with the text around them.
  */
-@media (min-width: 56rem) {
+@media (min-width: 60rem) {
   .post .code-figure,
-  .post > table,
   .post > p:has(> img:only-child) {
-    margin-inline: -5rem;
+    margin-inline: -4rem;
   }
 }
 

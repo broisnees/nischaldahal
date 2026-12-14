@@ -143,9 +143,9 @@ function About() {
           <a href="https://x.com/broisnees" className="link">
             @broisnees
           </a>{" "}
-          on X. My resume is{" "}
+          on X. You can also{" "}
           <a href="/resume.pdf" className="link">
-            here
+            download my resume (PDF)
           </a>
           .
         </p>

@@ -10,6 +10,10 @@ const AVATAR = "/avatar.jpg";
 /** Small facts (dates, counts, places): quiet, with even digits. */
 export const metaClass = "text-sm tabular-nums";
 
+/** A quiet rounded action: Visit, GitHub, Resume. */
+export const pill =
+  "inline-flex h-8 items-center gap-1.5 rounded-full bg-surface px-3.5 text-sm text-fg shadow-hairline-inset transition-[background-color,scale] duration-150 ease-out hover:bg-surface-hover active:scale-[0.96]";
+
 /**
  * Centered title block every page opens with, so content starts at the same
  * height. `children` sits under the description (byline, actions).
@@ -110,9 +114,11 @@ export function RowBody({
   return (
     <>
       <span className="min-w-0">
-        <span className="block font-[550] text-fg">{title}</span>
+        <span className="block font-[550] text-pretty text-fg">{title}</span>
         {description && (
-          <span className="block text-pretty text-muted">{description}</span>
+          <span className="mt-0.5 line-clamp-2 block text-sm/[1.5] text-pretty text-muted">
+            {description}
+          </span>
         )}
         {meta && (
           <span className="mt-1 block text-[0.8125rem] text-muted">{meta}</span>

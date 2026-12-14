@@ -98,6 +98,8 @@ export const PERSON = {
   alternateName: ["broisnees", "broisnischal"],
   url: SITE_URL,
   image: absolute("/avatar.jpg"),
+  description:
+    "Full-stack engineer in Kathmandu, Nepal. Builds desktop apps, developer tools, MCP servers and agent skills.",
   jobTitle: "Full-stack engineer",
   worksFor: { "@type": "Organization", name: "AITC International" },
   address: {
@@ -105,11 +107,22 @@ export const PERSON = {
     addressLocality: "Kathmandu",
     addressCountry: "NP",
   },
+  knowsAbout: [
+    "TypeScript",
+    "React",
+    "Node.js",
+    "Flutter",
+    "Kubernetes",
+    "Cloudflare Workers",
+    "Model Context Protocol",
+    "Desktop apps",
+  ],
   sameAs: [
     "https://github.com/broisnees",
     "https://x.com/broisnees",
     "https://instagram.com/broisnees",
-    "https://www.npmjs.com/~broisnees",
+    "https://linkedin.com/in/broisnischal",
+    "https://www.npmjs.com/~neeswebservice",
     "https://pub.dev/publishers/nischal-dahal.com.np/packages",
   ],
 };
