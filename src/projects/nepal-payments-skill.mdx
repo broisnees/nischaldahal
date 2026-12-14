@@ -1,0 +1,57 @@
+---
+title: "nepal-payments-skill: Agent skill for Nepali payment gateways"
+published: 2026-12-14
+description: An agent skill that integrates eSewa, Khalti, Fonepay, connectIPS, CyberSource, NPS and other Nepali payment gateways, with tested adapters in TypeScript, Python, Java, Kotlin, PHP and Go.
+---
+
+nepal-payments-skill is an [Agent Skill](https://agentskills.io) that adds Nepali payment gateways to any backend, web app or mobile app: eSewa, Khalti, Fonepay, connectIPS, CyberSource through Nepali banks, NPS OnePG, IME Pay, NEPALPAY QR, Hamro Pay and GetPay. Ask a coding agent to "add eSewa and Khalti checkout to this app" and it follows a tested recipe instead of guessing: server-side signing, server-to-server verification, exactly-once fulfilment and reconciliation.
+
+## Why I built it
+
+I've integrated [eSewa](/writing/esewa-payment-gateway) and [Khalti](/writing/khalti-payment-gateway) by hand more than once, and every provider has its own signing scheme, status codes and traps. Agents get these wrong in the same ways people do: they trust the redirect, verify against the amount in the callback, or fulfil an order twice. The skill writes those rules down once and ships code that already follows them.
+
+## What it enforces
+
+- Secrets and signing stay on the server, and clients only send an order id.
+- A redirect or callback is never proof of payment. The provider's status API decides.
+- Verification uses the amount and ids from your database, not from the callback.
+- State changes go through one tested function that handles early return-URL hits, late payments, mismatched amounts and duplicate payments.
+- A reconciliation job settles payments where the customer closed the tab.
+
+## Adapters
+
+Working adapters in TypeScript, Python, Java, Kotlin, PHP and Go, each tested against the providers' own signature test vectors, with about 400 tests across the six languages and a live eSewa and Fonepay sandbox check in each. They work without an agent too: copy the folder for your language into your server code.
+
+```ts
+const payments = createPayments(paymentsConfigFromEnv());
+const init = await payments.get("khalti").initiate({
+  orderId: newOrderId(), amountPaisa: 150000, description: "Order #42",
+  returnUrl: "https://shop.example.com/payments/khalti/return",
+});
+```
+
+## Install
+
+For any agent that reads Agent Skills (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and others):
+
+```bash
+npx skills add broisnees/nepal-payments-skill -g
+```
+
+Without `-g` it installs for the current project only. In Claude Code it's also a plugin:
+
+```text
+/plugin marketplace add broisnees/nepal-payments-skill
+/plugin install nepal-payments@nepal-payments-skill
+```
+
+## Using it
+
+Talk to the agent normally, and the skill loads when you mention a provider or Nepali payments:
+
+- "Add eSewa and Khalti payments to my Hono API on Cloudflare Workers with D1."
+- "Integrate Fonepay dynamic QR for our restaurant POS."
+- "Our eSewa callback says ES104 invalid signature. Fix it."
+- "Set up connectIPS with our .pfx and a reconciliation job."
+
+<Callout title="Not affiliated">The skill isn't affiliated with or endorsed by any payment provider. The sandbox credentials are the public ones from each provider's docs, so test with your own merchant credentials before going live.</Callout>

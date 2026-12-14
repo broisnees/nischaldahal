@@ -15,6 +15,7 @@ import { Route as BlogsDotrssRouteImport } from './routes/blogs[.]rss'
 import { Route as FeedDotjsonRouteImport } from './routes/feed[.]json'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as HiRouteImport } from './routes/hi'
+import { Route as KeymapRouteImport } from './routes/keymap'
 import { Route as LinksRouteImport } from './routes/links'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as ResumeDotpdfRouteImport } from './routes/resume[.]pdf'
@@ -59,6 +60,11 @@ const GalleryRoute = GalleryRouteImport.update({
 const HiRoute = HiRouteImport.update({
   id: '/hi',
   path: '/hi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KeymapRoute = KeymapRouteImport.update({
+  id: '/keymap',
+  path: '/keymap',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LinksRoute = LinksRouteImport.update({
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/feed.json': typeof FeedDotjsonRoute
   '/gallery': typeof GalleryRoute
   '/hi': typeof HiRoute
+  '/keymap': typeof KeymapRoute
   '/links': typeof LinksRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/resume.pdf': typeof ResumeDotpdfRoute
@@ -168,6 +175,7 @@ export interface FileRoutesByTo {
   '/feed.json': typeof FeedDotjsonRoute
   '/gallery': typeof GalleryRoute
   '/hi': typeof HiRoute
+  '/keymap': typeof KeymapRoute
   '/links': typeof LinksRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/resume.pdf': typeof ResumeDotpdfRoute
@@ -192,6 +200,7 @@ export interface FileRoutesById {
   '/feed.json': typeof FeedDotjsonRoute
   '/gallery': typeof GalleryRoute
   '/hi': typeof HiRoute
+  '/keymap': typeof KeymapRoute
   '/links': typeof LinksRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/resume.pdf': typeof ResumeDotpdfRoute
@@ -217,6 +226,7 @@ export interface FileRouteTypes {
     | '/feed.json'
     | '/gallery'
     | '/hi'
+    | '/keymap'
     | '/links'
     | '/llms.txt'
     | '/resume.pdf'
@@ -240,6 +250,7 @@ export interface FileRouteTypes {
     | '/feed.json'
     | '/gallery'
     | '/hi'
+    | '/keymap'
     | '/links'
     | '/llms.txt'
     | '/resume.pdf'
@@ -263,6 +274,7 @@ export interface FileRouteTypes {
     | '/feed.json'
     | '/gallery'
     | '/hi'
+    | '/keymap'
     | '/links'
     | '/llms.txt'
     | '/resume.pdf'
@@ -287,6 +299,7 @@ export interface RootRouteChildren {
   FeedDotjsonRoute: typeof FeedDotjsonRoute
   GalleryRoute: typeof GalleryRoute
   HiRoute: typeof HiRoute
+  KeymapRoute: typeof KeymapRoute
   LinksRoute: typeof LinksRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   ResumeDotpdfRoute: typeof ResumeDotpdfRoute
@@ -346,6 +359,13 @@ declare module '@tanstack/react-router' {
       path: '/hi'
       fullPath: '/hi'
       preLoaderRoute: typeof HiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/keymap': {
+      id: '/keymap'
+      path: '/keymap'
+      fullPath: '/keymap'
+      preLoaderRoute: typeof KeymapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/links': {
@@ -463,6 +483,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeedDotjsonRoute: FeedDotjsonRoute,
   GalleryRoute: GalleryRoute,
   HiRoute: HiRoute,
+  KeymapRoute: KeymapRoute,
   LinksRoute: LinksRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   ResumeDotpdfRoute: ResumeDotpdfRoute,

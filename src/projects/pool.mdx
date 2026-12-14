@@ -1,0 +1,45 @@
+---
+title: "Pool Clash: Online multiplayer 8-ball pool in the browser"
+published: 2026-12-14
+description: Pool Clash is a two-player 8-ball pool game for the browser, with quick matchmaking, private rooms, bots at three levels and a server that decides every shot.
+---
+
+Pool Clash is a two-player 8-ball pool game for the browser. Play a stranger online, a friend through a private room, or a bot at one of three difficulty levels. It works with a mouse or a finger, and on a phone in portrait the table rotates to fit.
+
+## Features
+
+- **Quick Match** pairs you with the next player waiting, and if nobody joins within 15 seconds you play a bot.
+- **Private rooms** use a five-letter code or a `?room=CODE` invite link.
+- **Bots** at Easy, Medium and Hard. Each one tries every ghost-ball shot into every pocket, runs those shots through the real physics and rules, and scores where the cue ball ends up, then adds aiming error for its level.
+- **Real 8-ball rules.** Break from the kitchen, an open table, groups assigned on the first pot, and fouls for a scratch, wrong ball first, no ball hit or no rail after contact. A foul gives the opponent ball in hand, and sinking the 8 early loses.
+- **Controls.** Aim with the mouse or a finger, pull the power bar or hold Space to shoot, add top, back or side spin, and fine-aim with the wheel or arrow keys. Aim lines show the ghost ball and where both balls go.
+- **Multiplayer.** You see your opponent's cue move live, with chat, quick emotes, a 40-second shot clock and rematches with a running score.
+- Sound effects are generated in the browser with WebAudio.
+
+## How it works
+
+```text
+shared/physics.js   deterministic fixed-step physics (server and client run the same code)
+shared/rules.js     8-ball rules and state transitions
+server/index.js     static server, WebSocket matchmaking and rooms
+server/bot.js       bot AI
+public/             client: canvas rendering, input, UI
+```
+
+The server makes every decision. When a player shoots, the server simulates the whole shot, applies the rules and sends the shot and the final state to both players. Each client replays the shot with the same physics code for a smooth animation, then snaps to the server's result. Both screens stay identical, and a client can't cheat on the outcome.
+
+## Run it
+
+```bash
+git clone https://github.com/broisnees/pool && cd pool
+npm install
+npm start            # http://localhost:3000
+```
+
+Open two tabs to try multiplayer. It's a single Node process with no database, so it runs on any host with WebSockets:
+
+```bash
+docker build -t pool-clash . && docker run -p 3000:3000 pool-clash
+```
+
+`npm test` plays bot-against-bot games to completion under the rules, and `node test/net.test.js` covers matchmaking, sync, private rooms and bot games over real WebSockets.

@@ -4,7 +4,7 @@ import {
   NpmIcon,
   StarIcon,
 } from "@hugeicons/core-free-icons";
-import { Await, createFileRoute } from "@tanstack/react-router";
+import { Await, createFileRoute, redirect } from "@tanstack/react-router";
 import { Suspense } from "react";
 import { Icon } from "~/components/icon";
 import { InstallCommand } from "~/components/install-command";
@@ -22,6 +22,7 @@ import {
   type Category,
   formatDate,
   type Item,
+  MOVED_PROJECTS,
   PROJECTS,
   repoOf,
   slugOf,
@@ -33,6 +34,16 @@ function categoryTitle(id: Category) {
 
 /** The description's first clause, capped near 55 characters, for the <title>. */
 export const Route = createFileRoute("/projects/$slug")({
+  beforeLoad: ({ params }) => {
+    const moved = MOVED_PROJECTS[params.slug];
+    if (moved) {
+      throw redirect({
+        to: "/projects/$slug",
+        params: { slug: moved },
+        statusCode: 301,
+      });
+    }
+  },
   loader: async ({ params }) => {
     const [project] = await Promise.all([
       getProject({ data: { slug: params.slug } }),

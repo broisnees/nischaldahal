@@ -4,7 +4,7 @@ import { CATEGORIES } from "~/lib/site";
 import { getPosts } from "~/server/posts.server";
 import { writtenProjects } from "~/server/projects.server";
 
-const PAGES = ["/", "/writing", "/projects", "/gallery", "/about", "/links"];
+const PAGES = ["/", "/writing", "/projects", "/gallery", "/about", "/links", "/keymap"];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
