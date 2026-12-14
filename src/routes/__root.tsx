@@ -115,6 +115,17 @@ const NAV = [
   { to: "/links", label: "Links" },
 ] as const;
 
+/** Everything a visitor might look for, at the end of every page. */
+const FOOTER = [
+  ...NAV,
+  { to: "/gallery", label: "Gallery" },
+  { to: "/keymap", label: "Keymap" },
+  { href: "/resume.pdf", label: "Resume" },
+  { href: "/blogs.rss", label: "RSS" },
+  { href: "https://github.com/broisnees", label: "GitHub" },
+  { href: "https://x.com/broisnees", label: "X" },
+] as const;
+
 /** The full HTML document. Header and main wrap every page, 404s included. */
 function RootDocument({ children }: { children: ReactNode }) {
   // Undefined when the root itself errored; fall back to following the OS.
@@ -184,11 +195,37 @@ function RootDocument({ children }: { children: ReactNode }) {
           <main id="main" className="mt-16 sm:mt-24">
             {children}
           </main>
-          <footer className="mt-28 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-            <span className={`text-muted ${metaClass}`}>
-              Kathmandu <KathmanduTime />
-            </span>
-            <ThemeSwitch theme={theme} />
+          <footer className="mt-28 border-t border-line pt-6">
+            <nav
+              aria-label="Footer"
+              className="-mx-2 flex flex-wrap text-sm text-muted"
+            >
+              {FOOTER.map((item) =>
+                "to" in item ? (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    className="rounded-md px-2 py-1 transition-[color] duration-150 ease-out hover:text-fg"
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="rounded-md px-2 py-1 transition-[color] duration-150 ease-out hover:text-fg"
+                  >
+                    {item.label}
+                  </a>
+                ),
+              )}
+            </nav>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <span className={`text-muted ${metaClass}`}>
+                Kathmandu <KathmanduTime />
+              </span>
+              <ThemeSwitch theme={theme} />
+            </div>
           </footer>
         </div>
         <Scripts />

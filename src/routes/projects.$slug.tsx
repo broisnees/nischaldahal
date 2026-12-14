@@ -11,7 +11,7 @@ import { InstallCommand } from "~/components/install-command";
 import { ProjectIcon, projectLogo } from "~/components/project-icon";
 import { ProjectList } from "~/components/project-tile";
 import { CATEGORY_ICONS, ItemTags, Tag } from "~/components/tags";
-import { More, PageHeader } from "~/components/list";
+import { More, PageHeader, pill } from "~/components/list";
 import { MdxBody } from "~/components/mdx";
 import { getStars } from "~/lib/github.functions";
 import { projectContent } from "~/lib/mdx-content";
@@ -128,9 +128,6 @@ export const Route = createFileRoute("/projects/$slug")({
   },
   component: ProjectPage,
 });
-
-const pill =
-  "inline-flex h-8 items-center gap-1.5 rounded-full bg-surface px-3.5 text-sm text-fg shadow-hairline-inset transition-[background-color,scale] duration-150 ease-out hover:bg-surface-hover active:scale-[0.96]";
 
 function ProjectPage() {
   const { project, stars } = Route.useLoaderData();

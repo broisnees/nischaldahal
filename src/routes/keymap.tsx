@@ -5,7 +5,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Icon } from "~/components/icon";
-import { PageHeader } from "~/components/list";
+import { PageHeader, pill } from "~/components/list";
 import { breadcrumbs, jsonLd, seo } from "~/lib/seo";
 
 /** Drawn by keymap-drawer in broisnees/keyboard (drawings/keymap.svg); copied into public/. */
@@ -24,9 +24,6 @@ export const Route = createFileRoute("/keymap")({
   }),
   component: Keymap,
 });
-
-const pill =
-  "inline-flex h-8 items-center gap-1.5 rounded-full bg-surface px-3.5 text-sm text-fg shadow-hairline-inset transition-[background-color,scale] duration-150 ease-out hover:bg-surface-hover active:scale-[0.96]";
 
 function Keymap() {
   return (
