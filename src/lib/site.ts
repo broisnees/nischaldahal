@@ -107,6 +107,17 @@ export const PROJECTS: Item[] = [
     platforms: ["macOS"],
   },
   {
+    name: "A1Edit",
+    slug: "a1edit",
+    href: "https://a1edit.app",
+    repo: "panelab/a1edit",
+    description:
+      "A free, open-source video editor that works the way Premiere Pro does.",
+    category: "apps",
+    platforms: ["macOS", "Windows", "Linux"],
+    install: "curl -fsSL https://a1edit.app/install.sh | sh",
+  },
+  {
     name: "deck",
     href: gh("deck"),
     description:
@@ -139,6 +150,15 @@ export const PROJECTS: Item[] = [
       "A pixel desktop pet modeled on Clawd, the critter from Claude Code.",
     category: "apps",
     platforms: ["macOS", "Windows", "Linux"],
+  },
+  {
+    name: "Pool Clash",
+    slug: "pool",
+    href: gh("pool"),
+    description:
+      "Online 8-ball pool in the browser: quick match, private rooms or a bot.",
+    category: "apps",
+    platforms: ["Web"],
   },
   {
     name: "commit-rank",
@@ -176,18 +196,19 @@ export const PROJECTS: Item[] = [
   },
   {
     name: "smooly",
-    href: gh("smooly"),
-    description: "Better scrolling and mouse feel on Windows.",
+    href: "https://github.com/panelab/smooly",
+    description:
+      "Momentum scrolling, button remapping and gestures for any mouse, on Windows, macOS and Linux.",
     category: "apps",
-    platforms: ["Windows"],
+    platforms: ["macOS", "Windows", "Linux"],
   },
   {
-    name: "smooly-linux",
-    href: gh("smooly-linux"),
+    name: "rim",
+    href: gh("rim"),
     description:
-      "Momentum scrolling, button remapping and gestures for Hyprland.",
+      "Turns the edges and corners of a Mac trackpad into controls, with haptics.",
     category: "apps",
-    platforms: ["Linux"],
+    platforms: ["macOS"],
   },
   {
     name: "snipost",
@@ -358,6 +379,14 @@ export const PROJECTS: Item[] = [
     install: "npx skills add broisnees/safis -g",
   },
   {
+    name: "nepal-payments-skill",
+    href: gh("nepal-payments-skill"),
+    description:
+      "An agent skill that adds eSewa, Khalti, Fonepay, connectIPS and other Nepali payment gateways to any app.",
+    category: "skills",
+    install: "npx skills add broisnees/nepal-payments-skill -g",
+  },
+  {
     name: "claude-sudo",
     href: gh("claude-sudo"),
     description:
@@ -500,6 +529,12 @@ export const ALL_PROJECTS = PROJECTS;
 export function slugOf(item: Item) {
   return item.slug ?? item.name;
 }
+
+/** Old project slugs, 301'd to where they live now. */
+export const MOVED_PROJECTS: Record<string, string> = {
+  // Merged into smooly, which now covers Windows, macOS and Linux.
+  "smooly-linux": "smooly",
+};
 
 export function findProject(slug: string) {
   return PROJECTS.find((item) => slugOf(item) === slug);

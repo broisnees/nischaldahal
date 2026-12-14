@@ -32,7 +32,8 @@ import {
   VolumeHighIcon,
   WorkflowSquare01Icon,
   ZapIcon,
-  MouseLeftClick01Icon,
+  Billiard01Icon,
+  Wallet01Icon,
   Robot01Icon,
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
@@ -64,6 +65,8 @@ const LOGOS: Record<string, string> = {
   rzen: "/project-icons/rzen.png",
   "commit-rank": "/project-icons/commit-rank.png",
   selfaction: "/project-icons/selfaction.png",
+  a1edit: "/project-icons/a1edit.svg",
+  rim: "/project-icons/rim.png",
 };
 
 /** Everything else gets a Hugeicon that says what it does. */
@@ -76,7 +79,8 @@ const ICONS: Record<string, IconSvgElement> = {
   bill: Invoice01Icon,
   zorail: MailOpen01Icon,
   smooly: Mouse01Icon,
-  "smooly-linux": MouseLeftClick01Icon,
+  pool: Billiard01Icon,
+  "nepal-payments-skill": Wallet01Icon,
   snipost: Camera01Icon,
   strata: Activity01Icon,
   panespace: LayoutGridIcon,

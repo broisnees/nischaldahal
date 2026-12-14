@@ -1,0 +1,50 @@
+---
+title: "rim: Trackpad edges and corners as controls on the Mac"
+published: 2026-12-14
+description: Rim is a macOS menu bar app that turns the edges and corners of a Force Touch trackpad into volume, brightness, media and window controls, with haptics.
+---
+
+Rim is a macOS menu bar app that turns the edges and corners of the trackpad into controls, with haptics that feel like part of the Mac. Slide along the right edge for volume, tap a corner for Mission Control, swipe along the bottom to skip a track. Normal use is untouched: two fingers, a touch that starts outside a zone, or a physical press all behave as usual.
+
+## Zones
+
+Every zone is a set of "when you … → do …" bindings.
+
+| Zone | Gestures | Default |
+|---|---|---|
+| Four corners | tap, double-tap, press and hold | Mission Control, Show Desktop, Screenshot, Spotlight |
+| Left and right edges | slide or tap | brightness and volume |
+| Top edge | slide or tap | not set |
+| Bottom edge | slide or tap | next or previous track, tap to play or pause |
+
+An edge can also run actions: one when sliding up or right and another when sliding down or left, once per swipe or every few millimetres. Presets cover tabs, desktops, zoom, undo and redo, a video scrubber with momentum, a one-finger scroll strip, and an app switcher. Corners and edges can be overridden per app.
+
+## Features
+
+- **Haptics.** A tick on every 1/16 step, a bump at 0 and 100%, and a click when an action fires. Patterns from a light tick to a heartbeat can be set per event.
+- **Multi-finger taps.** Three, four and five-finger taps, tip-taps and a two-hand tap. Taps only, so three-finger drag and system swipes keep working.
+- **Actions.** Window halves, fill, center and next display, editing keys, media, Mission Control, opening an app, running a Shortcut, pressing keys, opening a URL or running a command.
+- **Automation.** `open -g rim://haptic/success` plays a haptic and `open -g rim://run/windowLeft` runs an action. URLs only run actions that take no input, so a web page can't run commands.
+- **Accidental-touch rejection.** No zone gesture starts within half a second of a keystroke, palm-sized contacts are ignored, and a slider has to engage quickly and move along the edge, so a resting palm never sets it off.
+
+## Motion
+
+The sliders are tuned to feel like the system's own controls. A 1€ filter takes finger jitter from 0.3 mm down to 0.02 mm at rest. Acceleration depends on speed, like macOS pointer acceleration, and works in physical millimetres read from the trackpad, so it feels the same on any size. Volume and brightness step in 16 detents with hysteresis, so a resting finger never double-ticks, and pushing past either end stretches the bar with Apple's rubber-band curve before it springs back.
+
+## Requirements
+
+macOS 14 or later and a Force Touch trackpad. Rim needs Accessibility access.
+
+## Build
+
+```bash
+git clone https://github.com/broisnees/rim && cd rim
+./make-cert.sh              # once: a local signing identity so Accessibility survives rebuilds
+./build.sh --install --run
+```
+
+Settings live in `~/Library/Application Support/Rim/config.json` and reload when the file is saved. **Touch Visualizer** shows the zones and your fingers live.
+
+## How it works
+
+A small C shim loads Apple's private `MultitouchSupport` framework for raw finger frames and the Force Touch actuator, and `DisplayServices` for brightness. A per-trackpad gesture engine decides whether a touch is a slider, a tap or a swipe, and cancels on a second finger or on leaving the zone. An event tap swallows cursor motion and tap-to-click while a zone owns the finger. Because it uses private APIs, Rim can't ship on the Mac App Store.
