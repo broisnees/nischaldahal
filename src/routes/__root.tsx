@@ -145,8 +145,8 @@ function RootDocument({ children }: { children: ReactNode }) {
         className="min-h-dvh font-sans text-base/[1.6] antialiased"
         suppressHydrationWarning
       >
-        {/* 38rem of text at 17px keeps lines near 70 characters. */}
-        <div className="mx-auto max-w-[38rem] px-5 pt-6 pb-10 sm:px-6 sm:pt-8">
+        {/* 44rem at 17px: room for lists and tables, lines near 80 characters. */}
+        <div className="mx-auto max-w-[44rem] px-5 pt-6 pb-10 sm:px-6 sm:pt-8">
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-bg focus:px-3 focus:py-2"

@@ -6,7 +6,7 @@ import {
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Icon } from "~/components/icon";
 import { More, pill, RowBody, rowClass, Section } from "~/components/list";
-import { ProjectCards, ProjectChips } from "~/components/project-tile";
+import { ProjectList } from "~/components/project-tile";
 import { listPosts } from "~/lib/posts.functions";
 import { jsonLd, PERSON, seo, WEBSITE } from "~/lib/seo";
 import { FEATURED, formatDate, PROJECTS, SETUP } from "~/lib/site";
@@ -32,7 +32,7 @@ const LINKS = [
 ];
 
 function Home() {
-  const posts = Route.useLoaderData().slice(0, 4);
+  const posts = Route.useLoaderData().slice(0, 5);
 
   return (
     <>
@@ -73,7 +73,7 @@ function Home() {
       </header>
 
       <Section title="Projects">
-        <ProjectCards items={FEATURED} />
+        <ProjectList items={FEATURED} />
         <More to="/projects">All {PROJECTS.length} projects</More>
       </Section>
 
@@ -89,7 +89,6 @@ function Home() {
                 >
                   <RowBody
                     title={post.title}
-                    description={post.description}
                     detail={post.date && formatDate(post.date)}
                   />
                 </Link>
@@ -109,7 +108,7 @@ function Home() {
           </Link>
           .
         </p>
-        <ProjectChips items={SETUP} />
+        <ProjectList items={SETUP} />
       </Section>
     </>
   );

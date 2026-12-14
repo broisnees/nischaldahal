@@ -9,7 +9,7 @@ import { type Item, repoOf, slugOf } from "~/lib/site";
 import { cn } from "~/lib/utils";
 import { Icon } from "./icon";
 import { ProjectIcon } from "./project-icon";
-import { ItemTags, PLATFORM_ICONS } from "./tags";
+import { PLATFORM_ICONS } from "./tags";
 
 /** Where it runs, as small muted icons; the words go to screen readers. */
 function Runs({ item }: { item: Item }) {
@@ -106,66 +106,6 @@ export function ProjectList({
       {items.map((item) => (
         <li key={item.name}>
           <ProjectRow item={item} stars={stars} />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/**
- * Featured projects as cards: icon, name, the whole one-liner and where it
- * runs in words. Two columns from the small breakpoint up.
- */
-export function ProjectCards({ items }: { items: Item[] }) {
-  return (
-    <ul className="grid gap-3 sm:grid-cols-2">
-      {items.map((item) => (
-        <li key={item.name} className="flex">
-          <Link
-            to="/projects/$slug"
-            params={{ slug: slugOf(item) }}
-            className="group flex w-full flex-col gap-3 rounded-2xl bg-surface p-4 shadow-hairline-inset transition-[background-color,scale] duration-150 ease-out hover:bg-surface-hover active:scale-[0.99]"
-          >
-            <span className="flex items-center gap-3">
-              <ProjectIcon item={item} size={40} />
-              <span className="min-w-0 flex-1 truncate font-[550] text-fg">
-                {item.name}
-              </span>
-              <Icon
-                icon={ArrowRight01Icon}
-                size={15}
-                className="shrink-0 text-faint transition-[color,translate] duration-150 ease-out group-hover:translate-x-0.5 group-hover:text-accent"
-              />
-            </span>
-            <span className="flex-1 text-sm/[1.5] text-pretty text-muted">
-              {item.description}
-            </span>
-            {item.platforms?.length ? (
-              <span className="text-[0.8125rem] text-muted">
-                <ItemTags item={item} />
-              </span>
-            ) : null}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Small links with an icon and a name, for short lists like my setup. */
-export function ProjectChips({ items }: { items: Item[] }) {
-  return (
-    <ul className="flex flex-wrap gap-2">
-      {items.map((item) => (
-        <li key={item.name}>
-          <Link
-            to="/projects/$slug"
-            params={{ slug: slugOf(item) }}
-            className="flex h-10 items-center gap-2.5 rounded-full bg-surface py-1 pr-4 pl-1 text-sm text-fg shadow-hairline-inset transition-[background-color,scale] duration-150 ease-out hover:bg-surface-hover active:scale-[0.97]"
-          >
-            <ProjectIcon item={item} size={32} className="rounded-full" />
-            {item.name}
-          </Link>
         </li>
       ))}
     </ul>

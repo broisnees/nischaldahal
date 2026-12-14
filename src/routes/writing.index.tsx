@@ -107,7 +107,6 @@ function Writing() {
                 >
                   <RowBody
                     title={post.title}
-                    description={post.description}
                     detail={post.date && formatDate(post.date)}
                   />
                 </Link>

@@ -114,7 +114,7 @@ export function RowBody({
   return (
     <>
       <span className="min-w-0">
-        <span className="block font-[550] text-fg">{title}</span>
+        <span className="block font-[550] text-pretty text-fg">{title}</span>
         {description && (
           <span className="mt-0.5 line-clamp-2 block text-sm/[1.5] text-pretty text-muted">
             {description}
