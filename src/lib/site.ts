@@ -9,13 +9,7 @@ export const PLATFORMS: Platform[] = [
 ];
 
 export type Category =
-  | "apps"
-  | "tools"
-  | "mcp"
-  | "skills"
-  | "npm"
-  | "extensions"
-  | "setup";
+  "apps" | "tools" | "mcp" | "skills" | "npm" | "extensions" | "setup";
 
 /** Every project sits in exactly one of these; the filter on /projects is one each. */
 export const CATEGORIES: {
@@ -154,7 +148,8 @@ export const PROJECTS: Item[] = [
   {
     name: "Pool Clash",
     slug: "pool",
-    href: gh("pool"),
+    href: "https://pool.ewiz.app",
+    repo: "broisnees/pool",
     description:
       "Online 8-ball pool in the browser: quick match, private rooms or a bot.",
     category: "apps",
@@ -341,6 +336,16 @@ export const PROJECTS: Item[] = [
   },
 
   // Libraries
+  {
+    name: "strokedb",
+    href: "https://stroke.click/studio",
+    repo: "stroke-app/stroke",
+    description:
+      "Opens your project's database in Stroke, or in the web studio when the app isn't installed.",
+    category: "npm",
+    install: "npx strokedb",
+    npm: "strokedb",
+  },
   {
     name: "prisma-type-generator",
     href: gh("prisma-type-generator"),

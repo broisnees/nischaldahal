@@ -1,0 +1,51 @@
+---
+title: "strokedb: Open your project's database in Stroke"
+published: 2026-12-14
+description: strokedb is an npx command that opens your project's database in Stroke, or in the private web studio at stroke.click/studio, and gives AI agents an MCP server for it.
+---
+
+strokedb opens your project's database in [Stroke](/projects/stroke) with one command. It finds the connection on its own, from an argument, `DATABASE_URL`, a `.env` file or a SQLite file in the folder. If the Stroke app is installed, it opens with the connection filled in. If it isn't, [stroke.click/studio](https://stroke.click/studio) opens in the browser with your tables, rows and a SQL console.
+
+```bash
+npx strokedb
+```
+
+## Where it finds the database
+
+1. An argument: `npx strokedb postgres://user:pass@localhost:5432/app` or `npx strokedb ./dev.db`
+2. `DATABASE_URL`, `POSTGRES_URL`, `MYSQL_URL`, `DB_URL` and similar keys in the environment
+3. The same keys in `.env`, `.env.development`, `.env.local` and `.env.development.local`
+4. A `.db` or `.sqlite` file in the folder, or in `prisma/`, `data/` or `db/`
+
+`file:./dev.db` URLs from Prisma and Drizzle resolve against the project folder. The web studio covers PostgreSQL, MySQL, MariaDB and SQLite.
+
+## How the web studio stays private
+
+A browser can't open a database connection, so strokedb runs a small bridge on `127.0.0.1` and the studio page sends it queries. The bridge listens on loopback only, answers only `https://stroke.click`, and only accepts requests that carry a random token kept in the link's `#fragment`, which is never sent to a server. It rejects any other `Host`, so a DNS-rebinding page can't reach it, and it stops on Ctrl+C. Queries go from your browser to your machine and never pass through stroke.click.
+
+## Sharing
+
+`npx strokedb --share` prints a second link that opens the studio on any device while the command runs. It goes through a relay at stroke.click, end-to-end encrypted with AES-256-GCM using a key that lives only in the link's fragment, so the relay passes ciphertext it can't read. Shared links are read-only unless you add `--write`, and the shared side gets its own read-only connection, so a statement can't talk its way into a write. Everyone on the link sees each other's cursor and edits live.
+
+## AI agents
+
+Add the MCP server once, and a coding agent can explore the database and open tables for you, even when it runs on another machine:
+
+```bash
+claude mcp add strokedb -- npx -y strokedb mcp
+```
+
+It offers four tools: `list_tables`, `describe_table`, `query` (one read-only statement, up to 100 rows) and `show_table`, which opens a table in your studio or in the app.
+
+## Options
+
+| Flag | |
+| --- | --- |
+| `--web` | Use the web studio even if the app is installed |
+| `--app` | Use the app, and fail if it isn't installed |
+| `--table <table>` | Open on this table |
+| `--share` | Also print a link that opens this studio on any device |
+| `--write` | With `--share` or `mcp`, allow edits and any SQL |
+| `--json` | Print the links as one JSON line |
+
+Safari blocks secure pages from calling `127.0.0.1`, so use Chrome, Edge or Firefox, or the desktop app. SQLite in the web studio needs Node 22.5 or newer.

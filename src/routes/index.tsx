@@ -1,4 +1,5 @@
 import {
+  Billiard01Icon,
   FileAttachmentIcon,
   GithubIcon,
   NewTwitterIcon,
@@ -24,6 +25,9 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
+
+/** Pool Clash, my online 8-ball game. */
+const POOL = "https://pool.ewiz.app";
 
 const LINKS = [
   { label: "GitHub", href: "https://github.com/broisnees", icon: GithubIcon },
@@ -69,6 +73,10 @@ function Home() {
           <Link to="/about" className={pill}>
             More about me
           </Link>
+          <a href={POOL} className={pill}>
+            <Icon icon={Billiard01Icon} size={14} className="text-accent" />
+            Play pool
+          </a>
         </div>
       </header>
 

@@ -42,6 +42,9 @@ export const Route = createRootRoute({
         name: "google-site-verification",
         content: "edGz_5Jr5VsLbGpxvQ3AZBAKtuEyNBgc_qtdthOPJKU",
       },
+      // Keeps the site verified with AdSense without loading its ~290 KB of
+      // scripts on every page; there are no ad slots on the site.
+      { name: "google-adsense-account", content: "ca-pub-6430477215422762" },
     ],
     links: [
       {
@@ -80,17 +83,6 @@ export const Route = createRootRoute({
         // viewport minus the scrollbar without a sideways scroll.
         children:
           "document.documentElement.style.setProperty('--sbw',innerWidth-document.documentElement.clientWidth+'px')",
-      },
-      {
-        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6430477215422762",
-        async: true,
-        crossOrigin: "anonymous",
-      },
-      {
-        children: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-L2HXER3J9C');`,
       },
     ],
   }),

@@ -48,6 +48,7 @@ import { Icon } from "./icon";
  */
 const LOGOS: Record<string, string> = {
   stroke: "/project-icons/stroke.png",
+  strokedb: "/project-icons/stroke.png",
   ewiz: "/project-icons/ewiz.png",
   discerns: "/project-icons/discerns.svg",
   safis: "/project-icons/safis.svg",
