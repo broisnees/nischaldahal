@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     ...seo({
       description:
-        "Nischal Dahal (@broisnees) is a full-stack engineer in Kathmandu, Nepal, building tools like Stroke and writing about web development.",
+        "Nischal Dahal (@broisnees) is a system architect, AI engineer and UI/UX designer in Kathmandu, Nepal, building tools like Stroke and writing about web development.",
       path: "/",
       type: "profile",
     }),
@@ -52,16 +52,18 @@ function Home() {
           Nischal Dahal
         </h1>
         <p className="mt-2 text-lg/[1.5] tracking-[-0.01em] text-muted">
-          Full-stack engineer in Kathmandu.
+          System architect and AI engineer in Kathmandu.
         </p>
         <p className="mt-6 text-[1.0625rem]/[1.65] tracking-[-0.01em] text-pretty">
-          I lead projects at AITC International, across web, Flutter apps and
-          infra. On the side I build my own tools: desktop apps like{" "}
+          I design the whole thing, from the database schema to the last pixel.
+          By day I lead projects at AITC International, across web, Flutter apps
+          and infra. On the side I build my own tools: desktop apps like{" "}
           <a href="https://stroke.click" className="link">
             Stroke
           </a>
-          , developer tools, and skills for AI coding agents. Platform-agnostic
-          and allergic to bloat.
+          , developer tools, and skills for AI coding agents. Platform-agnostic,
+          allergic to bloat, and I pipe things into{" "}
+          <code className="code-inline">{"<(...)"}</code> for fun.
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
           {LINKS.map((link) => (
