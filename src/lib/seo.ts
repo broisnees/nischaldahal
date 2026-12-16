@@ -9,8 +9,8 @@ export function absolute(path: string) {
   return new URL(path, SITE_URL).href;
 }
 
-/** A post's canonical URL: the formatted article, not agent mode's Markdown. */
-export const readPath = (slug: string) => `/writing/${slug}?mode=read`;
+/** A post's canonical URL. */
+export const readPath = (slug: string) => `/writing/${slug}`;
 
 type Seo = {
   /** Page name; the site name is appended. Omit on the home page. */
@@ -38,7 +38,7 @@ export function seo({
 }: Seo) {
   const fullTitle = title
     ? `${title} | ${NAME}`
-    : `${NAME} · Full-stack engineer in Kathmandu`;
+    : `${NAME} · System architect in Kathmandu`;
   const url = absolute(path);
   const imageUrl = absolute(image);
   const alt = imageAlt ?? title ?? NAME;
@@ -99,8 +99,8 @@ export const PERSON = {
   url: SITE_URL,
   image: absolute("/avatar.jpg"),
   description:
-    "Full-stack engineer in Kathmandu, Nepal. Builds desktop apps, developer tools, MCP servers and agent skills.",
-  jobTitle: "Full-stack engineer",
+    "System architect and AI engineer in Kathmandu, Nepal. Designs the whole thing, from the database schema to the last pixel: desktop apps, developer tools, MCP servers and agent skills.",
+  jobTitle: "System architect",
   worksFor: { "@type": "Organization", name: "AITC International" },
   address: {
     "@type": "PostalAddress",
@@ -132,7 +132,7 @@ export const WEBSITE = {
   "@id": WEBSITE_ID,
   url: SITE_URL,
   name: NAME,
-  description: "Projects and writing by Nischal Dahal, a full-stack engineer.",
+  description: "Projects and writing by Nischal Dahal, a system architect.",
   inLanguage: "en",
   publisher: { "@id": PERSON_ID },
 };

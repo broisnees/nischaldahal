@@ -1,20 +1,13 @@
 # phobos state
 
-_generated 2026-10-29T11:27Z · git fbc92f0 (redesign/minimal), 168 uncommitted — a snapshot, not the source of truth. Re-verify any file or line below against the live tree before acting on it._
+_generated 2026-11-02T06:27Z · git b8e3331 (redesign/minimal), 1 uncommitted — a snapshot, not the source of truth. Re-verify any file or line below against the live tree before acting on it._
 
 ## Working set (uncommitted)
 - .claude/phobos-activity.log
-- .claude/phobos-state.md
-- .dev.vars.example
-- .gitignore
-- README.md
-- app/.server/all-content.ts
-- app/.server/gallery/google-photos.ts
-- app/.server/gallery/shared-album.ts
 
 ## Recent activity
-edited: README.md, agent-view.tsx, gallery.functions.ts, gallery.server.ts, gallery.tsx +16 more · 592.1k out
-edited: README.md, agent-view.tsx, gallery.functions.ts, gallery.server.ts, gallery.tsx +16 more · 659k out
-edited: claude-sudo.svg, phobos.svg · 73.3k out
-— context compacted (auto) —
-edited: say-hi.tsx · 137.1k out
+edited: about.tsx · 0.8k out
+edited: index.tsx · 1.6k out
+edited: index.tsx, phone.mdx · 11.1k out
+edited: links.tsx · 1.7k out
+edited: redirects.ts · 21k out
