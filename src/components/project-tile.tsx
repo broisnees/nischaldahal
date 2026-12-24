@@ -1,12 +1,9 @@
-import {
-  ArrowRight01Icon,
-  NpmIcon,
-  StarIcon,
-} from "@hugeicons/core-free-icons";
+import { NpmIcon, StarIcon } from "@hugeicons/core-free-icons";
 import { Await, Link } from "@tanstack/react-router";
 import { Suspense } from "react";
 import { type Item, repoOf, slugOf } from "~/lib/site";
 import { cn } from "~/lib/utils";
+import { Bulb } from "./bulb";
 import { Icon } from "./icon";
 import { ProjectIcon } from "./project-icon";
 import { PLATFORM_ICONS } from "./tags";
@@ -59,14 +56,14 @@ export function ProjectRow({
     >
       <ProjectIcon item={item} size={48} />
       <span className="min-w-0 flex-1">
-        <span className="row-title block truncate text-lg/[1.4] font-[650] text-fg">
+        <span className="block truncate text-lg/[1.4] font-[650] text-fg">
           {item.name}
         </span>
         <span className="line-clamp-2 block text-base/[1.4] text-pretty text-muted">
           {item.description}
         </span>
       </span>
-      <span className="hidden h-12 shrink-0 items-center gap-3 sm:flex">
+      <span className="hidden h-12 shrink-0 items-center gap-3 empty:hidden sm:flex">
         {repo && stars && (
           // Its own boundary: Await adds none for a null fallback, and the
           // whole page would hide while the stars load.
@@ -87,11 +84,9 @@ export function ProjectRow({
           </Suspense>
         )}
         {!simple && <Runs item={item} />}
-        <Icon
-          icon={ArrowRight01Icon}
-          size={15}
-          className="row-arrow text-muted"
-        />
+      </span>
+      <span className="grid h-12 place-items-center">
+        <Bulb className="row-bulb" />
       </span>
     </Link>
   );

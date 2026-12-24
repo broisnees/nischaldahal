@@ -302,8 +302,7 @@ export const PROJECTS: Item[] = [
   // MCP servers
   {
     name: "wasper",
-    href: "https://studio.stroke.click",
-    repo: "broisnees/wasper",
+    href: gh("wasper"),
     description: "Host an MCP server and API proxy from any OpenAPI spec.",
     category: "mcp",
     platforms: ["macOS", "Linux"],

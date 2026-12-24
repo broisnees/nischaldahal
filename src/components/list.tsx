@@ -2,6 +2,7 @@ import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { cn } from "~/lib/utils";
+import { Bulb } from "./bulb";
 import { Icon } from "./icon";
 import { SlabEdge } from "./slab-edge";
 
@@ -24,6 +25,7 @@ export function PageHeader({
   description,
   icon,
   long = false,
+  figure = false,
   children,
 }: {
   title: ReactNode;
@@ -31,12 +33,20 @@ export function PageHeader({
   icon?: ReactNode;
   /** A sentence rather than a word or two (post titles): one size down. */
   long?: boolean;
+  /** My character beside the title, where there is room. */
+  figure?: boolean;
   children?: ReactNode;
 }) {
   return (
     <header className="full-bleed mb-12 sm:mb-16">
       <div className="slab on-slab">
-        <div className="shell pt-8 pb-6 sm:pt-14 sm:pb-8">
+        <div className="shell relative pt-8 pb-6 sm:pt-14 sm:pb-8">
+          {figure && (
+            <div aria-hidden className="header-figure">
+              <img src="/character.svg" alt="" width={215} height={232} />
+              <Bulb />
+            </div>
+          )}
           {icon && <div className="mb-5">{icon}</div>}
           <h1
             className={cn(
@@ -118,8 +128,7 @@ export function Section({
 }
 
 /** Classes for the link that wraps a `RowBody`. */
-export const rowClass =
-  "row flex flex-col gap-0.5 py-3 leading-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6";
+export const rowClass = "row flex items-start gap-4 py-3 leading-6";
 
 /** One list row: title (and description) on the left, a quiet fact on the right. */
 export function RowBody({
@@ -136,24 +145,31 @@ export function RowBody({
 }) {
   return (
     <>
-      <span className="min-w-0">
-        <span className="row-title block text-lg/[1.4] font-[650] text-pretty text-fg">
-          {title}
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+        <span className="min-w-0">
+          <span className="block text-lg/[1.4] font-[650] text-pretty text-fg">
+            {title}
+          </span>
+          {description && (
+            <span className="mt-0.5 line-clamp-2 block text-base/[1.45] text-pretty text-muted">
+              {description}
+            </span>
+          )}
+          {meta && (
+            <span className="mt-1 block text-[0.8125rem] text-muted">
+              {meta}
+            </span>
+          )}
         </span>
-        {description && (
-          <span className="mt-0.5 line-clamp-2 block text-base/[1.45] text-pretty text-muted">
-            {description}
+        {detail && (
+          <span
+            className={`shrink-0 whitespace-nowrap text-muted ${metaClass}`}
+          >
+            {detail}
           </span>
         )}
-        {meta && (
-          <span className="mt-1 block text-[0.8125rem] text-muted">{meta}</span>
-        )}
       </span>
-      {detail && (
-        <span className={`shrink-0 whitespace-nowrap text-muted ${metaClass}`}>
-          {detail}
-        </span>
-      )}
+      <Bulb className="row-bulb" />
     </>
   );
 }

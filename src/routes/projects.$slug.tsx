@@ -15,6 +15,7 @@ import { MdxBody } from "~/components/mdx";
 import { Contents, Facts } from "~/components/rail";
 import { getStars } from "~/lib/github.functions";
 import { projectContent } from "~/lib/mdx-content";
+import { questionsAbout } from "~/lib/answers";
 import { getProject } from "~/lib/projects.functions";
 import { absolute, AUTHOR, breadcrumbs, jsonLd, PERSON, seo } from "~/lib/seo";
 import {
@@ -67,6 +68,7 @@ export const Route = createFileRoute("/projects/$slug")({
       (x, i, all): x is string =>
         Boolean(x) && x !== project.name && all.indexOf(x) === i,
     );
+    const questions = questionsAbout(project);
     const links = [
       project.href.includes("github.com") ? undefined : project.href,
       repo && `https://github.com/${repo}`,
@@ -137,6 +139,20 @@ export const Route = createFileRoute("/projects/$slug")({
                   : {}),
                 author: AUTHOR,
               },
+          ...(questions.length
+            ? [
+                {
+                  "@type": "FAQPage",
+                  "@id": `${page}#questions`,
+                  about: { "@id": `${page}#project` },
+                  mainEntity: questions.map((q) => ({
+                    "@type": "Question",
+                    name: q.question,
+                    acceptedAnswer: { "@type": "Answer", text: q.answer },
+                  })),
+                },
+              ]
+            : []),
           PERSON,
           breadcrumbs([
             { name: "Projects", path: "/projects" },
@@ -156,6 +172,7 @@ export const Route = createFileRoute("/projects/$slug")({
 function ProjectPage() {
   const { project, stars } = Route.useLoaderData();
   const repo = repoOf(project);
+  const questions = questionsAbout(project);
   const isGitHub = project.href.includes("github.com");
 
   return (
@@ -234,6 +251,24 @@ function ProjectPage() {
             <MdxBody slug={project.slug} kind="projects" />
           ) : (
             <p>I haven’t written this one up yet.</p>
+          )}
+
+          {questions.length > 0 && (
+            <section aria-labelledby="questions" className="mt-16">
+              <h2 id="questions" className="display text-3xl">
+                Questions about {project.name}
+              </h2>
+              <dl className="mt-5 space-y-6">
+                {questions.map((q) => (
+                  <div key={q.question}>
+                    <dt className="text-lg/[1.4] font-[650] text-fg">
+                      {q.question}
+                    </dt>
+                    <dd className="mt-1 text-pretty">{q.answer}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           )}
         </div>
       </div>

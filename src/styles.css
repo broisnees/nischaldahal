@@ -232,55 +232,61 @@
 }
 
 /*
- * A list row: plain until pointed at, then its .row-title is underlined in the
- * page's wire color and its .row-arrow leans in. No fade on the line, so moving
- * down a list never leaves a second row lit.
+ * A list row with a light bulb at its end. Pointing at the row switches the
+ * bulb on, in the page's wire color, and its light falls across the row. It
+ * goes off at once, so moving down a list never leaves a second one lit.
  */
 @utility row {
+  position: relative;
+  isolation: isolate;
   border-radius: 8px;
 
-  & .row-title {
-    text-decoration: underline 3px transparent;
-    text-underline-offset: 4px;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -0.5rem -1.25rem;
+    z-index: -1;
+    background: radial-gradient(
+      75% 50% at calc(100% - 2.1rem) 50%,
+      light-dark(color-mix(in srgb, var(--wire) 75%, transparent), color-mix(in srgb, var(--wire) 45%, transparent)),
+      light-dark(color-mix(in srgb, var(--wire) 28%, transparent), color-mix(in srgb, var(--wire) 20%, transparent)) 45%,
+      transparent
+    );
+    mask-image: linear-gradient(to left, transparent, #000 2.5rem);
+    opacity: 0;
+    pointer-events: none;
   }
-  & .row-arrow {
-    transition: translate 150ms ease-out;
-  }
-  &:active .row-title {
-    text-decoration-color: var(--wire);
+  & .row-bulb {
+    width: 1.625rem;
+    height: 1.625rem;
+    color: var(--muted);
   }
 
-  @media (hover: hover) {
-    &:hover .row-title {
-      text-decoration-color: var(--wire);
+  &:is(:hover, :focus-visible, :active) {
+    --muted: var(--fg);
+    --bulb-glass: var(--wire);
+    --bulb-rays: 1;
+
+    &::before {
+      opacity: 1;
+      animation: switch-on 260ms linear;
     }
-    &:hover .row-arrow {
-      translate: 3px 0;
-    }
   }
 }
 
-/* Drawing on the page: marker lines, and the toolbar that floats over it. */
-.doodle path {
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.doodle > g > path {
-  fill: none;
-}
-.doodle-bar {
-  position: fixed;
-  bottom: calc(1rem + env(safe-area-inset-bottom));
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  border-radius: 999px;
-  background: #000000;
-  color: #ffffff;
-  box-shadow: 0 0 0 2px #ffffff;
-
-  @media print {
-    display: none;
+/* A bulb catching: a flash, a dip, then steady. */
+@keyframes switch-on {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  40% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 1;
   }
 }
 
@@ -459,6 +465,121 @@
   }
   .zap-label[data-live="true"] {
     scale: none;
+  }
+}
+
+/* The bulb that hangs beside the character: a cord, the glass, and its light. */
+.lamp {
+  --size: clamp(2.5rem, 6vw, 4.25rem);
+  position: absolute;
+  top: 0;
+  left: max(4%, 50% - 27rem);
+
+  &[data-on="true"] {
+    --bulb-glass: var(--wire-writing);
+    --bulb-rays: 1;
+  }
+}
+
+.lamp-light {
+  position: absolute;
+  top: calc(var(--size) * 2.4);
+  left: calc(var(--size) / 2);
+  width: calc(var(--size) * 12);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 208 46 / 0.5),
+    rgb(255 208 46 / 0.16) 45%,
+    transparent
+  );
+  /* Fades out before the header bar, which would cut it in a straight line. */
+  mask-image: linear-gradient(transparent 30%, #000 50%);
+  opacity: 0;
+  pointer-events: none;
+
+  .lamp[data-on="true"] & {
+    opacity: 1;
+    animation: switch-on 420ms linear;
+  }
+}
+
+.lamp-switch {
+  position: relative;
+  display: block;
+  width: var(--size);
+  cursor: pointer;
+  color: #ffffff;
+  transform-origin: top;
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      animation: sway 900ms ease-in-out;
+    }
+  }
+}
+
+.lamp-cord {
+  display: block;
+  width: 3px;
+  height: calc(var(--size) * 1.7);
+  margin-inline: auto;
+  background: currentColor;
+}
+
+/* Hangs by its screw cap. */
+.lamp-bulb {
+  width: 100%;
+  margin-top: -5%;
+  rotate: 180deg;
+}
+
+@keyframes sway {
+  25% {
+    transform: rotate(5deg);
+  }
+  50% {
+    transform: rotate(-3.5deg);
+  }
+  75% {
+    transform: rotate(1.5deg);
+  }
+}
+
+/* The character with an idea, standing on the edge of a section's header. */
+.header-figure {
+  --bulb-glass: #ffffff;
+  --bulb-rays: 1;
+  position: absolute;
+  right: 1.25rem;
+  bottom: -0.5rem;
+  display: none;
+
+  & img {
+    width: auto;
+    height: 14.5rem;
+  }
+  & svg {
+    position: absolute;
+    top: -0.75rem;
+    left: -2.75rem;
+    width: 3.75rem;
+    color: var(--ink);
+    animation: switch-on 420ms linear;
+  }
+
+  @media (min-width: 56rem) {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-light,
+  .header-figure svg,
+  .row::before {
+    animation: none !important;
   }
 }
 

@@ -73,6 +73,7 @@ function Ask() {
   return (
     <>
       <PageHeader
+        figure
         title="Ask me"
         description="Short, straight answers about me, the things I’ve built, and problems I’ve already solved."
       />

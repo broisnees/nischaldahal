@@ -1,4 +1,11 @@
-import { CATEGORIES, PROJECTS, slugOf, type Category } from "./site";
+import {
+  CATEGORIES,
+  type Category,
+  type Item,
+  PROJECTS,
+  repoOf,
+  slugOf,
+} from "./site";
 
 /**
  * Questions people (and answer engines) ask about me, answered once. The /ask
@@ -238,4 +245,43 @@ export function rank<T>(
     .filter((r) => r.score > 0)
     .sort((a, b) => b.score - a.score)
     .map((r) => r.item);
+}
+
+/**
+ * What people search next to a project's name, answered from what site.ts
+ * knows. On the page and in its FAQ structured data. My own setup repos aren't
+ * products, so they have none.
+ */
+export function questionsAbout(
+  project: Item & { metaDescription: string; hasWriteup: boolean },
+) {
+  if (!project.hasWriteup || project.category === "setup") return [];
+  const { name, install, platforms } = project;
+  const site = new URL(project.href).host;
+  const repo = repoOf(project);
+  const source = site === "github.com" ? `GitHub at github.com/${repo}` : site;
+  return [
+    { question: `What is ${name}?`, answer: project.metaDescription },
+    {
+      question: `Who made ${name}?`,
+      answer: `${name} is made by Nischal Dahal (@broisnees), a system architect and AI engineer in Kathmandu, Nepal.`,
+    },
+    ...(platforms?.length
+      ? [
+          {
+            question: `What does ${name} run on?`,
+            answer: `${name} runs on ${platforms
+              .map((p) => (p === "Web" ? "the web" : p))
+              .join(", ")
+              .replace(/, ([^,]*)$/, " and $1")}.`,
+          },
+        ]
+      : []),
+    {
+      question: `Where do I get ${name}?`,
+      answer: install
+        ? `Run ${install} to install ${name}. It lives on ${source}.`
+        : `${name} is on ${source}.`,
+    },
+  ];
 }

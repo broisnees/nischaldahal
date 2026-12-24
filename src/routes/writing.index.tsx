@@ -68,6 +68,7 @@ function Writing() {
   return (
     <>
       <PageHeader
+        figure
         title="Writing"
         description={
           <>

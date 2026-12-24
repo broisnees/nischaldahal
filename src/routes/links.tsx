@@ -11,6 +11,7 @@ import {
   SourceCodeIcon,
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
+import { Bulb } from "~/components/bulb";
 import { Icon } from "~/components/icon";
 import { PageHeader } from "~/components/list";
 import { breadcrumbs, jsonLd, seo } from "~/lib/seo";
@@ -44,7 +45,7 @@ const ICONS: Record<string, IconSvgElement> = {
 function Links() {
   return (
     <>
-      <PageHeader title="Links" description="Where else to find me." />
+      <PageHeader figure title="Links" description="Where else to find me." />
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {PROFILES.map((p) => (
           <li key={p.name}>
@@ -60,16 +61,12 @@ function Links() {
                 className="shrink-0 text-fg"
               />
               <span className="min-w-0 flex-1">
-                <span className="row-title block text-lg/[1.3] font-[650] text-fg">
+                <span className="block text-lg/[1.3] font-[650] text-fg">
                   {p.name}
                 </span>
                 <span className="block truncate text-muted">{p.handle}</span>
               </span>
-              <Icon
-                icon={ArrowUpRight01Icon}
-                size={20}
-                className="row-arrow shrink-0 text-fg"
-              />
+              <Bulb className="row-bulb" />
             </a>
           </li>
         ))}

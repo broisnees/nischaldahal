@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 import { Character } from "~/components/character";
 import { Icon } from "~/components/icon";
+import { Lamp } from "~/components/lamp";
 import { More, RowBody, rowClass, Section } from "~/components/list";
 import { ProjectList } from "~/components/project-tile";
 import { SlabEdge } from "~/components/slab-edge";
@@ -37,6 +38,11 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
+/** Everything not already on this page, so each project is one click away. */
+const OTHERS = PROJECTS.filter(
+  (p) => !FEATURED.includes(p) && !SETUP.includes(p),
+);
+
 /** The questions worth a spot on the home page. */
 const ASKED = ["what-is-stroke", "esewa-khalti", "mcp-servers", "contact"];
 
@@ -57,7 +63,8 @@ function Home() {
     <>
       <header className="full-bleed">
         <div className="slab on-slab overflow-hidden">
-          <div className="shell flex flex-col items-center pt-4 sm:pt-14">
+          <div className="shell relative flex flex-col items-center pt-4 sm:pt-14">
+            <Lamp />
             <Character onPoke={surprise} />
             {/* The character stands on the name. */}
             <h1 className="display home-name -mt-[0.06em]">Nischal Dahal</h1>
@@ -96,6 +103,23 @@ function Home() {
             simple
             className="grid gap-x-12 gap-y-1 lg:grid-cols-2"
           />
+          <nav aria-label="Projects by name" className="mt-8">
+            <p className="font-[650] text-fg">Or go straight to one</p>
+            <ul className="-mx-2 mt-1 flex flex-wrap">
+              {OTHERS.map((p) => (
+                <li key={p.name}>
+                  <Link
+                    to="/projects/$slug"
+                    params={{ slug: slugOf(p) }}
+                    title={p.description}
+                    className="block rounded-md px-2 py-1.5 hover:text-fg hover:underline"
+                  >
+                    {p.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <More to="/projects">All {PROJECTS.length} projects</More>
         </Section>
       </div>

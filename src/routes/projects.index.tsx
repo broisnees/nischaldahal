@@ -102,6 +102,7 @@ function Projects() {
   return (
     <>
       <PageHeader
+        figure
         title="Projects"
         description="Apps, developer tools, agent skills and packages I’ve built."
       />

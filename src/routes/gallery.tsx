@@ -28,6 +28,7 @@ function Gallery() {
   return (
     <>
       <PageHeader
+        figure
         title="Gallery"
         description={
           <>
