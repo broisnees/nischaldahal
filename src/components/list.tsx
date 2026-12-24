@@ -117,12 +117,9 @@ export function Section({
   );
 }
 
-/**
- * Classes for the link that wraps a `RowBody`. Text stays on the column edge;
- * the hover color reaches 16px outside it.
- */
+/** Classes for the link that wraps a `RowBody`. */
 export const rowClass =
-  "flood -mx-4 flex flex-col gap-0.5 px-4 py-3 leading-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6";
+  "row flex flex-col gap-0.5 py-3 leading-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6";
 
 /** One list row: title (and description) on the left, a quiet fact on the right. */
 export function RowBody({
@@ -140,7 +137,7 @@ export function RowBody({
   return (
     <>
       <span className="min-w-0">
-        <span className="block text-lg/[1.4] font-[650] text-pretty text-fg">
+        <span className="row-title block text-lg/[1.4] font-[650] text-pretty text-fg">
           {title}
         </span>
         {description && (

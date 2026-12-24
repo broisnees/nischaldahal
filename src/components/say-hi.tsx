@@ -131,7 +131,7 @@ export function SayHi() {
         aria-expanded={open}
         aria-controls={mounted ? id : undefined}
         onClick={() => (open ? hide() : show())}
-        className="button-solid h-10 px-5"
+        className="button-solid h-10 px-3 min-[25rem]:px-5"
       >
         Say hi
       </button>

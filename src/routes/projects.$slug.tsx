@@ -58,6 +58,15 @@ export const Route = createFileRoute("/projects/$slug")({
     const page = absolute(`/projects/${project.slug}`);
     const logo = projectLogo(project.slug);
     const library = project.category === "npm";
+    // Other spellings people search: "stroke" for stroke.click, the npm name.
+    const alternateName = [
+      project.name.replace(/\.(click|fyi|app)$/, ""),
+      project.slug,
+      project.npm,
+    ].filter(
+      (x, i, all): x is string =>
+        Boolean(x) && x !== project.name && all.indexOf(x) === i,
+    );
     const links = [
       project.href.includes("github.com") ? undefined : project.href,
       repo && `https://github.com/${repo}`,
@@ -87,6 +96,7 @@ export const Route = createFileRoute("/projects/$slug")({
                 "@type": "SoftwareSourceCode",
                 "@id": `${page}#project`,
                 name: project.name,
+                ...(alternateName.length ? { alternateName } : {}),
                 description: project.metaDescription,
                 url: page,
                 ...(repo
@@ -106,6 +116,7 @@ export const Route = createFileRoute("/projects/$slug")({
                 "@type": "SoftwareApplication",
                 "@id": `${page}#project`,
                 name: project.name,
+                ...(alternateName.length ? { alternateName } : {}),
                 description: project.metaDescription,
                 url: page,
                 applicationCategory:
@@ -236,11 +247,17 @@ function ProjectPage() {
   );
 }
 
-/** Up to four more from the same category, so readers (and crawlers) keep going. */
+/**
+ * The next four in the same category, wrapping around, so every project is
+ * linked from as many pages as its neighbors.
+ */
 function Related({ project }: { project: Item & { slug: string } }) {
-  const related = PROJECTS.filter(
-    (p) => p.category === project.category && slugOf(p) !== project.slug,
-  ).slice(0, 4);
+  const group = PROJECTS.filter((p) => p.category === project.category);
+  const here = group.findIndex((p) => slugOf(p) === project.slug);
+  const related = [...group.slice(here + 1), ...group.slice(0, here)].slice(
+    0,
+    4,
+  );
   if (related.length === 0) return null;
   return (
     <section aria-labelledby="related" className="mt-24">

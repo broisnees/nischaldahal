@@ -231,26 +231,56 @@
   }
 }
 
-/* A list row that floods with the page's wire color; its text goes black. */
-@utility flood {
-  border-radius: 14px;
-  transition: background-color 120ms ease-out;
+/*
+ * A list row: plain until pointed at, then its .row-title is underlined in the
+ * page's wire color and its .row-arrow leans in. No fade on the line, so moving
+ * down a list never leaves a second row lit.
+ */
+@utility row {
+  border-radius: 8px;
 
-  @media (hover: hover) {
-    &:hover {
-      background: var(--wire);
-      --fg: #000000;
-      --text: #000000;
-      --muted: #000000;
-      --faint: #000000;
-      --accent: #000000;
-    }
+  & .row-title {
+    text-decoration: underline 3px transparent;
+    text-underline-offset: 4px;
+  }
+  & .row-arrow {
+    transition: translate 150ms ease-out;
+  }
+  &:active .row-title {
+    text-decoration-color: var(--wire);
   }
 
-  &:active {
-    background: var(--wire);
-    --fg: #000000;
-    --muted: #000000;
+  @media (hover: hover) {
+    &:hover .row-title {
+      text-decoration-color: var(--wire);
+    }
+    &:hover .row-arrow {
+      translate: 3px 0;
+    }
+  }
+}
+
+/* Drawing on the page: marker lines, and the toolbar that floats over it. */
+.doodle path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.doodle > g > path {
+  fill: none;
+}
+.doodle-bar {
+  position: fixed;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  background: #000000;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px #ffffff;
+
+  @media print {
+    display: none;
   }
 }
 

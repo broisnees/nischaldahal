@@ -7,7 +7,8 @@ import {
   useLocation,
 } from "@tanstack/react-router";
 import { PostHogProvider } from "@posthog/react";
-import type { ReactNode } from "react";
+import { type ReactNode, useRef, useState } from "react";
+import { Doodle, DrawButton } from "~/components/doodle";
 import { KathmanduTime } from "~/components/kathmandu-time";
 import { metaClass, PageHeader } from "~/components/list";
 import { SayHi } from "~/components/say-hi";
@@ -125,7 +126,11 @@ const FOOTER = [
 function RootDocument({ children }: { children: ReactNode }) {
   // Undefined when the root itself errored; fall back to following the OS.
   const theme = Route.useLoaderData()?.theme ?? "system";
-  const zone = useLocation({ select: (l) => zoneOf(l.pathname) });
+  const path = useLocation({ select: (l) => l.pathname });
+  const zone = zoneOf(path);
+  // The page being drawn on, so leaving it (the back button) ends drawing.
+  const [drawing, setDrawing] = useState<string>();
+  const drawButton = useRef<HTMLButtonElement>(null);
   useOutboundTags();
 
   return (
@@ -143,7 +148,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         suppressHydrationWarning
       >
         <Analytics>
-          <div data-zone={zone}>
+          <div data-zone={zone} className="relative min-h-dvh">
             <a
               href="#main"
               className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-bg focus:px-3 focus:py-2 focus:text-fg"
@@ -151,11 +156,11 @@ function RootDocument({ children }: { children: ReactNode }) {
               Skip to content
             </a>
             <div className="slab on-slab relative z-10">
-              <header className="shell flex flex-wrap items-center gap-x-6 gap-y-1 py-4">
+              <header className="shell flex flex-wrap items-center gap-x-2 gap-y-1 py-4 lg:gap-x-6">
                 {/* The home page already says my name, as big as it gets. */}
                 <Link
                   to="/"
-                  className="display mr-auto rounded-md py-1 text-xl"
+                  className="display mr-auto rounded-md py-1 text-lg min-[25rem]:text-xl"
                   aria-label="Nischal Dahal, home"
                 >
                   {zone === "home" ? "@broisnees" : "Nischal Dahal"}
@@ -163,16 +168,16 @@ function RootDocument({ children }: { children: ReactNode }) {
                 <nav
                   aria-label="Main"
                   className={cn(
-                    "order-last -mx-[1.6vw] flex w-[calc(100%+3.2vw)] justify-between sm:order-none sm:mx-0 sm:w-auto sm:gap-1",
+                    "order-last -mx-[1.6vw] flex w-[calc(100%+3.2vw)] justify-between md:order-none md:mx-0 md:w-auto md:gap-1",
                     // On a phone the home page has the same links, bigger.
-                    zone === "home" && "hidden sm:flex",
+                    zone === "home" && "hidden md:flex",
                   )}
                 >
                   {ZONES.map((item) => (
                     <Link
                       key={item.to}
                       to={item.to}
-                      className="flex h-10 items-center rounded-full px-[1.6vw] text-[clamp(0.8125rem,4.2vw,1rem)] font-[550] underline-offset-[0.3em] hover:underline hover:decoration-2 sm:px-3"
+                      className="flex h-10 items-center rounded-full px-[1.6vw] text-[clamp(0.8125rem,4.2vw,1rem)] font-[550] underline-offset-[0.3em] hover:underline hover:decoration-2 md:px-2 lg:px-3"
                       activeProps={{
                         className: "underline decoration-[3px]",
                       }}
@@ -181,6 +186,7 @@ function RootDocument({ children }: { children: ReactNode }) {
                     </Link>
                   ))}
                 </nav>
+                <DrawButton ref={drawButton} onClick={() => setDrawing(path)} />
                 <SayHi />
               </header>
             </div>
@@ -221,6 +227,15 @@ function RootDocument({ children }: { children: ReactNode }) {
                 </div>
               </div>
             </footer>
+            <Doodle
+              key={path}
+              path={path}
+              on={drawing === path}
+              onClose={() => {
+                setDrawing(undefined);
+                drawButton.current?.focus();
+              }}
+            />
           </div>
         </Analytics>
         <Scripts />

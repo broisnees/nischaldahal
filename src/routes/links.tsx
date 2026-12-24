@@ -52,7 +52,7 @@ function Links() {
               href={p.href}
               target="_blank"
               rel="noopener"
-              className="flood flex items-center gap-4 bg-surface p-5 active:scale-[0.98]"
+              className="row flex items-center gap-4 p-5 shadow-hairline-inset"
             >
               <Icon
                 icon={ICONS[p.name] ?? ArrowUpRight01Icon}
@@ -60,7 +60,7 @@ function Links() {
                 className="shrink-0 text-fg"
               />
               <span className="min-w-0 flex-1">
-                <span className="block text-lg/[1.3] font-[650] text-fg">
+                <span className="row-title block text-lg/[1.3] font-[650] text-fg">
                   {p.name}
                 </span>
                 <span className="block truncate text-muted">{p.handle}</span>
@@ -68,7 +68,7 @@ function Links() {
               <Icon
                 icon={ArrowUpRight01Icon}
                 size={20}
-                className="shrink-0 text-fg"
+                className="row-arrow shrink-0 text-fg"
               />
             </a>
           </li>

@@ -43,27 +43,30 @@ function Runs({ item }: { item: Item }) {
 export function ProjectRow({
   item,
   stars,
+  simple = false,
 }: {
   item: Item;
   stars?: Promise<Record<string, number>>;
+  /** Leaves out the platform icons. */
+  simple?: boolean;
 }) {
   const repo = repoOf(item);
   return (
     <Link
       to="/projects/$slug"
       params={{ slug: slugOf(item) }}
-      className="flood group -mx-4 flex items-center gap-4 px-4 py-3"
+      className="row flex items-start gap-4 py-3"
     >
       <ProjectIcon item={item} size={48} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-lg/[1.4] font-[650] text-fg">
+        <span className="row-title block truncate text-lg/[1.4] font-[650] text-fg">
           {item.name}
         </span>
         <span className="line-clamp-2 block text-base/[1.4] text-pretty text-muted">
           {item.description}
         </span>
       </span>
-      <span className="hidden shrink-0 items-center gap-3 sm:flex">
+      <span className="hidden h-12 shrink-0 items-center gap-3 sm:flex">
         {repo && stars && (
           // Its own boundary: Await adds none for a null fallback, and the
           // whole page would hide while the stars load.
@@ -83,8 +86,12 @@ export function ProjectRow({
             </Await>
           </Suspense>
         )}
-        <Runs item={item} />
-        <Icon icon={ArrowRight01Icon} size={15} className="text-muted" />
+        {!simple && <Runs item={item} />}
+        <Icon
+          icon={ArrowRight01Icon}
+          size={15}
+          className="row-arrow text-muted"
+        />
       </span>
     </Link>
   );
@@ -93,17 +100,19 @@ export function ProjectRow({
 export function ProjectList({
   items,
   stars,
+  simple,
   className,
 }: {
   items: Item[];
   stars?: Promise<Record<string, number>>;
+  simple?: boolean;
   className?: string;
 }) {
   return (
     <ul className={cn("flex flex-col", className)}>
       {items.map((item) => (
         <li key={item.name}>
-          <ProjectRow item={item} stars={stars} />
+          <ProjectRow item={item} stars={stars} simple={simple} />
         </li>
       ))}
     </ul>

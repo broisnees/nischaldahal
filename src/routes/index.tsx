@@ -93,6 +93,7 @@ function Home() {
         <Section title="Start with these">
           <ProjectList
             items={FEATURED}
+            simple
             className="grid gap-x-12 gap-y-1 lg:grid-cols-2"
           />
           <More to="/projects">All {PROJECTS.length} projects</More>
@@ -169,6 +170,7 @@ function Home() {
           </p>
           <ProjectList
             items={SETUP}
+            simple
             className="grid gap-x-12 gap-y-1 lg:grid-cols-2"
           />
         </Section>
