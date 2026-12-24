@@ -18,8 +18,6 @@ import { SITE_URL } from "~/lib/seo";
 import { useOutboundTags } from "~/lib/outbound";
 import { getTheme, type Theme } from "~/lib/theme.functions";
 import appCss from "~/styles.css?url";
-import adwaitaSans400 from "@fontsource/adwaita-sans/files/adwaita-sans-latin-400-normal.woff2?url";
-import adwaitaSans600 from "@fontsource/adwaita-sans/files/adwaita-sans-latin-600-normal.woff2?url";
 
 const BG = { light: "#fcfcfd", dark: "#09090b" };
 
@@ -64,20 +62,6 @@ export const Route = createRootRoute({
       },
     ],
     links: [
-      {
-        rel: "preload",
-        href: adwaitaSans400,
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "preload",
-        href: adwaitaSans600,
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico?v=2", sizes: "32x32" },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
@@ -105,7 +89,7 @@ export const Route = createRootRoute({
     scripts: [
       {
         children:
-          "document.documentElement.style.setProperty('--sbw',innerWidth-document.documentElement.clientWidth+'px')",
+          "document.documentElement.style.setProperty('--sbw',innerWidth-document.documentElement.clientWidth+'px');if(/Win|Linux/i.test(navigator.platform||navigator.userAgent)&&!/Android/i.test(navigator.userAgent))document.documentElement.dataset.font='adwaita'",
       },
     ],
   }),
@@ -153,7 +137,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body
-        className="page-atmosphere min-h-dvh font-sans text-[0.9375rem]/[1.6] antialiased"
+        className="min-h-dvh font-sans text-[0.9375rem]/[1.6] antialiased"
         suppressHydrationWarning
       >
         <Analytics>

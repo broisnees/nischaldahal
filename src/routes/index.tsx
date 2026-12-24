@@ -4,13 +4,11 @@ import {
   GithubIcon,
   NewTwitterIcon,
 } from "@hugeicons/core-free-icons";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { CharacterStage } from "~/components/character-stage";
 import { Icon } from "~/components/icon";
-import { KathmanduTime } from "~/components/kathmandu-time";
 import { More, Section } from "~/components/list";
 import { ProjectIndex } from "~/components/project-tile";
-import { listPosts } from "~/lib/posts.functions";
 import {
   absolute,
   DEFAULT_KEYWORDS,
@@ -19,10 +17,9 @@ import {
   seo,
   WEBSITE,
 } from "~/lib/seo";
-import { CURRENT, formatDate, PROJECTS, SELECTED, slugOf } from "~/lib/site";
+import { CURRENT, PROJECTS, SELECTED, slugOf } from "~/lib/site";
 
 export const Route = createFileRoute("/")({
-  loader: () => listPosts(),
   head: () => ({
     ...seo({
       description:
@@ -70,19 +67,10 @@ const LINKS = [
 ];
 
 function Home() {
-  const allPosts = Route.useLoaderData();
-  const posts = allPosts.slice(0, 5);
-
   return (
     <>
       <header className="flex items-start justify-between gap-6 sm:items-center sm:gap-10">
         <div className="min-w-0">
-          <p className="mb-3 inline-flex items-center gap-2 font-mono text-xs text-muted">
-            <span aria-hidden className="status-dot" />
-            <span>
-              Kathmandu · <KathmanduTime />
-            </span>
-          </p>
           <h1 className="display text-[2rem]/[1.1] tracking-[-0.035em] sm:text-[2.5rem]/[1.08]">
             Nischal Dahal
           </h1>
@@ -121,36 +109,6 @@ function Home() {
       >
         <ProjectIndex items={CURRENT} showcase />
       </Section>
-
-      {posts.length > 0 && (
-        <Section
-          title="Writing"
-          id="writing"
-          aside={<More to="/writing">All {allPosts.length} posts</More>}
-          className="mt-11 sm:mt-14"
-        >
-          <ul className="spotlight-list space-y-0.5">
-            {posts.map((post) => (
-              <li key={post.slug}>
-                <Link
-                  to="/writing/$slug"
-                  params={{ slug: post.slug }}
-                  className="-mx-3 flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition-[background-color] duration-150 ease-out hover:bg-surface sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
-                >
-                  <span className="min-w-0 text-[0.9375rem] font-[500] text-pretty text-fg">
-                    {post.title}
-                  </span>
-                  {post.date && (
-                    <span className="shrink-0 font-mono text-xs text-muted tabular-nums">
-                      {formatDate(post.date)}
-                    </span>
-                  )}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
     </>
   );
 }

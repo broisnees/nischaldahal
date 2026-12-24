@@ -1,17 +1,25 @@
 ---
-title: "pentine: One endless board for learning"
+title: "pentine: Open-Source Endless Learning Board in Rust"
 published: 2026-12-24
-description: pentine is an open-source desktop learning app written in Rust with text, LaTeX, ink, live graphs, spreadsheets, workflows, slides, flashcards, and a built-in MCP server.
+updated: 2026-12-24
+description: pentine is an open-source desktop learning workspace written in Rust combining Markdown, LaTeX math, freehand ink, live graphs, spreadsheets, diagrams, workflows, flashcards, and an MCP server on one endless board.
 ---
 
-pentine is a desktop app for learning and thinking on one endless board. Text, Markdown with LaTeX, highlighted code, Mermaid diagrams, freehand ink, live graphs, spreadsheets, workflows, kanban boards, videos, slides, and flashcards all share the same page.
+pentine is an open-source desktop workspace for learning and visual thinking on one endless board. Built in Rust with [Rune](https://github.com/anomalyco/rune), it puts every study and diagramming tool on a single canvas with no edges.
 
-It also ships with a CLI and a built-in MCP server so AI agents can read, inspect, and draw directly on the same board. Built in Rust with [Rune](https://github.com/anomalyco/rune).
+Source: [panelab/pentine](https://github.com/panelab/pentine)
 
-## Run it
+## Key features
 
-```sh
+- **Rich text, math, and diagrams:** Inline Markdown, LaTeX equations (`$inline$` and `$$display$$`), syntax-highlighted code blocks, and live Mermaid diagrams edited in place.
+- **Freehand ink & visual tools:** Sketch diagrams by hand alongside live derivative and function graphs, embedded spreadsheets, kanban boards, workflows, videos, and slides.
+- **Built-in flashcards:** Turn concepts directly on your board into review cards without switching apps.
+- **CLI and MCP server:** Give AI agents direct access to read, inspect, and draw diagrams or workflows onto the same page.
+
+## Run from source
+
+```bash
+git clone https://github.com/panelab/pentine.git
+cd pentine
 cargo run --release
 ```
-
-Source code is at [panelab/pentine](https://github.com/panelab/pentine).

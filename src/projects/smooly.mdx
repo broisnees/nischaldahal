@@ -1,33 +1,20 @@
 ---
-title: "smooly: Momentum scrolling and mouse remapping for any OS"
+title: "smooly: Smooth Scrolling & Mouse Remapping for macOS, Windows, and Linux"
 published: 2026-12-14
-description: smooly is a small native tray app for Windows, macOS and Linux that adds momentum scrolling, button remapping, gestures, pointer tuning and per-app profiles to any mouse.
+updated: 2026-12-24
+description: smooly (smooly.pages.dev) is a free, open-source mouse utility for macOS, Windows, and Linux adding momentum scrolling, 65+ button actions, trackpad-style gestures, macros, and per-app profiles to any mouse.
 ---
 
-smooly makes any mouse feel premium on Windows, macOS and Linux. It's one small native app that lives in the tray (the menu bar on macOS) and adds momentum scrolling, button remapping, gestures, pointer tuning and per-app profiles. It started as a Windows-only app, and the Linux version was a separate Rust daemon for Hyprland. Both now live in one codebase at [panelab/smooly](https://github.com/panelab/smooly): a C++ engine per platform and one Qt Quick settings window for all three.
+smooly is a free, open-source native utility that brings trackpad-smooth momentum scrolling, button remapping, gestures, and per-app profiles to any mouse on macOS, Windows, and Linux.
 
-## Platforms
+Website: [smooly.pages.dev](https://smooly.pages.dev) | Source: [panelab/smooly](https://github.com/panelab/smooly)
 
-| | Windows 10/11 | macOS 12+ | Linux (X11 and Wayland) |
-|---|---|---|---|
-| How it sees the mouse | low-level hooks | event tap (Accessibility) | evdev grab and a uinput virtual pointer |
-| Momentum scrolling, speed, acceleration, glide | ✓ | ✓ (real wheels; trackpads untouched) | ✓ (hi-res wheel events) |
-| Buttons, Click + Scroll, Click + Drag, flicks, shapes, macros | ✓ | ✓ (no precision drag, window drag, rotate) | ✓ (no window drag, rotate, on-screen trail) |
-| Per-app rules and profiles | program, path, class, title | bundle id or app name | window class or title (Hyprland, X11) |
-| Pointer speed, custom acceleration curve | ✓ | system setting | curve only |
-| Cursor themes, Logitech HID++ | ✓ | | |
+## Key features
 
-## Features
-
-- **Momentum scrolling.** Wheel notches become smooth, eased motion, from Low (snappy) to Buttery (long glide), with a Glide slider on top. Short scrolls stay responsive.
-- **Physical deceleration.** Each notch cruises at a constant speed, then hands off to a drag curve (`v' = −a·v^b`), the same hybrid model [Mac Mouse Fix](https://github.com/noah-nuebling/mac-mouse-fix) uses. The tail is integrated in closed form, so a glide ends exactly where it should, with no jump on the last frame.
-- **Paced to the screen.** Frames match the refresh rate of the monitor under the cursor, from 60 to 240 Hz. Hi-res and free-spinning wheels scroll the right distance.
-- **Glides stop when they should.** A click, a new modifier, or moving onto another app ends the glide. One notch against a running glide stops it dead, like resting a finger on a trackpad.
-- **Buttons.** Middle, back, forward, tilt, the Logitech thumb button, chords and modifier + button combinations each get Click, Double, Triple, Hold, Repeat and Release-after-hold, bound to any of 65 actions. Click + Scroll and Click + Drag add pan with inertia, autoscroll, window move and resize, flick gestures in eight directions, and shapes you draw.
-- **Macros.** Steps like `ctrl+c, wait 100ms, alt+tab, "typed text", click` in one action.
-- **Pointer.** OS pointer speed, a custom acceleration curve applied live from the mouse's own counts, and shake to locate.
-- **Profiles.** Every setting can differ per profile, per app (by exe, path, window class or title) and per mouse. Known conflicts like Blender, CAD apps and games get a one-time suggestion to add a rule.
-- **Signed updates.** smooly checks once a day and asks before installing. Sparkle on macOS, WinSparkle on Windows and an in-place AppImage updater on Linux all check an Ed25519 signature first.
+- **Physical momentum scrolling:** Smooth, refresh-rate-paced scrolling (60 to 240 Hz) with natural deceleration that stops instantly on reverse scroll or click.
+- **Button remapping & gestures:** Map middle, side, and tilt buttons across Click, Double, Hold, Click + Scroll, and Click + Drag to 65+ actions, Spaces/Mission Control swipes, and macros.
+- **Per-app and per-mouse profiles:** Custom rules per application or connected mouse, with built-in awareness for CAD apps, Blender, and games.
+- **Lightweight native engine:** Platform-native C++ engines (CGEventTap on macOS, low-level hooks on Windows, evdev/uinput on Linux X11 & Wayland) with one small Qt Quick tray window.
 
 ## Install
 
@@ -43,29 +30,4 @@ Windows (PowerShell):
 irm https://raw.githubusercontent.com/panelab/smooly/master/install.ps1 | iex
 ```
 
-The script picks the right package for the system: Homebrew on macOS, Scoop on Windows, the AUR on Arch-based systems, a module snippet on NixOS and the AppImage everywhere else. To install it by hand:
-
-| System | Command |
-|---|---|
-| macOS (Homebrew) | `brew tap panelab/smooly https://github.com/panelab/smooly && brew install --cask smooly` |
-| Windows (Scoop) | `scoop bucket add smooly https://github.com/panelab/smooly && scoop install smooly` |
-| Arch, Omarchy, Manjaro | `paru -S smooly-bin` (prebuilt) or `paru -S smooly` (from source) |
-| NixOS | `inputs.smooly.url = "github:panelab/smooly"`, then `programs.smooly.enable = true` |
-
-The [Releases](https://github.com/panelab/smooly/releases) page has the Windows installer and portable zip, the macOS disk image and the Linux AppImage.
-
-On macOS, smooly asks for Accessibility access on first launch. On Linux it reads the mouse below the compositor, so it needs the `input` group and write access to `/dev/uinput` once. The one-line installer sets both up.
-
-## Using it
-
-The settings window opens on launch, and closing it leaves smooly running in the tray. Everything applies live. `Ctrl+Alt+Shift+S` pauses and resumes it on Windows, and `smooly --toggle` does the same from a shell on any platform. Windows blocks it from affecting apps that run as administrator.
-
-## How it works
-
-`src/core` holds the portable parts with no Qt: the settings model, `config.ini` storage and profiles, the scroll physics and the shape reader. Each platform has its own engine. Windows uses low-level hooks and `SendInput`, macOS a `CGEventTap`, and Linux grabs the mouse with evdev and re-emits it through a uinput virtual pointer, with Hyprland and X11 focus tracking for per-app rules. The Qt Quick app on top is the tray, the single-instance guard and the settings window.
-
-```bash
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-ctest --test-dir build --output-on-failure
-```
+Also available via Homebrew (`panelab/smooly`), Scoop, AUR (`smooly-bin`), NixOS, and [GitHub Releases](https://github.com/panelab/smooly/releases).

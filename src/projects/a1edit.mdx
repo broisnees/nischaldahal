@@ -1,34 +1,27 @@
 ---
-title: "A1Edit: A free, open-source video editor like Premiere Pro"
+title: "A1Edit: Free Open-Source Video Editor Like Premiere Pro"
 published: 2026-12-14
-description: A1Edit is a free, open-source, GPU-rendered video editor for Windows, macOS and Linux, with Premiere Pro's panels, tools, shortcuts and menus, written in C++ and Qt Quick.
+updated: 2026-12-24
+description: A1Edit (a1edit.app) is a free, open-source, GPU-accelerated video editor for macOS, Windows, and Linux built in C++ and Qt Quick with Premiere Pro workflows, local AI masking, and an MCP server.
 ---
 
-A1Edit is a free, open-source video editor that works the way Premiere Pro does. It has the same panels, tools, shortcuts and menus, written from scratch in C++ and Qt Quick, and runs on Windows, macOS and Linux. If you know Premiere, you already know A1Edit. Its feature list follows Premiere's menus, panels, shortcuts, preferences, effects and export settings item by item, and 1,486 of its 1,487 items are done.
+A1Edit is a free, open-source, GPU-accelerated video editor for macOS, Windows, and Linux. Written from scratch in C++ and Qt Quick, it brings Premiere Pro's familiar timeline, tools, panels, and shortcuts without a subscription.
 
-It's in public beta, currently 0.0.2-beta. The site is [a1edit.app](https://a1edit.app).
+Website: [a1edit.app](https://a1edit.app) | Source: [panelab/a1edit](https://github.com/panelab/a1edit)
 
-## Features
+## Key features
 
-- **Projects.** Several sequences per project, bins with list, icon and freeform views, subclips, proxies, Link Media, Productions, watch folders, autosave with crash recovery, and AAF, XML, EDL and ALE interchange.
-- **Timeline.** Every Premiere tool (Selection, Track Select, Ripple, Roll, Rate Stretch, Razor, Slip, Slide, Pen, Hand, Zoom, Type), trim mode, sync locks, markers, nests, multi-camera editing, captions, adjustment layers and render previews.
-- **Effects.** Motion, Opacity and Time Remapping, about 200 video and audio effects and transitions, keyframes with value and speed graphs, masks with tracking, presets and OpenFX plug-ins.
-- **AI tools that run on your computer.** The Object Mask tool selects an object with one click and tracks its outline across frames. Remove Background has four models. Models download on request and run on the CPU or an NVIDIA GPU.
-- **Color.** The Lumetri Color panel (Basic, Creative looks and LUTs, curves, wheels, HSL Secondary, vignette), Comparison View, Lumetri Scopes, and HDR and log footage tone-mapped to the sequence.
-- **Graphics.** Text, shapes, images and video as layers in one graphic, with responsive design, text styles, Roll/Crawl and templates.
-- **Audio.** Track and clip mixers with automation, submixes, sends and inserts, Essential Sound, loudness matching and voice-over recording.
-- **Export.** H.264, H.265, AV1, VP9, ProRes (including 4444 with alpha), DNxHR, image sequences and audio, on hardware encoders where the GPU has them. SRT streaming and screen recording are built in.
-- **Interface.** Premiere's workspaces and dockable panels, and shortcut layouts for Premiere Pro, Avid Media Composer, Final Cut Pro 7 and DaVinci Resolve. Translated into German, Spanish, French, Japanese and Nepali.
+- **Familiar editing workflow:** Selection, Ripple, Roll, Razor, Slip, Slide, nests, multi-cam, captions, proxies, and shortcut layouts for Premiere Pro, DaVinci Resolve, Final Cut Pro, and Avid.
+- **GPU-accelerated engine:** Hardware decoding (VideoToolbox, NVDEC, VAAPI, D3D11VA) and GPU compositing (Metal, Vulkan, Direct3D 11, OpenGL) for smooth scrubbing on heavy multi-track timelines.
+- **Color, effects, and audio:** Lumetri-style color wheels, curves, LUTs, scopes, ~200 video and audio effects, keyframes, OpenFX support, and track/clip audio mixing.
+- **Local AI tools:** One-click object masking with frame tracking and background removal running locally on CPU or NVIDIA GPU.
+- **CLI and MCP server:** Script edits headlessly or let AI coding agents control timelines directly.
 
-## Performance
-
-A1Edit is built to stay smooth on long, heavy sequences and on older machines with few cores.
-
-- **GPU decoding**: NVDEC on NVIDIA, VAAPI elsewhere on Linux, VideoToolbox on macOS and D3D11VA on Windows, with multithreaded software decoding as the fallback.
-- **GPU compositing**: the monitors draw every layer through Vulkan, Metal, Direct3D 11 or OpenGL, and frames are decoded only as large as the monitor shows them.
-- **Steady playback**: a render thread keeps six frames ahead, and audio mixes ahead on its own thread, so a slow decode never stalls the interface.
-- **Large timelines**: on 720 clips over 20 tracks, a scroll step takes 2.8 ms and a zoom step 7.5 ms. Clips out of view do no work.
-- **Same output as the preview**: export runs the monitors' renderer offscreen and pipes frames to `ffmpeg`.
+```bash
+a1edit new cut.a1edit intro.mp4 main.mp4
+a1edit export cut.a1edit cut.mp4 --preset h264_nvenc
+a1edit mcp --attach
+```
 
 ## Install
 
@@ -44,22 +37,4 @@ Windows (PowerShell):
 irm https://a1edit.app/install.ps1 | iex
 ```
 
-Or use a package manager: `brew install --cask panelab/tap/a1edit` on macOS, `scoop install a1edit/a1edit` on Windows after `scoop bucket add a1edit https://github.com/panelab/scoop-bucket`, or `yay -S a1edit-bin` on Arch. The install scripts check each download against the release's SHA-256 checksums. Installers, disk images, AppImages and .deb packages are on the [Releases](https://github.com/panelab/a1edit/releases/latest) page.
-
-The Windows installer isn't code-signed and the Mac app isn't notarized yet, so the first launch needs *More info › Run anyway* on Windows or right-click › Open on macOS.
-
-## Command line and AI agents
-
-Every command runs without a display, takes `--json`, and exits with code 1 when it fails:
-
-```bash
-a1edit new cut.a1edit intro.mp4 main.mp4      # media end to end on V1/A1
-a1edit frame cut.a1edit 00:00:01:00 frame.png
-a1edit export cut.a1edit cut.mp4 --preset h264_nvenc
-a1edit mcp cut.a1edit                         # MCP server for AI agents
-a1edit mcp --attach                           # drive the open app instead
-```
-
-## Not built yet
-
-5.1 and multichannel mixing, several projects open at once, wide-gamut color spaces and HDR monitors, VST3 plug-ins, a native Windows on ARM build, and Adobe-only formats and cloud features like Team Projects, Frame.io and .mogrt.
+Also available via `brew install --cask panelab/tap/a1edit`, Scoop, AUR (`yay -S a1edit-bin`), and [GitHub Releases](https://github.com/panelab/a1edit/releases/latest).
