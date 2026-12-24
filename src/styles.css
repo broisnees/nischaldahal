@@ -1,25 +1,28 @@
 @import "tailwindcss" source(".");
-@import "@fontsource-variable/inter/opsz.css";
-@import "@fontsource-variable/geist-mono";
+@import "@fontsource/adwaita-sans/400.css";
+@import "@fontsource/adwaita-sans/400-italic.css";
+@import "@fontsource/adwaita-sans/500.css";
+@import "@fontsource/adwaita-sans/600.css";
+@import "@fontsource/adwaita-sans/700.css";
+@import "@fontsource/adwaita-mono/400.css";
 
 /*
- * Pure monochrome monochrome palette (black, white, neutrals), with one quiet
- * status green for the active-work dot. Theme is system by default or pinned
- * by data-theme on <html> (cookie, read server-side).
+ * Refined monochrome canvas with Adwaita Sans & Adwaita Mono typography.
+ * Rich charcoal obsidian in dark mode, warm paper white in light mode.
  */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#ffffff, #000000);
-  --surface: light-dark(#f6f7f8, #0c0c0e);
-  --surface-hover: light-dark(#eeeff2, #151518);
-  --line: light-dark(#e6e7eb, #1d1e22);
-  --faint: light-dark(#c5c8d0, #3a3d45);
-  --muted: light-dark(#646870, #8a8e98);
-  --text: light-dark(#383b42, #c9ccd3);
-  --fg: light-dark(#09090b, #fafafa);
+  --bg: light-dark(#fcfcfd, #09090b);
+  --surface: light-dark(#f2f3f6, #131317);
+  --surface-hover: light-dark(#e9ebef, #1a1a20);
+  --line: light-dark(#e6e8ec, #1f1f25);
+  --faint: light-dark(#c5c8d0, #3b3d46);
+  --muted: light-dark(#646873, #8b8f9c);
+  --text: light-dark(#373a42, #c9ccd6);
+  --fg: light-dark(#0a0a0c, #f5f5f7);
   --accent: var(--fg);
   --status: light-dark(#16a34a, #4ade80);
-  --hairline: light-dark(rgb(9 9 11 / 0.08), rgb(250 250 250 / 0.09));
+  --hairline: light-dark(rgb(10 10 12 / 0.08), rgb(255 255 255 / 0.09));
   --image-outline: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
 }
 
@@ -33,10 +36,10 @@
 
 @theme inline {
   --font-sans:
-    "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Adwaita Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji";
   --font-mono:
-    "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+    "Adwaita Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-bg: var(--bg);
   --color-fg: var(--fg);
@@ -51,7 +54,10 @@
 
   --shadow-hairline: 0 0 0 1px var(--hairline);
   --shadow-hairline-inset: inset 0 0 0 1px var(--hairline);
-  --shadow-raised: 0 0 0 1px var(--hairline), 0 1px 2px rgb(0 0 0 / 0.2);
+  --shadow-raised:
+    0 0 0 1px var(--hairline),
+    0 12px 32px -12px rgb(0 0 0 / 0.4),
+    0 2px 6px -1px rgb(0 0 0 / 0.18);
 }
 
 @layer base {
@@ -61,7 +67,6 @@
     text-rendering: geometricPrecision;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-optical-sizing: auto;
     scrollbar-gutter: stable;
   }
 
@@ -71,7 +76,7 @@
   }
 
   ::selection {
-    background: light-dark(rgb(0 0 0 / 0.12), rgb(250 250 250 / 0.2));
+    background: light-dark(rgb(10 10 12 / 0.12), rgb(245 245 247 / 0.2));
     color: var(--fg);
   }
 
@@ -86,23 +91,47 @@
   }
 }
 
-/* Titles: Inter at 575, tight tracking. */
+/* Subtle architectural dot grid fading softly into the top of the page. */
+.page-atmosphere {
+  position: relative;
+}
+
+.page-atmosphere::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 28rem;
+  pointer-events: none;
+  z-index: -1;
+  background-image: radial-gradient(
+    light-dark(rgb(10 10 12 / 0.12), rgb(255 255 255 / 0.1)) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  mask-image: radial-gradient(
+    ellipse 75% 75% at 50% 0%,
+    black 10%,
+    transparent 80%
+  );
+}
+
+/* Titles: Adwaita Sans semibold, crisp tracking. */
 @utility display {
-  font-weight: 575;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.028em;
   color: var(--fg);
 }
 
 /* Section eyebrow / micro heading. */
 @utility label {
   font-size: 0.75rem;
-  font-weight: 550;
-  letter-spacing: 0.02em;
+  font-weight: 500;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-/* Inline text link: subtle underline that darkens on hover. */
+/* Inline text link: subtle underline that sharpens on hover. */
 @utility link {
   color: var(--fg);
   text-decoration-line: underline;
@@ -129,7 +158,7 @@
 /* Inline code chip, shared by pages and posts. */
 @utility code-inline {
   font-family: var(--font-mono);
-  font-size: 0.857em;
+  font-size: 0.85em;
   color: var(--fg);
   background: var(--surface);
   box-shadow: var(--shadow-hairline-inset);
@@ -145,7 +174,7 @@
 
   &:focus-within {
     box-shadow:
-      inset 0 0 0 1px color-mix(in oklab, var(--accent) 55%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, var(--accent) 50%, transparent),
       0 0 0 3px color-mix(in oklab, var(--accent) 12%, transparent);
   }
 }
@@ -160,7 +189,7 @@
   border-radius: 999px;
   background: var(--fg);
   color: var(--bg);
-  font-weight: 550;
+  font-weight: 500;
   transition:
     opacity 150ms ease-out,
     scale 160ms ease-out;
@@ -181,7 +210,36 @@
   mask: url("/character.svg") center / contain no-repeat;
 }
 
-/* Quiet live indicator for active work. */
+.character-glow {
+  background: radial-gradient(
+    circle,
+    light-dark(rgb(10 10 12 / 0.06), rgb(255 255 255 / 0.08)) 0%,
+    transparent 68%
+  );
+}
+
+.thought-bubble {
+  transition:
+    opacity 180ms ease-out,
+    translate 180ms ease-out;
+
+  &[data-open="true"] {
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+
+  &[data-open="false"] {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* Quiet live indicator with gentle pulse ring. */
 .status-dot {
   position: relative;
   display: inline-block;
@@ -190,6 +248,56 @@
   border-radius: 999px;
   background: var(--status);
   flex-shrink: 0;
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  background: var(--status);
+  opacity: 0.25;
+  animation: status-pulse 2.6s ease-out infinite;
+}
+
+@keyframes status-pulse {
+  0% {
+    scale: 0.7;
+    opacity: 0.45;
+  }
+  70% {
+    scale: 1.75;
+    opacity: 0;
+  }
+  100% {
+    scale: 1.75;
+    opacity: 0;
+  }
+}
+
+/* Focus-dim spotlight: hovering one row softly recedes its siblings. */
+@media (hover: hover) {
+  .spotlight-list > li {
+    transition: opacity 180ms ease-out;
+  }
+
+  .spotlight-list:has(> li:hover) > li:not(:hover) {
+    opacity: 0.48;
+  }
+}
+
+/* Command palette enter animation. */
+.palette-panel {
+  transition:
+    opacity 150ms ease-out,
+    scale 150ms ease-out,
+    translate 150ms ease-out;
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.98;
+    translate: 0 -6px;
+  }
 }
 
 /* Single theme toggle icon visibility (shows Sun in dark mode, Moon in light mode). */
@@ -219,11 +327,21 @@
   display: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .status-dot::after {
+    animation: none;
+    opacity: 0;
+  }
+  .spotlight-list > li {
+    transition: none;
+  }
+}
+
 /* Long-form body. Gray text, crisp emphasis, tight headings. */
 .post {
   font-size: 1rem;
   line-height: 1.65;
-  letter-spacing: -0.008em;
+  letter-spacing: -0.005em;
   color: var(--text);
   overflow-wrap: break-word;
 
@@ -234,7 +352,7 @@
   & h1,
   & h2,
   & h3 {
-    font-weight: 575;
+    font-weight: 600;
     color: var(--fg);
     line-height: 1.25;
     letter-spacing: -0.025em;
@@ -259,7 +377,7 @@
 
   & h4 {
     color: var(--fg);
-    font-weight: 575;
+    font-weight: 600;
     margin-top: 1.5em;
   }
 
@@ -290,7 +408,7 @@
 
   & strong {
     color: var(--fg);
-    font-weight: 575;
+    font-weight: 600;
   }
 
   & ul,
@@ -357,7 +475,7 @@
 
   & th {
     color: var(--fg);
-    font-weight: 575;
+    font-weight: 600;
   }
 
   & :not(pre) > code {
@@ -368,7 +486,7 @@
     margin-block: 1.5em;
     background: var(--surface);
     box-shadow: var(--shadow-hairline-inset);
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
   }
 
@@ -441,7 +559,7 @@
 }
 
 .post .callout {
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--surface);
   box-shadow: var(--shadow-hairline-inset);
   border-left: 2px solid var(--fg);
@@ -454,43 +572,43 @@
 
 .post .callout-title {
   color: var(--fg);
-  font-weight: 575;
+  font-weight: 600;
 }
 
-/* Safis figures (@safis/react) in palette and type. */
+/* Safis figures (@safis/react) in palette and Adwaita type. */
 .post .safis {
-  --bg: #ffffff;
-  --ink: #09090b;
-  --muted: #646870;
+  --bg: #fcfcfd;
+  --ink: #0a0a0c;
+  --muted: #646873;
   --faint: #c5c8d0;
-  --grid: #f0f1f3;
-  --rule: #e6e7eb;
+  --grid: #f0f1f4;
+  --rule: #e6e8ec;
   --brass: #b5502f;
-  --font-text: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Adwaita Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-text);
   --font-display: var(--font-text);
-  --font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
+  --font-mono: "Adwaita Mono", ui-monospace, Menlo, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .post .safis {
-    --bg: #000000;
-    --ink: #fafafa;
-    --muted: #8a8e98;
-    --faint: #3a3d45;
-    --grid: #121315;
-    --rule: #1d1e22;
+    --bg: #09090b;
+    --ink: #f5f5f7;
+    --muted: #8b8f9c;
+    --faint: #3b3d46;
+    --grid: #131317;
+    --rule: #1f1f25;
     --brass: #d97757;
   }
 }
 
 :root[data-theme="dark"] .post .safis {
-  --bg: #000000;
-  --ink: #fafafa;
-  --muted: #8a8e98;
-  --faint: #3a3d45;
-  --grid: #121315;
-  --rule: #1d1e22;
+  --bg: #09090b;
+  --ink: #f5f5f7;
+  --muted: #8b8f9c;
+  --faint: #3b3d46;
+  --grid: #131317;
+  --rule: #1f1f25;
   --brass: #d97757;
 }
 
@@ -519,7 +637,7 @@
   }
   & :is(.c-red, .c-green, .c-blue, .c-purple, .c-brass) {
     color: var(--c);
-    font-weight: 550;
+    font-weight: 500;
   }
   & [data-part] {
     text-decoration: underline dotted
@@ -536,7 +654,7 @@
   & .scrub {
     --c: var(--fg);
     color: var(--c);
-    font-weight: 550;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
     cursor: ew-resize;
     white-space: nowrap;
@@ -556,7 +674,7 @@
     --c: var(--accent);
     font: inherit;
     color: var(--c);
-    font-weight: 550;
+    font-weight: 500;
     border-radius: 3px;
     padding: 0 2px;
     cursor: pointer;

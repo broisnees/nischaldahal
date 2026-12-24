@@ -133,7 +133,7 @@ export const PROJECTS: Item[] = [
     href: "https://github.com/panelab/pentine",
     repo: "panelab/pentine",
     description:
-      "Endless learning board with text, LaTeX, ink, graphs, and flashcards.",
+      "Endless board for notes, LaTeX, ink, graphs, and flashcards.",
     tag: "Learning",
     category: "apps",
     active: true,

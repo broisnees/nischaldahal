@@ -7,6 +7,8 @@
       "dependencies": {
         "@fontsource-variable/geist-mono": "^5.2.7",
         "@fontsource-variable/inter": "^5.3.0",
+        "@fontsource/adwaita-mono": "^5.3.1",
+        "@fontsource/adwaita-sans": "^5.3.1",
         "@hugeicons/core-free-icons": "^4.4.0",
         "@hugeicons/react": "^1.1.10",
         "@mdx-js/react": "^3.1.1",
@@ -182,6 +184,10 @@
     "@fontsource-variable/geist-mono": ["@fontsource-variable/geist-mono@5.2.7", "", {}, "sha512-ZKlZ5sjtalb2TwXKs400mAGDlt/+2ENLNySPx0wTz3bP3mWARCsUW+rpxzZc7e05d2qGch70pItt3K4qttbIYA=="],
 
     "@fontsource-variable/inter": ["@fontsource-variable/inter@5.3.2", "", {}, "sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A=="],
+
+    "@fontsource/adwaita-mono": ["@fontsource/adwaita-mono@5.3.1", "", {}, "sha512-IgRd86iqgPI6PFPEOcWMg8Yv1M8PIzMIfCyG6BEg7dwuE/yYBGVMhNODXMJt/qVE4wx1eQ7ZWCqXcRkKCPoviQ=="],
+
+    "@fontsource/adwaita-sans": ["@fontsource/adwaita-sans@5.3.1", "", {}, "sha512-Wvd0qViCpxNMD23uJaaZGQCi1t7xGFy0uQwxbrQEu8S9gX9dPVfH7b/jAYgSaD0iJIWUKPtZJ9P+cG17jggN6A=="],
 
     "@hugeicons/core-free-icons": ["@hugeicons/core-free-icons@4.4.0", "", {}, "sha512-7Mz8bmGoY6tZ6l3C2TXwNMLVSr0I8HPwjjFIERAuJFj3rWwLxdF2ZLkDqdrVuEE1dx5b/VXyIsP4WoSU6Q40KQ=="],
 

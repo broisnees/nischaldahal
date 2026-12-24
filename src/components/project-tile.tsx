@@ -1,4 +1,8 @@
-import { NpmIcon, StarIcon } from "@hugeicons/core-free-icons";
+import {
+  ArrowUpRight01Icon,
+  NpmIcon,
+  StarIcon,
+} from "@hugeicons/core-free-icons";
 import { Await, Link } from "@tanstack/react-router";
 import { Suspense } from "react";
 import { type Item, repoOf, slugOf } from "~/lib/site";
@@ -7,7 +11,6 @@ import { Icon } from "./icon";
 import { ProjectIcon } from "./project-icon";
 import { PLATFORM_ICONS } from "./tags";
 
-/** Where it runs, as small muted icons; the words go to screen readers. */
 function Runs({ item }: { item: Item }) {
   const marks = [
     ...(item.platforms ?? []).map((p) => ({
@@ -31,31 +34,46 @@ function Runs({ item }: { item: Item }) {
   );
 }
 
-/** Clean borderless list: generous breathing room, no clashing grid lines. */
+function hostLabel(item: Item) {
+  try {
+    const url = new URL(item.href);
+    if (url.host === "github.com") return item.repo ?? url.pathname.slice(1);
+    return url.host.replace(/^www\./, "");
+  } catch {
+    return undefined;
+  }
+}
+
+/** Clean borderless list: generous breathing room, no horizontal divider lines. */
 export const indexClass = "space-y-0.5";
 
 export const indexRow =
   "group -mx-3 flex items-center gap-3.5 rounded-xl px-3 py-2.5 transition-[background-color] duration-150 ease-out hover:bg-surface";
 
-export const nameClass = "text-fg font-[550] tracking-[-0.012em]";
+export const nameClass = "text-fg font-[500] tracking-[-0.012em]";
 
 function ProjectRow({
   item,
   stars,
-  minimal = false,
+  showcase = false,
 }: {
   item: Item;
   stars?: Promise<Record<string, number>>;
-  minimal?: boolean;
+  showcase?: boolean;
 }) {
   const repo = repoOf(item);
+  const host = showcase ? hostLabel(item) : undefined;
   return (
     <Link
       to="/projects/$slug"
       params={{ slug: slugOf(item) }}
       className={indexRow}
     >
-      <ProjectIcon item={item} size={34} className="self-start sm:self-center" />
+      <ProjectIcon
+        item={item}
+        size={showcase ? 38 : 34}
+        className="self-start transition-transform duration-200 ease-out group-hover:scale-[1.06] sm:self-center"
+      />
       <span className="min-w-0 flex-1">
         <span className={cn(nameClass, "block text-[0.9375rem]/[1.35]")}>
           {item.name}
@@ -64,7 +82,14 @@ function ProjectRow({
           {item.description}
         </span>
       </span>
-      {!minimal && (
+      {showcase ? (
+        host && (
+          <span className="hidden shrink-0 items-center gap-1 font-mono text-xs text-muted opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover:translate-x-0 group-hover:opacity-100 sm:inline-flex -translate-x-1">
+            {host}
+            <Icon icon={ArrowUpRight01Icon} size={12} />
+          </span>
+        )
+      ) : (
         <span className="hidden shrink-0 items-center gap-2.5 sm:flex">
           {repo && stars && (
             <Suspense fallback={null}>
@@ -93,18 +118,18 @@ function ProjectRow({
 export function ProjectIndex({
   items,
   stars,
-  minimal = false,
+  showcase = false,
 }: {
   items: Item[];
   stars?: Promise<Record<string, number>>;
-  /** Icon, name, and 1-line description only, no extra chrome. */
-  minimal?: boolean;
+  /** Home spotlight mode: tactile icon lift, focus-dim list, hover host reveal. */
+  showcase?: boolean;
 }) {
   return (
-    <ul className={indexClass}>
+    <ul className={cn(indexClass, showcase && "spotlight-list")}>
       {items.map((item) => (
         <li key={item.name}>
-          <ProjectRow item={item} stars={stars} minimal={minimal} />
+          <ProjectRow item={item} stars={stars} showcase={showcase} />
         </li>
       ))}
     </ul>

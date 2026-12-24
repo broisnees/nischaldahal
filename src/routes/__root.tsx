@@ -8,6 +8,7 @@ import {
 import { PostHogProvider } from "@posthog/react";
 import type { ReactNode } from "react";
 import { GitHubMark } from "~/components/brand-icons";
+import { CommandPalette } from "~/components/command-palette";
 import { Icon } from "~/components/icon";
 import { KathmanduTime } from "~/components/kathmandu-time";
 import { metaClass, PageHeader } from "~/components/list";
@@ -17,21 +18,19 @@ import { SITE_URL } from "~/lib/seo";
 import { useOutboundTags } from "~/lib/outbound";
 import { getTheme, type Theme } from "~/lib/theme.functions";
 import appCss from "~/styles.css?url";
-// Same file the stylesheet uses, so the preload is the one the text needs.
-import interLatin from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url";
+import adwaitaSans400 from "@fontsource/adwaita-sans/files/adwaita-sans-latin-400-normal.woff2?url";
+import adwaitaSans600 from "@fontsource/adwaita-sans/files/adwaita-sans-latin-600-normal.woff2?url";
 
-const BG = { light: "#ffffff", dark: "#000000" };
+const BG = { light: "#fcfcfd", dark: "#09090b" };
 
 const POSTHOG_TOKEN = import.meta.env.VITE_POSTHOG_PROJECT_TOKEN;
 
-/** PostHog in the browser only (it inits in an effect); off when no token is set. */
 function Analytics({ children }: { children: ReactNode }) {
   if (!POSTHOG_TOKEN) return children;
   return (
     <PostHogProvider
       apiKey={POSTHOG_TOKEN}
       options={{
-        // Sent through src/routes/ingest.$.ts; ui_host keeps toolbar links on PostHog.
         api_host: "/ingest",
         ui_host: "https://us.posthog.com",
         defaults: "2026-08-30",
@@ -42,7 +41,6 @@ function Analytics({ children }: { children: ReactNode }) {
   );
 }
 
-/** Browser chrome color: pinned for an explicit choice, per scheme for system. */
 function themeColor(theme: Theme) {
   if (theme !== "system") return [{ name: "theme-color", content: BG[theme] }];
   return (["light", "dark"] as const).map((scheme) => ({
@@ -68,13 +66,19 @@ export const Route = createRootRoute({
     links: [
       {
         rel: "preload",
-        href: interLatin,
+        href: adwaitaSans400,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        href: adwaitaSans600,
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
       },
       { rel: "stylesheet", href: appCss },
-      // ?v= gets past the old icon that browsers keep cached.
       { rel: "icon", href: "/favicon.ico?v=2", sizes: "32x32" },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=2" },
@@ -100,8 +104,6 @@ export const Route = createRootRoute({
     ],
     scripts: [
       {
-        // Scrollbar width, for full-bleed sections (gallery) that span the
-        // viewport minus the scrollbar without a sideways scroll.
         children:
           "document.documentElement.style.setProperty('--sbw',innerWidth-document.documentElement.clientWidth+'px')",
       },
@@ -137,7 +139,6 @@ const FOOTER_LINKS = [
   { href: "https://x.com/broisnees", label: "X" },
 ] as const;
 
-/** The full HTML document. Header and main wrap every page, 404s included. */
 function RootDocument({ children }: { children: ReactNode }) {
   const theme = Route.useLoaderData()?.theme ?? "system";
   useOutboundTags();
@@ -151,9 +152,8 @@ function RootDocument({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      {/* Extensions (e.g. "vsc-initialized") write to <body>; ignore that in hydration. */}
       <body
-        className="min-h-dvh font-sans text-[0.9375rem]/[1.6] antialiased"
+        className="page-atmosphere min-h-dvh font-sans text-[0.9375rem]/[1.6] antialiased"
         suppressHydrationWarning
       >
         <Analytics>
@@ -179,9 +179,9 @@ function RootDocument({ children }: { children: ReactNode }) {
                   <Link
                     key={item.to}
                     to={item.to}
-                    className="rounded-md px-2 py-1 transition-[color,background-color] duration-150 ease-out hover:bg-surface hover:text-fg"
+                    className="rounded-lg px-2.5 py-1 transition-[color,background-color] duration-150 ease-out hover:bg-surface hover:text-fg"
                     activeProps={{
-                      className: "bg-surface text-fg font-[550]",
+                      className: "bg-surface text-fg font-[500]",
                     }}
                   >
                     {item.label}
@@ -189,6 +189,7 @@ function RootDocument({ children }: { children: ReactNode }) {
                 ))}
               </nav>
               <div className="flex items-center gap-1">
+                <CommandPalette theme={theme} />
                 <a
                   href="https://github.com/broisnees"
                   target="_blank"
@@ -208,7 +209,7 @@ function RootDocument({ children }: { children: ReactNode }) {
             </main>
 
             <footer className="mt-20 flex flex-col gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className={`text-muted ${metaClass}`}>
+              <p className={`font-mono text-muted ${metaClass}`}>
                 Kathmandu, NP · <KathmanduTime />
               </p>
               <nav

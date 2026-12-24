@@ -1,11 +1,14 @@
 import {
+  ArrowUpRight01Icon,
   Billiard01Icon,
   GithubIcon,
   NewTwitterIcon,
 } from "@hugeicons/core-free-icons";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { CharacterStage } from "~/components/character-stage";
 import { Icon } from "~/components/icon";
-import { More, pill, Section } from "~/components/list";
+import { KathmanduTime } from "~/components/kathmandu-time";
+import { More, Section } from "~/components/list";
 import { ProjectIndex } from "~/components/project-tile";
 import { listPosts } from "~/lib/posts.functions";
 import {
@@ -63,6 +66,7 @@ const POOL = "https://pool.ewiz.app";
 const LINKS = [
   { label: "GitHub", href: "https://github.com/broisnees", icon: GithubIcon },
   { label: "X", href: "https://x.com/broisnees", icon: NewTwitterIcon },
+  { label: "Play pool", href: POOL, icon: Billiard01Icon },
 ];
 
 function Home() {
@@ -73,47 +77,49 @@ function Home() {
     <>
       <header className="flex items-start justify-between gap-6 sm:items-center sm:gap-10">
         <div className="min-w-0">
-          <h1 className="display text-[1.75rem]/[1.15] tracking-[-0.03em] sm:text-[2rem]/[1.12]">
+          <p className="mb-3 inline-flex items-center gap-2 font-mono text-xs text-muted">
+            <span aria-hidden className="status-dot" />
+            <span>
+              Kathmandu · <KathmanduTime />
+            </span>
+          </p>
+          <h1 className="display text-[2rem]/[1.1] tracking-[-0.035em] sm:text-[2.5rem]/[1.08]">
             Nischal Dahal
           </h1>
-          <p className="mt-2.5 max-w-[31rem] text-[0.9375rem]/[1.6] text-pretty text-muted">
-            Building desktop apps, developer tools, and open-source software for
-            AI workflows from Kathmandu.
+          <p className="mt-3 max-w-[30rem] text-[0.9375rem]/[1.65] text-pretty text-muted">
+            Building native desktop apps, developer tools, and open-source
+            software for AI workflows.
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-1.5">
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8125rem] text-muted">
             {LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 target="_blank"
                 rel="noopener"
-                className={pill}
+                className="group inline-flex items-center gap-1.5 transition-[color] duration-150 ease-out hover:text-fg"
               >
-                <Icon icon={link.icon} size={13} className="text-muted" />
-                {link.label}
+                <Icon icon={link.icon} size={14} />
+                <span>{link.label}</span>
+                <Icon
+                  icon={ArrowUpRight01Icon}
+                  size={12}
+                  className="text-faint transition-[color,translate] duration-150 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg"
+                />
               </a>
             ))}
-            <a href={POOL} target="_blank" rel="noopener" className={pill}>
-              <Icon icon={Billiard01Icon} size={13} className="text-muted" />
-              Play pool
-            </a>
           </div>
         </div>
-        <div
-          role="img"
-          aria-label="Drawing of Nischal Dahal with lightning for hair, thinking"
-          className="drawing w-20 shrink-0 sm:w-24"
-        />
+        <CharacterStage />
       </header>
 
       <Section
         title="Working on"
         id="current"
-        leading={<span aria-hidden className="status-dot" />}
         aside={<More to="/projects">All {PROJECTS.length} projects</More>}
-        className="mt-10 sm:mt-12"
+        className="mt-11 sm:mt-14"
       >
-        <ProjectIndex items={CURRENT} minimal />
+        <ProjectIndex items={CURRENT} showcase />
       </Section>
 
       {posts.length > 0 && (
@@ -121,15 +127,15 @@ function Home() {
           title="Writing"
           id="writing"
           aside={<More to="/writing">All {allPosts.length} posts</More>}
-          className="mt-10 sm:mt-12"
+          className="mt-11 sm:mt-14"
         >
-          <ul className="space-y-0.5">
+          <ul className="spotlight-list space-y-0.5">
             {posts.map((post) => (
               <li key={post.slug}>
                 <Link
                   to="/writing/$slug"
                   params={{ slug: post.slug }}
-                  className="-mx-3 flex flex-col gap-0.5 rounded-xl px-3 py-2 transition-[background-color] duration-150 ease-out hover:bg-surface sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                  className="-mx-3 flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition-[background-color] duration-150 ease-out hover:bg-surface sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
                 >
                   <span className="min-w-0 text-[0.9375rem] font-[500] text-pretty text-fg">
                     {post.title}
