@@ -271,10 +271,7 @@ function ProjectPage() {
       )}
 
       {questions.length > 0 && (
-        <Section
-          title="Quick facts"
-          className="border-t border-line pt-6"
-        >
+        <Section title="Quick facts" className="mt-12">
           <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {questions.map((q) => (
               <div key={q.question}>
@@ -305,7 +302,7 @@ function Related({ project }: { project: Item & { slug: string } }) {
     <Section
       title={`More ${categoryTitle(project.category).toLowerCase()}`}
       aside={<More to="/projects">All projects</More>}
-      className="border-t border-line pt-6"
+      className="mt-12"
     >
       <ProjectIndex items={related} />
     </Section>

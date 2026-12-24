@@ -33,7 +33,7 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="mb-7 border-b border-line pb-6">
+    <header className="mb-8">
       <div className="flex items-start gap-3.5">
         {icon && <div className="mt-0.5 shrink-0">{icon}</div>}
         <div className="min-w-0 flex-1">

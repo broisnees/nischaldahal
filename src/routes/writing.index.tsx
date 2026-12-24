@@ -109,7 +109,7 @@ function Writing() {
       {[...years].map(([year, group]) => (
         <section key={year} className="mb-8 last:mb-0">
           <h2 className="label mb-2 tabular-nums">{year}</h2>
-          <ul className="divide-y divide-line border-y border-line">
+          <ul className="space-y-0.5">
             {group.map((post) => (
               <li key={post.slug}>
                 <Link

@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
-import { Icon } from "~/components/icon";
 import { PageHeader } from "~/components/list";
 import { SearchField } from "~/components/search-field";
 import { ProjectIndex } from "~/components/project-tile";
-import { CATEGORY_ICONS, FILTER_OPTIONS } from "~/components/tags";
+import { FILTER_OPTIONS } from "~/components/tags";
 import { getStars } from "~/lib/github.functions";
 import { absolute, AUTHOR, breadcrumbs, jsonLd, seo } from "~/lib/seo";
 import { CATEGORIES, FILTERS, type Filter, PROJECTS, slugOf } from "~/lib/site";
@@ -170,17 +169,12 @@ function Categories({ current }: { current?: Filter }) {
             resetScroll={false}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2.5 text-xs whitespace-nowrap transition-[color,background-color] duration-150 ease-out",
+              "inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-xs whitespace-nowrap transition-[color,background-color] duration-150 ease-out",
               active
                 ? "bg-fg font-[550] text-bg"
                 : "bg-surface text-muted shadow-hairline-inset hover:bg-surface-hover hover:text-fg",
             )}
           >
-            <Icon
-              icon={option.value ? CATEGORY_ICONS[option.value] : option.icon}
-              size={12}
-              className="shrink-0"
-            />
             <span>{option.label}</span>
             <span
               className={cn(

@@ -128,8 +128,7 @@ const NAV = [
   { to: "/links", label: "Links" },
 ] as const;
 
-const FOOTER = [
-  ...NAV,
+const FOOTER_LINKS = [
   { to: "/gallery", label: "Gallery" },
   { to: "/keymap", label: "Keymap" },
   { href: "/blogs.rss", label: "RSS" },
@@ -158,14 +157,14 @@ function RootDocument({ children }: { children: ReactNode }) {
         suppressHydrationWarning
       >
         <Analytics>
-          <div className="mx-auto max-w-[50rem] px-5 pt-5 pb-12 sm:px-8 sm:pt-7">
+          <div className="mx-auto max-w-[44rem] px-5 pt-5 pb-14 sm:px-8 sm:pt-8">
             <a
               href="#main"
               className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-bg focus:px-3 focus:py-2"
             >
               Skip to content
             </a>
-            <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line pb-4">
+            <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Link
                 to="/"
                 className="mr-auto text-[0.9375rem] font-[600] tracking-[-0.02em] text-fg sm:mr-4"
@@ -189,7 +188,7 @@ function RootDocument({ children }: { children: ReactNode }) {
                   </Link>
                 ))}
               </nav>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1">
                 <a
                   href="https://github.com/broisnees"
                   target="_blank"
@@ -199,31 +198,29 @@ function RootDocument({ children }: { children: ReactNode }) {
                 >
                   <Icon icon={GitHubMark} size={16} />
                 </a>
+                <ThemeSwitch theme={theme} />
                 <SayHi />
               </div>
             </header>
 
-            <main id="main" className="mt-7 sm:mt-9">
+            <main id="main" className="mt-10 sm:mt-14">
               {children}
             </main>
 
-            <footer className="mt-16 border-t border-line pt-6 sm:mt-20">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <span className={`text-muted ${metaClass}`}>
-                  Kathmandu · <KathmanduTime />
-                </span>
-                <ThemeSwitch theme={theme} />
-              </div>
+            <footer className="mt-20 flex flex-col gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <p className={`text-muted ${metaClass}`}>
+                Kathmandu, NP · <KathmanduTime />
+              </p>
               <nav
                 aria-label="Footer"
-                className="-mx-2 mt-3 flex flex-wrap gap-y-0.5 text-[0.8125rem] text-muted"
+                className="-mx-1.5 flex flex-wrap items-center gap-x-1 gap-y-0.5 text-xs text-muted"
               >
-                {FOOTER.map((item) =>
+                {FOOTER_LINKS.map((item) =>
                   "to" in item ? (
                     <Link
                       key={item.label}
                       to={item.to}
-                      className="rounded-md px-2 py-1 transition-[color] duration-150 ease-out hover:text-fg"
+                      className="rounded-md px-1.5 py-1 transition-[color] duration-150 ease-out hover:text-fg"
                     >
                       {item.label}
                     </Link>
@@ -231,7 +228,9 @@ function RootDocument({ children }: { children: ReactNode }) {
                     <a
                       key={item.label}
                       href={item.href}
-                      className="rounded-md px-2 py-1 transition-[color] duration-150 ease-out hover:text-fg"
+                      target={item.href.startsWith("http") ? "_blank" : undefined}
+                      rel={item.href.startsWith("http") ? "noopener" : undefined}
+                      className="rounded-md px-1.5 py-1 transition-[color] duration-150 ease-out hover:text-fg"
                     >
                       {item.label}
                     </a>

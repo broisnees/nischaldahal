@@ -67,7 +67,7 @@ const PROFILE_SCOPE = `## Engineering Profile
 - **Handles:** GitHub \`@broisnees\`, X \`@broisnees\`, LinkedIn \`broisnischal\`, npm \`neeswebservice\`
 - **AI Engineering:** Model Context Protocol (MCP) servers (wasper, vite-mcp, azure-mcp, registry-mcp, connect-mcp, Stroke built-in MCP), coding agent skills (safis.fyi, phobos, nepal-payments-skill, claude-sudo), and agent workspaces (deck, discerns.app, tower).
 - **Systems Architecture & Solutions Engineering:** High-performance database tooling (Stroke, 1M-row canvas grid), self-hosted CI runners (selfaction), Cloudflare Workers edge proxies, Kubernetes infrastructure, and Nepali payment gateway integrations (eSewa, Khalti, Fonepay, connectIPS).
-- **Product Engineering:** Native macOS and cross-platform desktop applications (Stroke, eWiz, deck, panespace, decibel, A1Edit, cool-notch, smooly, rim, strata).
+- **Product Engineering:** Native macOS and cross-platform desktop and mobile applications (Stroke, A1Edit, pentine, Purnima, smooly, eWiz, deck, panespace, decibel, cool-notch, rim, strata).
 - **Open Source:** ${PROJECTS.length} public projects, developer CLIs, npm libraries, and technical guides.`;
 
 /** What /projects/<slug> knows, as a list of facts. */

@@ -10,7 +10,7 @@ export function Contents({
   return (
     <nav
       aria-labelledby="contents"
-      className="mb-7 border-b border-line pb-4 text-[0.8125rem]"
+      className="mb-8 text-[0.8125rem]"
     >
       <h2 id="contents" className="label mb-2">
         On this page

@@ -20,6 +20,10 @@ export const DEFAULT_KEYWORDS = [
   "developer tools",
   "desktop apps",
   "Stroke database client",
+  "A1Edit",
+  "pentine",
+  "Purnima Nepali calendar",
+  "smooly",
   "eWiz",
   "safis",
   "TypeScript",
@@ -68,7 +72,7 @@ export function seo({
 }: Seo) {
   const fullTitle = title
     ? `${title} | ${NAME}`
-    : `${NAME} — AI Engineer, System Architect & Product Engineer`;
+    : `${NAME} | AI Engineer, System Architect & Product Engineer`;
   const url = absolute(path);
   const imageUrl = absolute(image);
   const alt = imageAlt ?? title ?? NAME;
@@ -259,7 +263,7 @@ export const WEBSITE = {
   name: NAME,
   alternateName: "broisnees",
   description:
-    "Projects, open-source tools, and technical writing by Nischal Dahal — AI engineer, system architect, solution engineer, and product engineer.",
+    "Projects, open-source tools, and technical writing by Nischal Dahal: AI engineer, system architect, solution engineer, and product engineer.",
   inLanguage: "en",
   publisher: { "@id": PERSON_ID },
   potentialAction: {

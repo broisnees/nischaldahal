@@ -115,7 +115,7 @@ function PostPage() {
 
       <div className="min-w-0">
         <MdxBody slug={post.slug} kind="writing" />
-        <footer className="mt-12 border-t border-line pt-5">
+        <footer className="mt-12">
           <More to="/writing">All writing</More>
         </footer>
       </div>

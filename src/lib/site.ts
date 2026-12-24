@@ -95,8 +95,7 @@ export const PROJECTS: Item[] = [
     name: "stroke.click",
     slug: "stroke",
     href: "https://stroke.click",
-    description:
-      "Desktop database client for Postgres, MySQL, SQLite, DuckDB, and more, with built-in MCP.",
+    description: "Desktop database client with a built-in MCP server.",
     tag: "Database",
     category: "apps",
     active: true,
@@ -107,8 +106,7 @@ export const PROJECTS: Item[] = [
     name: "eWiz",
     slug: "ewiz",
     href: "https://ewiz.app",
-    description:
-      "Apple silicon battery care with sleep-safe charge limits and thermal pause.",
+    description: "Menu bar battery care for Apple silicon Macs.",
     tag: "macOS",
     category: "apps",
     active: true,
@@ -124,14 +122,40 @@ export const PROJECTS: Item[] = [
       "Open-source cross-platform video editor modeled on Premiere Pro.",
     tag: "Video editor",
     category: "apps",
+    active: true,
+    featured: true,
     platforms: ["macOS", "Windows", "Linux"],
     install: "curl -fsSL https://a1edit.app/install.sh | sh",
   },
   {
+    name: "pentine",
+    slug: "pentine",
+    href: "https://github.com/panelab/pentine",
+    repo: "panelab/pentine",
+    description:
+      "Endless learning board with text, LaTeX, ink, graphs, and flashcards.",
+    tag: "Learning",
+    category: "apps",
+    active: true,
+    featured: true,
+    platforms: ["macOS", "Windows", "Linux"],
+  },
+  {
+    name: "Purnima",
+    slug: "purnima",
+    href: "https://purnima.safis.fyi/",
+    description:
+      "Nepali calendar with BS/AD dates, tithi, festivals, and reminders.",
+    tag: "Calendar",
+    category: "apps",
+    active: true,
+    featured: true,
+    platforms: ["Web", "Android"],
+  },
+  {
     name: "deck",
     href: gh("deck"),
-    description:
-      "Terminals, browser, and coding agents inside one native Mac workspace.",
+    description: "Terminals, browser, and coding agents in one Mac window.",
     tag: "Workspace",
     category: "apps",
     active: true,
@@ -209,10 +233,14 @@ export const PROJECTS: Item[] = [
   },
   {
     name: "smooly",
-    href: "https://github.com/panelab/smooly",
+    href: "https://smooly.pages.dev",
+    repo: "panelab/smooly",
     description:
-      "Momentum scrolling, button remapping, and gestures for any mouse.",
+      "Smooth scrolling, button remapping, and gestures for any mouse.",
+    tag: "Mouse utility",
     category: "apps",
+    active: true,
+    featured: true,
     platforms: ["macOS", "Windows", "Linux"],
   },
   {
@@ -399,8 +427,7 @@ export const PROJECTS: Item[] = [
     slug: "safis",
     href: "https://safis.fyi",
     repo: "broisnees/safis",
-    description:
-      "Agent skill that explains ideas by building interactive pages you can drag and dissect.",
+    description: "Agent skill that turns ideas into interactive pages.",
     tag: "Agent skill",
     category: "skills",
     active: true,
@@ -493,17 +520,19 @@ export const PROJECTS: Item[] = [
   },
 ];
 
-/** Active projects currently being built — shown first on the home page. */
-const CURRENT_ORDER = ["stroke", "safis", "ewiz", "deck"];
+/** Active projects currently being built, shown first on the home page. */
+const CURRENT_ORDER = ["stroke", "a1edit", "pentine", "purnima", "smooly"];
 export const CURRENT = CURRENT_ORDER.flatMap(
   (slug) => PROJECTS.find((p) => (p.slug ?? p.name) === slug) ?? [],
 );
 
 /** Additional notable projects spanning apps, MCP, and skills. */
 const SELECTED_ORDER = [
+  "safis",
+  "ewiz",
+  "deck",
   "panespace",
   "decibel",
-  "a1edit",
   "discerns",
   "wasper",
   "nepal-payments-skill",

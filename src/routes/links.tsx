@@ -68,11 +68,6 @@ function Links() {
                     {p.handle}
                   </span>
                 </span>
-                <Icon
-                  icon={ArrowUpRight01Icon}
-                  size={15}
-                  className="shrink-0 text-faint transition-[color] duration-150 ease-out group-hover:text-fg"
-                />
               </a>
             </li>
           );

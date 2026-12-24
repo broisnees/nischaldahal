@@ -124,7 +124,7 @@ function Ask() {
           )}
           {projects.length > 0 && (
             <Section title="Projects">
-              <div className="divide-y divide-line border-y border-line">
+              <div className="space-y-0.5">
                 {projects.map((p) => (
                   <Link
                     key={p.name}
@@ -140,7 +140,7 @@ function Ask() {
           )}
           {writing.length > 0 && (
             <Section title="Writing">
-              <div className="divide-y divide-line border-y border-line">
+              <div className="space-y-0.5">
                 {writing.map((p) => (
                   <Link
                     key={p.slug}
@@ -157,10 +157,7 @@ function Ask() {
         </>
       ) : (
         TOPICS.map((topic, idx) => (
-          <section
-            key={topic}
-            className={idx === 0 ? "" : "mt-9 border-t border-line pt-6"}
-          >
+          <section key={topic} className={idx === 0 ? "" : "mt-10"}>
             <h2 className="label mb-3">{topic}</h2>
             <List items={ANSWERS.filter((a) => a.topic === topic)} />
           </section>
@@ -174,9 +171,9 @@ function Ask() {
 
 function List({ items }: { items: Answer[] }) {
   return (
-    <div className="divide-y divide-line border-y border-line">
+    <div className="space-y-6">
       {items.map((item) => (
-        <article key={item.id} id={item.id} className="scroll-mt-8 py-4">
+        <article key={item.id} id={item.id} className="scroll-mt-8">
           <h3 className="text-[0.9375rem] font-[575] text-balance text-fg">
             <a href={`#${item.id}`} className="hover:underline">
               {item.question}
@@ -207,7 +204,7 @@ function Assistants({ question }: { question?: string }) {
     `Read ${absolute("/llms-full.txt")}, then ${question ? `answer this about Nischal Dahal: ${question}` : "be ready to answer questions about Nischal Dahal"}.`,
   );
   return (
-    <Section title="Ask an assistant" className="border-t border-line pt-6">
+    <Section title="Ask an assistant" className="mt-12">
       <p className="text-sm text-muted">
         Open an AI assistant with the full Markdown index of this site loaded.
       </p>

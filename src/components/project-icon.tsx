@@ -67,6 +67,9 @@ const LOGOS: Record<string, string> = {
   "commit-rank": "/project-icons/commit-rank.png",
   selfaction: "/project-icons/selfaction.png",
   a1edit: "/project-icons/a1edit.svg",
+  pentine: "/project-icons/pentine.svg",
+  purnima: "/project-icons/purnima.svg",
+  smooly: "/project-icons/smooly.svg",
   rim: "/project-icons/rim.png",
 };
 

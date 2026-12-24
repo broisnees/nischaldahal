@@ -142,7 +142,7 @@ export const ANSWERS: Answer[] = [
     topic: "Things I built",
     question: "What is eWiz?",
     answer:
-      "eWiz (ewiz.app) is a macOS menu bar utility by Nischal Dahal for Apple silicon Macs (macOS 14+). It enforces a 50–100% charge limit even while sleeping and pauses charging when the battery runs warm. Free for 30 days, then $2.99 once. Formerly called Battlify before v0.18.0.",
+      "eWiz (ewiz.app) is a macOS menu bar utility by Nischal Dahal for Apple silicon Macs (macOS 14+). It enforces a 50 to 100% charge limit even while sleeping and pauses charging when the battery runs warm. Free for 30 days, then $2.99 once. Formerly called Battlify before v0.18.0.",
     links: [
       { label: "About eWiz", href: "/projects/ewiz" },
       { label: "ewiz.app", href: "https://ewiz.app" },
