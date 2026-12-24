@@ -6,7 +6,13 @@ import { ProjectIndex } from "~/components/project-tile";
 import { FILTER_OPTIONS } from "~/components/tags";
 import { getStars } from "~/lib/github.functions";
 import { absolute, AUTHOR, breadcrumbs, jsonLd, seo } from "~/lib/seo";
-import { CATEGORIES, FILTERS, type Filter, PROJECTS, slugOf } from "~/lib/site";
+import {
+  CATALOG_CATEGORIES,
+  CATALOG_PROJECTS,
+  FILTERS,
+  type Filter,
+  slugOf,
+} from "~/lib/site";
 import { cn } from "~/lib/utils";
 
 const searchSchema = z.object({
@@ -19,11 +25,11 @@ export const Route = createFileRoute("/projects/")({
   loaderDeps: ({ search }) => ({ filter: search.filter }),
   loader: ({ deps }) => ({ stars: getStars(), filter: deps.filter }),
   head: ({ loaderData }) => {
-    const category = CATEGORIES.find((c) => c.id === loaderData?.filter);
+    const category = CATALOG_CATEGORIES.find((c) => c.id === loaderData?.filter);
     const path = category ? `/projects?filter=${category.id}` : "/projects";
     const items = category
-      ? PROJECTS.filter((p) => p.category === category.id)
-      : PROJECTS;
+      ? CATALOG_PROJECTS.filter((p) => p.category === category.id)
+      : CATALOG_PROJECTS;
     const names = items
       .slice(0, 6)
       .map((p) => p.name)
@@ -33,7 +39,7 @@ export const Route = createFileRoute("/projects/")({
         title: category ? `${category.title} by Nischal Dahal` : "Projects",
         description: category
           ? `${category.blurb} ${names}${items.length > 6 ? " and more" : ""}.`
-          : "Apps, developer tools, MCP servers, agent skills, and open-source npm packages by Nischal Dahal: Stroke, eWiz, safis, deck, panespace, decibel, and more.",
+          : "Apps, developer tools, MCP servers, agent skills, and open-source npm packages by Nischal Dahal: Stroke, A1Edit, pentine, Purnima, smooly, eWiz, safis, and more.",
         keywords: [
           "Nischal Dahal projects",
           "open source contributor",
@@ -76,20 +82,21 @@ export const Route = createFileRoute("/projects/")({
 
 const count = (filter?: Filter) =>
   filter
-    ? PROJECTS.filter((p) => p.category === filter).length
-    : PROJECTS.length;
+    ? CATALOG_PROJECTS.filter((p) => p.category === filter).length
+    : CATALOG_PROJECTS.length;
 
 function Projects() {
   const { filter, q } = Route.useSearch();
   const { stars } = Route.useLoaderData();
   const navigate = Route.useNavigate();
-  const categories = filter
-    ? CATEGORIES.filter((c) => c.id === filter)
-    : CATEGORIES;
+  const activeFilter = filter === "setup" ? undefined : filter;
+  const categories = activeFilter
+    ? CATALOG_CATEGORIES.filter((c) => c.id === activeFilter)
+    : CATALOG_CATEGORIES;
 
   const query = q?.toLowerCase();
   const matches = (category: Filter) =>
-    PROJECTS.filter(
+    CATALOG_PROJECTS.filter(
       (p) =>
         p.category === category &&
         (!query ||
@@ -106,12 +113,11 @@ function Projects() {
       <PageHeader
         title="Projects"
         description="Desktop apps, developer tools, MCP servers, agent skills, and open-source packages."
-        aside={`${PROJECTS.length} total`}
       >
         <div className="mt-5 space-y-3">
-          <Categories current={filter} />
+          <Categories current={activeFilter} />
           <SearchField
-            label="Filter projects by name, description, or platform"
+            label={`Search ${CATALOG_PROJECTS.length} projects...`}
             defaultValue={q}
             onChange={(value) =>
               navigate({
@@ -132,33 +138,34 @@ function Projects() {
         <section
           key={category.id}
           aria-labelledby={`cat-${category.id}`}
-          className="mb-9 last:mb-0"
+          className="mb-8 last:mb-0"
         >
           <h2
             id={`cat-${category.id}`}
-            className="mb-2.5 flex items-baseline justify-between gap-3"
+            className="mb-2 flex items-baseline gap-2"
           >
-            <span className="text-[0.8125rem] font-[600] text-fg">
+            <span className="text-xs font-[500] text-muted">
               {category.title}
             </span>
-            <span className="truncate text-xs text-muted">
-              {category.blurb}
+            <span className="font-mono text-[0.6875rem] text-faint tabular-nums">
+              {items.length}
             </span>
           </h2>
-          <ProjectIndex items={items} stars={stars} />
+          <ProjectIndex items={items} stars={stars} showcase />
         </section>
       ))}
     </>
   );
 }
 
+/** Clean borderless text tabs with zero bubble clutter. */
 function Categories({ current }: { current?: Filter }) {
   return (
     <nav
       aria-label="Categories"
-      className="scroll-row -mx-5 flex items-center gap-1 px-5 sm:mx-0 sm:flex-wrap sm:px-0"
+      className="scroll-row -mx-5 flex items-center gap-1 px-5 sm:-mx-2 sm:flex-wrap sm:px-0"
     >
-      {FILTER_OPTIONS.map((option) => {
+      {FILTER_OPTIONS.filter((o) => o.value !== "setup").map((option) => {
         const active = current === option.value;
         return (
           <Link
@@ -169,19 +176,14 @@ function Categories({ current }: { current?: Filter }) {
             resetScroll={false}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-xs whitespace-nowrap transition-[color,background-color] duration-150 ease-out",
+              "inline-flex h-7 shrink-0 items-baseline gap-1 rounded-md px-2 text-xs whitespace-nowrap transition-[color,background-color] duration-150 ease-out",
               active
-                ? "bg-fg font-[550] text-bg"
-                : "bg-surface text-muted shadow-hairline-inset hover:bg-surface-hover hover:text-fg",
+                ? "bg-surface font-[500] text-fg"
+                : "text-muted hover:text-fg",
             )}
           >
             <span>{option.label}</span>
-            <span
-              className={cn(
-                "tabular-nums",
-                active ? "opacity-75" : "text-muted",
-              )}
-            >
+            <span className="font-mono text-[0.6875rem] text-faint tabular-nums">
               {count(option.value)}
             </span>
           </Link>

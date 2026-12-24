@@ -546,6 +546,23 @@ export const FEATURED = [...CURRENT, ...SELECTED.slice(0, 2)];
 
 export const SETUP = PROJECTS.filter((p) => p.category === "setup");
 
+/** Setup items shown on the home page, including personal agent skills. */
+const HOME_SETUP_ORDER = [
+  "dotfiles",
+  "keyboard",
+  "skills",
+  "tower",
+  "pcvison",
+  "phone",
+];
+export const HOME_SETUP = HOME_SETUP_ORDER.flatMap(
+  (slug) => PROJECTS.find((p) => (p.slug ?? p.name) === slug) ?? [],
+);
+
+/** Product projects shown on /projects (personal setup lives on the home page). */
+export const CATALOG_PROJECTS = PROJECTS.filter((p) => p.category !== "setup");
+export const CATALOG_CATEGORIES = CATEGORIES.filter((c) => c.id !== "setup");
+
 /** /projects?filter=<category> */
 export const FILTERS = [
   "apps",
@@ -584,6 +601,11 @@ export const PROFILES: { name: string; handle: string; href: string }[] = [
     name: "Gists",
     handle: "@broisnees",
     href: "https://gist.github.com/broisnees",
+  },
+  {
+    name: "Sponsor",
+    handle: "buymemomo.com/broisnees",
+    href: "https://buymemomo.com/broisnees",
   },
   { name: "Gallery", handle: "Photos from my album", href: "/gallery" },
   { name: "RSS", handle: "Writing feed", href: "/blogs.rss" },

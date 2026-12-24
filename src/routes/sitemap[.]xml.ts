@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { readPath, SITE_URL } from "~/lib/seo";
-import { CATEGORIES } from "~/lib/site";
+import { CATALOG_CATEGORIES } from "~/lib/site";
 import { getPosts } from "~/server/posts.server";
 import { getProjectMeta, writtenProjects } from "~/server/projects.server";
 
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { loc: "/gallery" },
           { loc: "/keymap" },
           // Each category is its own page (own title and canonical).
-          ...CATEGORIES.map((c) => ({ loc: `/projects?filter=${c.id}` })),
+          ...CATALOG_CATEGORIES.map((c) => ({ loc: `/projects?filter=${c.id}` })),
           ...projects,
           ...posts.map((post) => ({
             loc: readPath(post.slug),

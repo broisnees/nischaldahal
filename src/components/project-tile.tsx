@@ -1,5 +1,5 @@
 import {
-  ArrowUpRight01Icon,
+  ArrowRight02Icon,
   NpmIcon,
   StarIcon,
 } from "@hugeicons/core-free-icons";
@@ -34,23 +34,14 @@ function Runs({ item }: { item: Item }) {
   );
 }
 
-function hostLabel(item: Item) {
-  try {
-    const url = new URL(item.href);
-    if (url.host === "github.com") return item.repo ?? url.pathname.slice(1);
-    return url.host.replace(/^www\./, "");
-  } catch {
-    return undefined;
-  }
-}
-
-/** Clean borderless list: generous breathing room, no horizontal divider lines. */
-export const indexClass = "space-y-0.5";
+/** Clean borderless list: pure typography and soft spotlight focus, no hover boxes. */
+export const indexClass = "space-y-1";
 
 export const indexRow =
-  "group -mx-2.5 flex items-center gap-3 rounded-lg px-2.5 py-1.5 transition-[background-color] duration-150 ease-out hover:bg-surface";
+  "group flex items-center gap-3 py-1.5 transition-[color] duration-150 ease-out";
 
-export const nameClass = "text-fg font-[500] tracking-[-0.01em]";
+export const nameClass =
+  "text-fg font-[500] tracking-[-0.01em] decoration-faint underline-offset-4 group-hover:underline";
 
 function ProjectRow({
   item,
@@ -62,7 +53,6 @@ function ProjectRow({
   showcase?: boolean;
 }) {
   const repo = repoOf(item);
-  const host = showcase ? hostLabel(item) : undefined;
   return (
     <Link
       to="/projects/$slug"
@@ -71,25 +61,23 @@ function ProjectRow({
     >
       <ProjectIcon
         item={item}
-        size={showcase ? 28 : 30}
+        size={28}
         className="self-start transition-transform duration-200 ease-out group-hover:scale-[1.06] sm:self-center"
       />
       <span className="min-w-0 flex-1">
-        <span className={cn(nameClass, "block text-sm/[1.3]")}>
-          {item.name}
+        <span className="inline-flex items-center gap-1.5">
+          <span className={cn(nameClass, "text-sm/[1.3]")}>{item.name}</span>
+          <Icon
+            icon={ArrowRight02Icon}
+            size={12}
+            className="-translate-x-1 text-muted opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover:translate-x-0 group-hover:opacity-100"
+          />
         </span>
-        <span className="block text-[0.8125rem]/[1.4] text-pretty text-muted sm:truncate">
+        <span className="block text-[0.8125rem]/[1.45] text-pretty text-muted transition-[color] duration-150 ease-out group-hover:text-text sm:truncate">
           {item.description}
         </span>
       </span>
-      {showcase ? (
-        host && (
-          <span className="hidden shrink-0 -translate-x-1 items-center gap-1 font-mono text-[0.75rem] text-muted opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover:translate-x-0 group-hover:opacity-100 sm:inline-flex">
-            {host}
-            <Icon icon={ArrowUpRight01Icon} size={11} />
-          </span>
-        )
-      ) : (
+      {!showcase && (
         <span className="hidden shrink-0 items-center gap-2.5 sm:flex">
           {repo && stars && (
             <Suspense fallback={null}>
@@ -122,11 +110,11 @@ export function ProjectIndex({
 }: {
   items: Item[];
   stars?: Promise<Record<string, number>>;
-  /** Home spotlight mode: tactile icon lift, focus-dim list, hover host reveal. */
+  /** Spotlight focus mode without right-side platform clutter. */
   showcase?: boolean;
 }) {
   return (
-    <ul className={cn(indexClass, showcase && "spotlight-list")}>
+    <ul className={cn(indexClass, "spotlight-list")}>
       {items.map((item) => (
         <li key={item.name}>
           <ProjectRow item={item} stars={stars} showcase={showcase} />

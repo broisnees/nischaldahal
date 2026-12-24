@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowUpRight01Icon,
   DartIcon,
+  FavouriteIcon,
   GithubIcon,
   Image01Icon,
   InstagramIcon,
@@ -38,6 +39,7 @@ const ICONS: Record<string, IconSvgElement> = {
   npm: NpmIcon,
   "Dart pub": DartIcon,
   Gists: SourceCodeIcon,
+  Sponsor: FavouriteIcon,
   Gallery: Image01Icon,
   RSS: RssIcon,
 };

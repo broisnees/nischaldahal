@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
-import { PageHeader, RowBody, rowClass } from "~/components/list";
+import { PageHeader } from "~/components/list";
 import { SearchField } from "~/components/search-field";
 import { listPosts } from "~/lib/posts.functions";
 import { absolute, AUTHOR, breadcrumbs, jsonLd, PERSON, seo } from "~/lib/seo";
-import { formatDate } from "~/lib/site";
 
 const searchSchema = z.object({
   q: z.string().trim().max(60).optional().catch(undefined),
@@ -55,6 +54,14 @@ export const Route = createFileRoute("/writing/")({
   component: Writing,
 });
 
+function formatMonthDay(iso: string) {
+  return new Date(iso).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    month: "short",
+    day: "2-digit",
+  });
+}
+
 function Writing() {
   const posts = Route.useLoaderData();
   const { q } = Route.useSearch();
@@ -86,11 +93,10 @@ function Writing() {
             .
           </>
         }
-        aside={`${posts.length} posts`}
       >
-        <div className="mt-5">
+        <div className="mt-4">
           <SearchField
-            label="Filter posts"
+            label={`Search ${posts.length} posts...`}
             defaultValue={q}
             onChange={(value) =>
               navigate({
@@ -106,28 +112,38 @@ function Writing() {
         <p className="text-sm text-muted">Nothing matches “{q}”.</p>
       )}
 
-      {[...years].map(([year, group]) => (
-        <section key={year} className="mb-8 last:mb-0">
-          <h2 className="label mb-2 tabular-nums">{year}</h2>
-          <ul className="space-y-0.5">
-            {group.map((post) => (
-              <li key={post.slug}>
-                <Link
-                  to="/writing/$slug"
-                  params={{ slug: post.slug }}
-                  className={rowClass}
-                >
-                  <RowBody
-                    title={post.title}
-                    description={post.description}
-                    detail={post.date && formatDate(post.date)}
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <div className="space-y-7">
+        {[...years].map(([year, group]) => (
+          <section
+            key={year}
+            className="grid gap-2 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-4"
+          >
+            <h2 className="pt-1.5 font-mono text-xs text-muted tabular-nums">
+              {year}
+            </h2>
+            <ul className="spotlight-list space-y-0.5">
+              {group.map((post) => (
+                <li key={post.slug}>
+                  <Link
+                    to="/writing/$slug"
+                    params={{ slug: post.slug }}
+                    className="group flex items-baseline justify-between gap-4 py-1.5 transition-[color] duration-150 ease-out"
+                  >
+                    <span className="min-w-0 text-sm font-[500] text-pretty text-fg decoration-faint underline-offset-4 group-hover:underline">
+                      {post.title}
+                    </span>
+                    {post.date && (
+                      <span className="shrink-0 font-mono text-xs text-muted tabular-nums">
+                        {formatMonthDay(post.date)}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </>
   );
 }

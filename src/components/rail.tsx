@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 
-/** Compact inline jump strip for long posts or project write-ups. */
+/** Compact inline jump strip for very long posts. */
 export function Contents({
   headings,
 }: {
   headings: { id: string; text: string }[];
 }) {
-  if (headings.length < 3) return null;
+  if (headings.length < 5) return null;
   return (
     <nav
       aria-labelledby="contents"

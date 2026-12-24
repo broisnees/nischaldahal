@@ -42,18 +42,20 @@ export function PageHeader({
               className={cn(
                 "display text-balance break-words",
                 long
-                  ? "text-[1.5rem]/[1.2] sm:text-[1.875rem]/[1.16]"
-                  : "text-[1.625rem]/[1.15] sm:text-[2rem]/[1.12]",
+                  ? "text-[1.375rem]/[1.25] sm:text-[1.625rem]/[1.2]"
+                  : "text-[1.375rem]/[1.2] sm:text-[1.5rem]/[1.2]",
               )}
             >
               {title}
             </h1>
             {aside && (
-              <div className="text-xs text-muted tabular-nums">{aside}</div>
+              <div className="font-mono text-xs text-muted tabular-nums">
+                {aside}
+              </div>
             )}
           </div>
           {description && (
-            <p className="mt-2 max-w-[40rem] text-[0.9375rem]/[1.55] text-pretty text-muted">
+            <p className="mt-1.5 max-w-[38rem] text-sm/[1.6] text-pretty text-muted">
               {description}
             </p>
           )}

@@ -10,10 +10,10 @@ const OLD_PAGES: Record<string, string> = {
   "/faq": "/ask",
   "/blog": "/writing",
   "/blogs": "/writing",
-  "/setup": "/projects?filter=setup",
-  "/stack": "/projects?filter=setup",
-  "/use": "/projects?filter=setup",
-  "/uses": "/projects?filter=setup",
+  "/setup": "/#setup",
+  "/stack": "/#setup",
+  "/use": "/#setup",
+  "/uses": "/#setup",
 };
 
 /**

@@ -1,10 +1,12 @@
 import {
+  ArrowRight02Icon,
   ArrowUpRight01Icon,
   Billiard01Icon,
+  FavouriteIcon,
   GithubIcon,
   NewTwitterIcon,
 } from "@hugeicons/core-free-icons";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { CharacterStage } from "~/components/character-stage";
 import { Icon } from "~/components/icon";
 import { More, Section } from "~/components/list";
@@ -17,7 +19,13 @@ import {
   seo,
   WEBSITE,
 } from "~/lib/seo";
-import { CURRENT, PROJECTS, SELECTED, slugOf } from "~/lib/site";
+import {
+  CATALOG_PROJECTS,
+  CURRENT,
+  HOME_SETUP,
+  SELECTED,
+  slugOf,
+} from "~/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -59,10 +67,12 @@ export const Route = createFileRoute("/")({
 });
 
 const POOL = "https://pool.ewiz.app";
+const SPONSOR = "https://buymemomo.com/broisnees";
 
 const LINKS = [
   { label: "GitHub", href: "https://github.com/broisnees", icon: GithubIcon },
   { label: "X", href: "https://x.com/broisnees", icon: NewTwitterIcon },
+  { label: "Sponsor", href: SPONSOR, icon: FavouriteIcon },
   { label: "Play pool", href: POOL, icon: Billiard01Icon },
 ];
 
@@ -104,10 +114,57 @@ function Home() {
       <Section
         title="Working on"
         id="current"
-        aside={<More to="/projects">All {PROJECTS.length} projects</More>}
-        className="mt-11 sm:mt-14"
+        aside={
+          <More to="/projects">All {CATALOG_PROJECTS.length} projects</More>
+        }
+        className="mt-10 sm:mt-12"
       >
         <ProjectIndex items={CURRENT} showcase />
+      </Section>
+
+      <Section
+        title="Setup & skills"
+        id="setup"
+        aside={
+          <Link
+            to="/keymap"
+            className="group inline-flex items-center gap-1 text-[0.8125rem] text-muted transition-[color] duration-150 ease-out hover:text-fg"
+          >
+            Keymap
+            <Icon
+              icon={ArrowRight02Icon}
+              size={13}
+              className="transition-[translate] duration-150 ease-out group-hover:translate-x-0.5"
+            />
+          </Link>
+        }
+        className="mt-10 sm:mt-12"
+      >
+        <ul className="spotlight-list grid gap-x-8 gap-y-3 sm:grid-cols-2">
+          {HOME_SETUP.map((item) => (
+            <li key={item.name}>
+              <Link
+                to="/projects/$slug"
+                params={{ slug: slugOf(item) }}
+                className="group block py-0.5"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="font-mono text-[0.8125rem] font-[500] text-fg decoration-faint underline-offset-4 group-hover:underline">
+                    {item.name === "skills" ? "broisnees/skills" : item.name}
+                  </span>
+                  <Icon
+                    icon={ArrowRight02Icon}
+                    size={11}
+                    className="-translate-x-1 text-muted opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover:translate-x-0 group-hover:opacity-100"
+                  />
+                </span>
+                <span className="mt-0.5 block text-xs/[1.5] text-pretty text-muted transition-[color] duration-150 ease-out group-hover:text-text">
+                  {item.description}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
     </>
   );

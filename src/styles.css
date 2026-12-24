@@ -235,20 +235,6 @@
   }
 }
 
-/* Command palette enter animation. */
-.palette-panel {
-  transition:
-    opacity 150ms ease-out,
-    scale 150ms ease-out,
-    translate 150ms ease-out;
-
-  @starting-style {
-    opacity: 0;
-    scale: 0.98;
-    translate: 0 -6px;
-  }
-}
-
 /* Single theme toggle icon visibility (shows Sun in dark mode, Moon in light mode). */
 .theme-icon-sun {
   display: none;

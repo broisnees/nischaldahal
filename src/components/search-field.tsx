@@ -3,8 +3,8 @@ import { useEffect, useRef } from "react";
 import { Icon } from "./icon";
 
 /**
- * Filter input: icon, soft surface, solid focus ring. "/" jumps to it
- * from anywhere on the page; Escape clears it.
+ * Quiet filter input: sleek surface without heavy borders.
+ * "/" jumps to it from anywhere on the page; Escape clears it.
  */
 export function SearchField({
   label,
@@ -34,10 +34,11 @@ export function SearchField({
   }, []);
 
   return (
-    <label className="field group flex h-10 cursor-text items-center gap-2.5 rounded-xl px-3">
+    <label className="group flex h-9 cursor-text items-center gap-2 rounded-lg bg-surface px-3 transition-[background-color,box-shadow] duration-150 ease-out focus-within:bg-surface-hover focus-within:ring-1 focus-within:ring-faint">
       <Icon
         icon={Search01Icon}
-        className="shrink-0 text-muted transition-[color] duration-150 ease-out group-focus-within:text-accent"
+        size={14}
+        className="shrink-0 text-muted transition-[color] duration-150 ease-out group-focus-within:text-fg"
       />
       <input
         ref={input}
@@ -52,9 +53,9 @@ export function SearchField({
           onChange("");
           e.currentTarget.blur();
         }}
-        className="min-w-0 flex-1 bg-transparent text-fg outline-none [&::-webkit-search-cancel-button]:appearance-none"
+        className="min-w-0 flex-1 bg-transparent text-sm text-fg outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:appearance-none"
       />
-      <kbd className="hidden h-5 min-w-5 items-center justify-center rounded-md px-1.5 font-mono text-[0.6875rem] text-muted shadow-hairline-inset transition-[opacity] duration-150 ease-out group-focus-within:opacity-0 sm:inline-flex">
+      <kbd className="hidden font-mono text-[0.6875rem] text-faint transition-[opacity] duration-150 ease-out group-focus-within:opacity-0 sm:inline">
         /
       </kbd>
     </label>

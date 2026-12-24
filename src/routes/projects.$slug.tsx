@@ -1,17 +1,17 @@
 import {
+  ArrowLeft02Icon,
   ArrowUpRight01Icon,
   GithubIcon,
   NpmIcon,
   StarIcon,
 } from "@hugeicons/core-free-icons";
-import { Await, createFileRoute, redirect } from "@tanstack/react-router";
+import { Await, createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { Suspense } from "react";
 import { Icon } from "~/components/icon";
 import { InstallCommand } from "~/components/install-command";
 import { ProjectIcon, projectLogo } from "~/components/project-icon";
 import { ProjectIndex } from "~/components/project-tile";
-import { More, PageHeader, pill, Section } from "~/components/list";
-import { Contents, Facts } from "~/components/rail";
+import { More, pill, Section } from "~/components/list";
 import { MdxBody } from "~/components/mdx";
 import { getStars } from "~/lib/github.functions";
 import { projectContent } from "~/lib/mdx-content";
@@ -21,7 +21,6 @@ import { absolute, AUTHOR, breadcrumbs, jsonLd, PERSON, seo } from "~/lib/seo";
 import {
   CATEGORIES,
   type Category,
-  formatDate,
   type Item,
   MOVED_PROJECTS,
   PROJECTS,
@@ -185,81 +184,103 @@ function ProjectPage() {
   const questions = questionsAbout(project);
   const isGitHub = project.href.includes("github.com");
 
+  const meta = [
+    categoryTitle(project.category),
+    project.platforms?.join(" · "),
+  ].filter(Boolean);
+
   return (
     <article>
-      <PageHeader
-        title={project.name}
-        description={project.description}
-        icon={<ProjectIcon item={project} size={44} />}
+      <Link
+        to="/projects"
+        className="group mb-6 inline-flex items-center gap-1.5 text-xs text-muted transition-[color] duration-150 ease-out hover:text-fg"
       >
-        <Facts
-          facts={[
-            ["Type", categoryTitle(project.category)],
-            ["Runs on", project.platforms?.join(", ")],
-            [
-              "Updated",
-              project.published && formatDate(project.published, "long"),
-            ],
-          ]}
+        <Icon
+          icon={ArrowLeft02Icon}
+          size={13}
+          className="transition-[translate] duration-150 ease-out group-hover:-translate-x-0.5"
         />
-        <div className="mt-4 flex flex-wrap items-center gap-1.5">
-          {!isGitHub && (
-            <a
-              href={project.href}
-              target="_blank"
-              rel="noopener"
-              className={pill}
-            >
-              Visit
-              <Icon
-                icon={ArrowUpRight01Icon}
-                size={13}
-                className="text-muted"
-              />
-            </a>
-          )}
-          {repo && (
-            <a
-              href={`https://github.com/${repo}`}
-              target="_blank"
-              rel="noopener"
-              className={pill}
-            >
-              <Icon icon={GithubIcon} size={13} className="text-muted" />
-              GitHub
-              <Suspense fallback={null}>
-                <Await promise={stars} fallback={null}>
-                  {(counts) =>
-                    counts[repo] ? (
-                      <span className="flex items-center gap-1 font-mono text-xs text-muted tabular-nums">
-                        <Icon icon={StarIcon} size={12} />
-                        {counts[repo]}
-                      </span>
-                    ) : null
-                  }
-                </Await>
-              </Suspense>
-            </a>
-          )}
-          {project.npm && (
-            <a
-              href={`https://www.npmjs.com/package/${project.npm}`}
-              target="_blank"
-              rel="noopener"
-              className={pill}
-            >
-              <Icon icon={NpmIcon} size={13} className="text-muted" />
-              npm
-            </a>
-          )}
-        </div>
-      </PageHeader>
+        Projects
+      </Link>
 
-      <Contents headings={project.headings} />
+      <header className="mb-8">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <ProjectIcon item={project} size={42} />
+            <div>
+              <h1 className="display text-[1.375rem]/[1.2] sm:text-[1.5rem]/[1.2]">
+                {project.name}
+              </h1>
+              <p className="mt-0.5 font-mono text-xs text-muted">
+                {meta.join(" / ")}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {!isGitHub && (
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener"
+                className="button-accent h-8 gap-1.5 px-3.5 text-xs"
+              >
+                Visit
+                <Icon icon={ArrowUpRight01Icon} size={13} />
+              </a>
+            )}
+            {repo && (
+              <a
+                href={`https://github.com/${repo}`}
+                target="_blank"
+                rel="noopener"
+                className={isGitHub ? "button-accent h-8 gap-1.5 px-3.5 text-xs" : pill}
+              >
+                <Icon
+                  icon={GithubIcon}
+                  size={13}
+                  className={isGitHub ? undefined : "text-muted"}
+                />
+                GitHub
+                <Suspense fallback={null}>
+                  <Await promise={stars} fallback={null}>
+                    {(counts) =>
+                      counts[repo] ? (
+                        <span
+                          className={`flex items-center gap-1 font-mono text-xs tabular-nums ${
+                            isGitHub ? "opacity-80" : "text-muted"
+                          }`}
+                        >
+                          <Icon icon={StarIcon} size={11} />
+                          {counts[repo]}
+                        </span>
+                      ) : null
+                    }
+                  </Await>
+                </Suspense>
+              </a>
+            )}
+            {project.npm && (
+              <a
+                href={`https://www.npmjs.com/package/${project.npm}`}
+                target="_blank"
+                rel="noopener"
+                className={pill}
+              >
+                <Icon icon={NpmIcon} size={13} className="text-muted" />
+                npm
+              </a>
+            )}
+          </div>
+        </div>
+
+        <p className="mt-4 max-w-[38rem] text-[0.9375rem]/[1.6] text-pretty text-muted">
+          {project.description}
+        </p>
+      </header>
 
       {project.install && (
         <section aria-label="Install" className="mb-7">
-          <h2 className="label mb-2">Install</h2>
           <InstallCommand command={project.install} />
         </section>
       )}
@@ -275,7 +296,7 @@ function ProjectPage() {
           <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {questions.map((q) => (
               <div key={q.question}>
-                <dt className="text-sm font-[550] text-fg">{q.question}</dt>
+                <dt className="text-sm font-[500] text-fg">{q.question}</dt>
                 <dd className="mt-1 text-[0.8125rem]/[1.55] break-words text-pretty text-muted">
                   {q.answer}
                 </dd>
