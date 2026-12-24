@@ -45,7 +45,7 @@ Posts and write-ups are real MDX: import any React component and it hydrates (se
 
 ## Design
 
-Black, white and five wires. Each section owns a color (`--wire-*` in `src/styles.css`, ids in `src/lib/zones.ts`), used for its slab, its link underlines and its strand of hair on the home page. The character is my drawing traced to vectors (`src/components/character-paths.ts`); `character.tsx` says where each hair is and which section it opens. Titles are Shantell Sans, cut to one weight and Latin in `src/assets`; text is Atkinson Hyperlegible Next.
+Black, white and grays, set in Inter on one 44rem column. No accent color: tokens are at the top of `src/styles.css`. The drawing on the home page is `public/character.svg`, filled with the text color through a CSS mask so it works in both themes; `public/favicon.svg` is a bolder version of its head.
 
 ## Answer engines
 
@@ -64,7 +64,7 @@ src/
   server/          *.server.ts: server-only code (MDX metadata, GitHub, Google Photos)
   lib/             *.functions.ts server functions, site data, SEO helpers
   components/      shared UI, MDX components, demos
-  styles.css       tokens (light-dark, wires), slabs, the character, post typography, viewer
+  styles.css       tokens (light-dark), the drawing, post typography, viewer
 scripts/og.mjs     1200x630 cards with headless Chromium
 ```
 
