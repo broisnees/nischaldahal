@@ -10,13 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AboutRouteImport } from './routes/about'
+import { Route as AskRouteImport } from './routes/ask'
 import { Route as BlogsDotrssRouteImport } from './routes/blogs[.]rss'
 import { Route as FeedDotjsonRouteImport } from './routes/feed[.]json'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as HiRouteImport } from './routes/hi'
 import { Route as KeymapRouteImport } from './routes/keymap'
 import { Route as LinksRouteImport } from './routes/links'
+import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as ResumeDotpdfRouteImport } from './routes/resume[.]pdf'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
@@ -28,16 +29,15 @@ import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 import { Route as WritingIndexRouteImport } from './routes/writing.index'
 import { Route as WritingSlugRouteImport } from './routes/writing.$slug'
-import { Route as WritingChar123slugChar125DotmdRouteImport } from './routes/writing.{$slug}[.]md'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const AskRoute = AskRouteImport.update({
+  id: '/ask',
+  path: '/ask',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogsDotrssRoute = BlogsDotrssRouteImport.update({
@@ -68,6 +68,11 @@ const KeymapRoute = KeymapRouteImport.update({
 const LinksRoute = LinksRouteImport.update({
   id: '/links',
   path: '/links',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
+  id: '/llms-full.txt',
+  path: '/llms-full.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
@@ -125,22 +130,17 @@ const WritingSlugRoute = WritingSlugRouteImport.update({
   path: '/writing/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WritingChar123slugChar125DotmdRoute =
-  WritingChar123slugChar125DotmdRouteImport.update({
-    id: '/writing/{$slug}.md',
-    path: '/writing/{$slug}.md',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/ask': typeof AskRoute
   '/blogs.rss': typeof BlogsDotrssRoute
   '/feed.json': typeof FeedDotjsonRoute
   '/gallery': typeof GalleryRoute
   '/hi': typeof HiRoute
   '/keymap': typeof KeymapRoute
   '/links': typeof LinksRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/resume.pdf': typeof ResumeDotpdfRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -150,19 +150,19 @@ export interface FileRoutesByFullPath {
   '/photos/$id': typeof PhotosIdRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/writing/$slug': typeof WritingSlugRoute
-  '/writing/{$slug}.md': typeof WritingChar123slugChar125DotmdRoute
   '/projects/': typeof ProjectsIndexRoute
   '/writing/': typeof WritingIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/ask': typeof AskRoute
   '/blogs.rss': typeof BlogsDotrssRoute
   '/feed.json': typeof FeedDotjsonRoute
   '/gallery': typeof GalleryRoute
   '/hi': typeof HiRoute
   '/keymap': typeof KeymapRoute
   '/links': typeof LinksRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/resume.pdf': typeof ResumeDotpdfRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -172,20 +172,20 @@ export interface FileRoutesByTo {
   '/photos/$id': typeof PhotosIdRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/writing/$slug': typeof WritingSlugRoute
-  '/writing/{$slug}.md': typeof WritingChar123slugChar125DotmdRoute
   '/projects': typeof ProjectsIndexRoute
   '/writing': typeof WritingIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/ask': typeof AskRoute
   '/blogs.rss': typeof BlogsDotrssRoute
   '/feed.json': typeof FeedDotjsonRoute
   '/gallery': typeof GalleryRoute
   '/hi': typeof HiRoute
   '/keymap': typeof KeymapRoute
   '/links': typeof LinksRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/resume.pdf': typeof ResumeDotpdfRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -195,7 +195,6 @@ export interface FileRoutesById {
   '/photos/$id': typeof PhotosIdRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/writing/$slug': typeof WritingSlugRoute
-  '/writing/{$slug}.md': typeof WritingChar123slugChar125DotmdRoute
   '/projects/': typeof ProjectsIndexRoute
   '/writing/': typeof WritingIndexRoute
 }
@@ -203,13 +202,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/about'
+    | '/ask'
     | '/blogs.rss'
     | '/feed.json'
     | '/gallery'
     | '/hi'
     | '/keymap'
     | '/links'
+    | '/llms-full.txt'
     | '/llms.txt'
     | '/resume.pdf'
     | '/robots.txt'
@@ -219,19 +219,19 @@ export interface FileRouteTypes {
     | '/photos/$id'
     | '/projects/$slug'
     | '/writing/$slug'
-    | '/writing/{$slug}.md'
     | '/projects/'
     | '/writing/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/about'
+    | '/ask'
     | '/blogs.rss'
     | '/feed.json'
     | '/gallery'
     | '/hi'
     | '/keymap'
     | '/links'
+    | '/llms-full.txt'
     | '/llms.txt'
     | '/resume.pdf'
     | '/robots.txt'
@@ -241,19 +241,19 @@ export interface FileRouteTypes {
     | '/photos/$id'
     | '/projects/$slug'
     | '/writing/$slug'
-    | '/writing/{$slug}.md'
     | '/projects'
     | '/writing'
   id:
     | '__root__'
     | '/'
-    | '/about'
+    | '/ask'
     | '/blogs.rss'
     | '/feed.json'
     | '/gallery'
     | '/hi'
     | '/keymap'
     | '/links'
+    | '/llms-full.txt'
     | '/llms.txt'
     | '/resume.pdf'
     | '/robots.txt'
@@ -263,20 +263,20 @@ export interface FileRouteTypes {
     | '/photos/$id'
     | '/projects/$slug'
     | '/writing/$slug'
-    | '/writing/{$slug}.md'
     | '/projects/'
     | '/writing/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
+  AskRoute: typeof AskRoute
   BlogsDotrssRoute: typeof BlogsDotrssRoute
   FeedDotjsonRoute: typeof FeedDotjsonRoute
   GalleryRoute: typeof GalleryRoute
   HiRoute: typeof HiRoute
   KeymapRoute: typeof KeymapRoute
   LinksRoute: typeof LinksRoute
+  LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   ResumeDotpdfRoute: typeof ResumeDotpdfRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -286,7 +286,6 @@ export interface RootRouteChildren {
   PhotosIdRoute: typeof PhotosIdRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   WritingSlugRoute: typeof WritingSlugRoute
-  WritingChar123slugChar125DotmdRoute: typeof WritingChar123slugChar125DotmdRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
   WritingIndexRoute: typeof WritingIndexRoute
 }
@@ -300,11 +299,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/ask': {
+      id: '/ask'
+      path: '/ask'
+      fullPath: '/ask'
+      preLoaderRoute: typeof AskRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blogs.rss': {
@@ -347,6 +346,13 @@ declare module '@tanstack/react-router' {
       path: '/links'
       fullPath: '/links'
       preLoaderRoute: typeof LinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms-full.txt': {
+      id: '/llms-full.txt'
+      path: '/llms-full.txt'
+      fullPath: '/llms-full.txt'
+      preLoaderRoute: typeof LlmsFullDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/llms.txt': {
@@ -426,25 +432,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WritingSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/writing/{$slug}.md': {
-      id: '/writing/{$slug}.md'
-      path: '/writing/{$slug}.md'
-      fullPath: '/writing/{$slug}.md'
-      preLoaderRoute: typeof WritingChar123slugChar125DotmdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
+  AskRoute: AskRoute,
   BlogsDotrssRoute: BlogsDotrssRoute,
   FeedDotjsonRoute: FeedDotjsonRoute,
   GalleryRoute: GalleryRoute,
   HiRoute: HiRoute,
   KeymapRoute: KeymapRoute,
   LinksRoute: LinksRoute,
+  LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   ResumeDotpdfRoute: ResumeDotpdfRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
@@ -454,7 +454,6 @@ const rootRouteChildren: RootRouteChildren = {
   PhotosIdRoute: PhotosIdRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   WritingSlugRoute: WritingSlugRoute,
-  WritingChar123slugChar125DotmdRoute: WritingChar123slugChar125DotmdRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
   WritingIndexRoute: WritingIndexRoute,
 }

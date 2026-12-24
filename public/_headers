@@ -4,8 +4,6 @@
 # Stable file names that change rarely: a day fresh, then revalidated in the background.
 /project-icons/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-/work-icons/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /og/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /images/*

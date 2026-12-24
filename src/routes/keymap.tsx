@@ -32,21 +32,21 @@ function Keymap() {
         title="Keymap"
         description="Every layer and combo on my 40% keyboard, an Epomaker TH40 running my own QMK firmware."
       >
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+        <div className="mt-6 flex flex-wrap items-center gap-2">
           <Link
             to="/projects/$slug"
             params={{ slug: "keyboard" }}
             className={pill}
           >
-            <Icon icon={KeyboardIcon} size={14} className="text-muted" />
+            <Icon icon={KeyboardIcon} size={14} />
             The firmware
           </Link>
           <a href="/keymap.svg" className={pill}>
             Full size
-            <Icon icon={ArrowUpRight01Icon} size={14} className="text-muted" />
+            <Icon icon={ArrowUpRight01Icon} size={14} />
           </a>
           <a href={SOURCE} className={pill}>
-            <Icon icon={GithubIcon} size={14} className="text-muted" />
+            <Icon icon={GithubIcon} size={14} />
             Source
           </a>
         </div>
@@ -66,7 +66,7 @@ function Keymap() {
         />
       </div>
 
-      <p className="mx-auto mt-10 max-w-[30rem] text-center text-sm/[1.6] text-pretty text-muted">
+      <p className="mt-10 max-w-[43rem] text-lg/[1.6] text-pretty">
         Red keys are the ones held to reach a layer, and blue boxes are combos.
         Both space bars together reach System, and the apostrophe key locks any
         hold layer.

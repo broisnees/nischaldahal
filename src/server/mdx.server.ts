@@ -7,24 +7,54 @@ import { mdxComponents } from "~/components/mdx";
 import ogManifest from "~/lib/og-manifest.json";
 
 const cards: string[] = ogManifest;
-const counts = new WeakMap<ComponentType, number>();
+type Stats = { words: number; headings: Heading[] };
+export type Heading = { id: string; text: string };
+const stats = new WeakMap<ComponentType, Stats>();
 
-/** Words in a rendered MDX body, for read time and structured data. */
-export function wordsIn(
+const ENTITIES: Record<string, string> = {
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&#x27;": "'",
+};
+
+/** Word count and top-level headings of a rendered MDX body, worked out once. */
+export function statsFor(
   Content: ComponentType<{ components?: typeof mdxComponents }>,
-) {
-  let n = counts.get(Content);
-  if (n === undefined) {
+): Stats {
+  let result = stats.get(Content);
+  if (!result) {
     // Same components as the page, so <Callout> and friends resolve.
-    n = renderToStaticMarkup(
+    const html = renderToStaticMarkup(
       createElement(Content, { components: mdxComponents }),
-    )
-      .replace(/<[^>]+>/g, " ")
-      .split(/\s+/)
-      .filter(Boolean).length;
-    counts.set(Content, n);
+    );
+    const text = (part: string) => part.replace(/<[^>]+>/g, " ");
+    result = {
+      words: text(html).split(/\s+/).filter(Boolean).length,
+      headings: [
+        ...html.matchAll(/<h2[^>]* id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g),
+      ].map(([, id, inner]) => ({
+        id,
+        text: inner
+          .replace(/<[^>]+>/g, "")
+          .replace(/&(?:amp|lt|gt|quot|#x27);/g, (e) => ENTITIES[e])
+          .trim(),
+      })),
+    };
+    stats.set(Content, result);
   }
-  return n;
+  return result;
+}
+
+/** MDX source as plain Markdown: no frontmatter, imports, exports or JSX comments. */
+export function stripMdx(source: string) {
+  return source
+    .replace(/^---\n[\s\S]*?\n---\n/, "")
+    .replace(/^(import|export) .*$/gm, "")
+    .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }
 
 export function readMinutes(words: number) {

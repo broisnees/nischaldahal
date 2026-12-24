@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { Icon } from "./icon";
 
 /**
- * Filter input: icon, soft surface, terracotta focus ring. "/" jumps to it
+ * Filter input: icon, soft surface, solid focus ring. "/" jumps to it
  * from anywhere on the page; Escape clears it.
  */
 export function SearchField({
@@ -34,10 +34,10 @@ export function SearchField({
   }, []);
 
   return (
-    <label className="field group -mx-3 flex h-10 cursor-text items-center gap-2.5 rounded-xl px-3">
+    <label className="field group flex h-14 cursor-text items-center gap-3 rounded-2xl px-4 text-lg">
       <Icon
         icon={Search01Icon}
-        className="shrink-0 text-muted transition-[color] duration-150 ease-out group-focus-within:text-accent"
+        className="shrink-0 text-muted transition-[color] duration-150 ease-out group-focus-within:text-fg"
       />
       <input
         ref={input}

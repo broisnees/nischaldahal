@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
-import { metaClass, PageHeader, RowBody, rowClass } from "~/components/list";
+import { PageHeader, RowBody, rowClass } from "~/components/list";
 import { SearchField } from "~/components/search-field";
 import { listPosts } from "~/lib/posts.functions";
 import { absolute, AUTHOR, breadcrumbs, jsonLd, PERSON, seo } from "~/lib/seo";
@@ -18,8 +18,9 @@ export const Route = createFileRoute("/writing/")({
     ...seo({
       title: "Writing",
       description:
-        "Posts by Nischal Dahal on React Router, Remix, payments in Nepal (Khalti, eSewa), Docker, deployment, and the tools I use.",
+        "Posts by Nischal Dahal on fast interfaces, AI agents, payments in Nepal (Khalti, eSewa), React Router, Cloudflare Workers and deployment.",
       path: "/writing",
+      markdown: true,
     }),
     scripts: [
       jsonLd(
@@ -95,8 +96,8 @@ function Writing() {
       )}
 
       {[...years].map(([year, group]) => (
-        <section key={year} className="mt-8">
-          <h2 className={`mb-2 text-muted ${metaClass}`}>{year}</h2>
+        <section key={year} className="mt-12">
+          <h2 className="display mb-2 text-3xl">{year}</h2>
           <ul>
             {group.map((post) => (
               <li key={post.slug}>
@@ -107,6 +108,7 @@ function Writing() {
                 >
                   <RowBody
                     title={post.title}
+                    description={post.description}
                     detail={post.date && formatDate(post.date)}
                   />
                 </Link>

@@ -6,6 +6,8 @@ export const MOVED_POSTS: Record<string, string> = {
 
 /** Pages from older versions of the site that have a real successor. */
 const OLD_PAGES: Record<string, string> = {
+  "/about": "/",
+  "/faq": "/ask",
   "/blog": "/writing",
   "/blogs": "/writing",
   "/setup": "/projects?filter=setup",

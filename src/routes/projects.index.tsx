@@ -41,6 +41,7 @@ export const Route = createFileRoute("/projects/")({
           ? `${category.blurb} ${names}${items.length > 5 ? " and more" : ""}.`
           : "Apps, developer tools, MCP servers, agent skills and npm packages by Nischal Dahal: Stroke, eWiz, deck, panespace, safis and more.",
         path,
+        markdown: !category,
       }),
       scripts: [
         jsonLd(
@@ -131,14 +132,14 @@ function Projects() {
               <section
                 key={category.id}
                 aria-labelledby={`cat-${category.id}`}
-                className="mb-10 last:mb-0"
+                className="mb-14 last:mb-0"
               >
                 <h2
                   id={`cat-${category.id}`}
-                  className="mb-1 flex items-baseline gap-2 text-sm"
+                  className="mb-3 flex flex-wrap items-baseline gap-x-3"
                 >
-                  <span className="font-[550] text-fg">{category.title}</span>
-                  <span className="truncate text-muted">{category.blurb}</span>
+                  <span className="display text-3xl">{category.title}</span>
+                  <span className="text-muted">{category.blurb}</span>
                 </h2>
                 <ProjectList items={items} stars={stars} />
               </section>
@@ -164,19 +165,18 @@ function Categories({ current }: { current?: Filter }) {
             resetScroll={false}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex h-9 shrink-0 items-center gap-2.5 rounded-lg px-2.5 text-sm whitespace-nowrap text-muted transition-[color,background-color] duration-150 ease-out hover:bg-surface-hover hover:text-fg",
-              active && "bg-surface-hover text-fg",
+              "flex h-11 shrink-0 items-center gap-2.5 rounded-full px-4 font-[550] whitespace-nowrap text-text hover:bg-surface-hover hover:text-fg",
+              active &&
+                "bg-(--wire) text-black hover:bg-(--wire) hover:text-black",
             )}
           >
             <Icon
               icon={option.value ? CATEGORY_ICONS[option.value] : option.icon}
-              size={15}
-              className={cn("shrink-0", active && "text-accent")}
+              size={18}
+              className="shrink-0"
             />
             <span className="flex-1">{option.label}</span>
-            <span className="text-xs text-muted tabular-nums">
-              {count(option.value)}
-            </span>
+            <span className="text-sm tabular-nums">{count(option.value)}</span>
           </Link>
         );
       })}

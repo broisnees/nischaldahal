@@ -1,9 +1,9 @@
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { Link } from "@tanstack/react-router";
-import type { IconSvgElement } from "@hugeicons/react";
 import type { ReactNode } from "react";
 import { cn } from "~/lib/utils";
 import { Icon } from "./icon";
+import { SlabEdge } from "./slab-edge";
 
 /** Self-hosted (96px) so the byline never waits on a third-party host. */
 const AVATAR = "/avatar.jpg";
@@ -13,32 +13,50 @@ export const metaClass = "text-sm tabular-nums";
 
 /** A quiet rounded action: Visit, GitHub, Resume. */
 export const pill =
-  "inline-flex h-8 items-center gap-1.5 rounded-full bg-surface px-3.5 text-sm text-fg shadow-hairline-inset transition-[background-color,scale] duration-150 ease-out hover:bg-surface-hover active:scale-[0.96]";
+  "inline-flex h-10 items-center gap-2 rounded-full border-2 border-fg px-4 font-[550] text-fg transition-[background-color,color,scale] duration-120 ease-out hover:bg-fg hover:text-bg active:scale-[0.97]";
 
 /**
- * Centered title block every page opens with, so content starts at the same
- * height. `children` sits under the description (byline, actions).
+ * The slab every page opens with: the section's color edge to edge, a big
+ * title, then a lightning line. `children` sits under the description.
  */
 export function PageHeader({
   title,
   description,
+  icon,
+  long = false,
   children,
 }: {
   title: ReactNode;
   description?: ReactNode;
+  icon?: ReactNode;
+  /** A sentence rather than a word or two (post titles): one size down. */
+  long?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <header className="mb-14 text-center sm:mb-16">
-      <h1 className="display text-[2rem]/[1.15] text-balance sm:text-[2.5rem]/[1.1]">
-        {title}
-      </h1>
-      {description && (
-        <p className="mx-auto mt-4 max-w-[30rem] text-lg/[1.6] tracking-[-0.01em] text-pretty text-muted">
-          {description}
-        </p>
-      )}
-      {children}
+    <header className="full-bleed mb-12 sm:mb-16">
+      <div className="slab on-slab">
+        <div className="shell pt-8 pb-6 sm:pt-14 sm:pb-8">
+          {icon && <div className="mb-5">{icon}</div>}
+          <h1
+            className={cn(
+              "display max-w-[20ch] text-balance break-words",
+              long
+                ? "text-[clamp(2.25rem,5.6vw,4.25rem)]/[1.05]"
+                : "text-[clamp(3rem,10vw,7rem)]/[0.98]",
+            )}
+          >
+            {title}
+          </h1>
+          {description && (
+            <p className="mt-4 max-w-[38rem] text-xl/[1.45] text-pretty sm:text-[1.375rem]/[1.45]">
+              {description}
+            </p>
+          )}
+          {children}
+        </div>
+      </div>
+      <SlabEdge />
     </header>
   );
 }
@@ -54,7 +72,7 @@ export function Byline({
   return (
     <div
       className={cn(
-        "mt-6 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-muted",
+        "mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-muted",
         className,
       )}
     >
@@ -72,11 +90,11 @@ export function Byline({
   );
 }
 
-/** A fact in the byline, set off with a blue dot. */
+/** A fact in the byline, set off with a dot. */
 export function Fact({ children }: { children: ReactNode }) {
   return (
     <span className={`flex items-center gap-2.5 ${metaClass}`}>
-      <span aria-hidden className="size-1 rounded-full bg-accent" />
+      <span aria-hidden className="size-1 rounded-full bg-current" />
       {children}
     </span>
   );
@@ -84,19 +102,14 @@ export function Fact({ children }: { children: ReactNode }) {
 
 export function Section({
   title,
-  icon,
   children,
 }: {
   title: string;
-  icon?: IconSvgElement;
   children: ReactNode;
 }) {
   return (
-    <section className="mt-20">
-      <h2 className="display mb-4 flex items-center gap-2.5 text-[1.375rem]/8 sm:text-[1.625rem]/9">
-        {icon && (
-          <Icon icon={icon} size={22} className="shrink-0 text-accent" />
-        )}
+    <section className="mt-24 sm:mt-32">
+      <h2 className="display mb-6 text-[2.25rem]/[1.05] sm:mb-8 sm:text-[3.25rem]/[1.05]">
         {title}
       </h2>
       {children}
@@ -106,10 +119,10 @@ export function Section({
 
 /**
  * Classes for the link that wraps a `RowBody`. Text stays on the column edge;
- * the hover brackets hang 12px outside it.
+ * the hover color reaches 16px outside it.
  */
 export const rowClass =
-  "corners -mx-3 flex flex-col gap-0.5 px-3 py-2.5 leading-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6";
+  "flood -mx-4 flex flex-col gap-0.5 px-4 py-3 leading-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6";
 
 /** One list row: title (and description) on the left, a quiet fact on the right. */
 export function RowBody({
@@ -127,9 +140,11 @@ export function RowBody({
   return (
     <>
       <span className="min-w-0">
-        <span className="block font-[550] text-pretty text-fg">{title}</span>
+        <span className="block text-lg/[1.4] font-[650] text-pretty text-fg">
+          {title}
+        </span>
         {description && (
-          <span className="mt-0.5 line-clamp-2 block text-sm/[1.5] text-pretty text-muted">
+          <span className="mt-0.5 line-clamp-2 block text-base/[1.45] text-pretty text-muted">
             {description}
           </span>
         )}
@@ -150,19 +165,16 @@ export function More({
   to,
   children,
 }: {
-  to: "/projects" | "/writing";
+  to: "/projects" | "/writing" | "/ask";
   children: ReactNode;
 }) {
   return (
-    <Link
-      to={to}
-      className="group mt-4 inline-flex items-center gap-1.5 text-sm text-muted transition-[color] duration-150 ease-out hover:text-fg"
-    >
+    <Link to={to} className="button-solid group mt-6 h-11 px-5">
       {children}
       <Icon
         icon={ArrowRight02Icon}
-        size={14}
-        className="text-accent transition-[translate] duration-150 ease-out group-hover:translate-x-0.5"
+        size={18}
+        className="transition-[translate] duration-150 ease-out group-hover:translate-x-0.5"
       />
     </Link>
   );

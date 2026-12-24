@@ -21,6 +21,9 @@ type Seo = {
   publishedTime?: string;
   image?: string;
   imageAlt?: string;
+  modifiedTime?: string;
+  /** The page has a Markdown version at `path` + ".md" ("/index.md" for home). */
+  markdown?: boolean;
   /** Keep thin pages (e.g. a project with no write-up yet) out of search. */
   noindex?: boolean;
 };
@@ -32,6 +35,8 @@ export function seo({
   path,
   type = "website",
   publishedTime,
+  modifiedTime,
+  markdown = false,
   image = DEFAULT_IMAGE,
   imageAlt,
   noindex = false,
@@ -48,7 +53,13 @@ export function seo({
       { title: fullTitle },
       { name: "description", content: description },
       { name: "author", content: NAME },
-      ...(noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
+      {
+        name: "robots",
+        // Let search and AI overviews quote as much as they need, with a big image.
+        content: noindex
+          ? "noindex, follow"
+          : "index, follow, max-snippet:-1, max-image-preview:large",
+      },
       { property: "og:type", content: type },
       { property: "og:site_name", content: NAME },
       { property: "og:locale", content: "en_US" },
@@ -69,11 +80,27 @@ export function seo({
       ...(publishedTime
         ? [
             { property: "article:published_time", content: publishedTime },
+            {
+              property: "article:modified_time",
+              content: modifiedTime ?? publishedTime,
+            },
             { property: "article:author", content: SITE_URL },
           ]
         : []),
     ],
-    links: [{ rel: "canonical", href: url }],
+    links: [
+      { rel: "canonical", href: url },
+      ...(markdown
+        ? [
+            {
+              rel: "alternate",
+              type: "text/markdown",
+              title: `${title ?? NAME} (Markdown)`,
+              href: absolute(path === "/" ? "/index.md" : `${path}.md`),
+            },
+          ]
+        : []),
+    ],
   };
 }
 
@@ -101,7 +128,7 @@ export const PERSON = {
   description:
     "System architect and AI engineer in Kathmandu, Nepal. Designs the whole thing, from the database schema to the last pixel: desktop apps, developer tools, MCP servers and agent skills.",
   jobTitle: "System architect",
-  worksFor: { "@type": "Organization", name: "AITC International" },
+  email: "mailto:broisnees@gmail.com",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Kathmandu",
@@ -116,6 +143,8 @@ export const PERSON = {
     "Cloudflare Workers",
     "Model Context Protocol",
     "Desktop apps",
+    "AI agents",
+    "Nepali payment gateways",
   ],
   sameAs: [
     "https://github.com/broisnees",

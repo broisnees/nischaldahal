@@ -1,12 +1,14 @@
 import type { MDXComponents } from "mdx/types";
 import type { ComponentType } from "react";
 import { SITE_URL } from "~/lib/seo";
-import { cardFor, readMinutes, wordsIn } from "./mdx.server";
+import { cardFor, readMinutes, statsFor, stripMdx } from "./mdx.server";
 
 type Frontmatter = {
   title?: string;
   description?: string;
   published?: string;
+  /** Set when the content changes in a way readers should know about. */
+  updated?: string;
   image?: string;
 };
 
@@ -21,6 +23,8 @@ export type Post = {
   description?: string;
   /** ISO date (YYYY-MM-DD). Posts without one are drafts. */
   date?: string;
+  /** ISO date of the last real change; the published date until then. */
+  modified?: string;
   image?: string;
 };
 
@@ -30,6 +34,9 @@ const modules = import.meta.glob<PostModule>("../content/*/route.mdx", {
   eager: true,
 });
 
+const isoDate = (date?: string) =>
+  date ? new Date(date).toISOString().slice(0, 10) : undefined;
+
 const entries = Object.entries(modules).map(([path, mod]) => {
   const fm = mod.frontmatter ?? {};
   const slug = path.replace(/^\.\.\/content\/|\/route\.mdx$/g, "");
@@ -37,9 +44,8 @@ const entries = Object.entries(modules).map(([path, mod]) => {
     slug,
     title: fm.title?.trim() || slug.replace(/-/g, " "),
     description: fm.description?.trim() || undefined,
-    date: fm.published
-      ? new Date(fm.published).toISOString().slice(0, 10)
-      : undefined,
+    date: isoDate(fm.published),
+    modified: isoDate(fm.updated ?? fm.published),
     // A generated 1200x630 card beats an arbitrary in-post image for sharing.
     image: cardFor("writing", slug) ?? fm.image,
   };
@@ -59,8 +65,13 @@ export function getPosts(): Post[] {
 export function getPost(slug: string) {
   const entry = visible.find((e) => e.post.slug === slug);
   if (!entry) return undefined;
-  const wordCount = wordsIn(entry.Content);
-  return { ...entry.post, wordCount, readMinutes: readMinutes(wordCount) };
+  const { words, headings } = statsFor(entry.Content);
+  return {
+    ...entry.post,
+    wordCount: words,
+    readMinutes: readMinutes(words),
+    headings,
+  };
 }
 
 // The same files as plain text, for agent mode's "Copy page".
@@ -79,12 +90,7 @@ export function getPostMarkdown(slug: string) {
   const entry = visible.find((e) => e.post.slug === slug);
   const source = sources[`../content/${slug}/route.mdx`];
   if (!entry || source === undefined) return undefined;
-  const body = source
-    .replace(/^---\n[\s\S]*?\n---\n/, "")
-    .replace(/^(import|export) .*$/gm, "")
-    .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+  const body = stripMdx(source);
   const { title, description, date } = entry.post;
   return [
     `# ${title}`,

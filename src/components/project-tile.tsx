@@ -52,12 +52,14 @@ export function ProjectRow({
     <Link
       to="/projects/$slug"
       params={{ slug: slugOf(item) }}
-      className="group -mx-3 flex items-center gap-3.5 rounded-xl px-3 py-2.5 transition-[background-color] duration-150 ease-out hover:bg-surface-hover"
+      className="flood group -mx-4 flex items-center gap-4 px-4 py-3"
     >
-      <ProjectIcon item={item} size={40} />
+      <ProjectIcon item={item} size={48} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-[550] text-fg">{item.name}</span>
-        <span className="line-clamp-2 block text-sm/[1.45] text-pretty text-muted">
+        <span className="block truncate text-lg/[1.4] font-[650] text-fg">
+          {item.name}
+        </span>
+        <span className="line-clamp-2 block text-base/[1.4] text-pretty text-muted">
           {item.description}
         </span>
       </span>
@@ -82,11 +84,7 @@ export function ProjectRow({
           </Suspense>
         )}
         <Runs item={item} />
-        <Icon
-          icon={ArrowRight01Icon}
-          size={15}
-          className="text-faint transition-[color,translate] duration-150 ease-out group-hover:translate-x-0.5 group-hover:text-accent"
-        />
+        <Icon icon={ArrowRight01Icon} size={15} className="text-muted" />
       </span>
     </Link>
   );

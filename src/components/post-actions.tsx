@@ -10,7 +10,7 @@ import { CopyTextButton } from "./copy-button";
 import { Icon } from "./icon";
 
 const button =
-  "inline-flex h-8 items-center gap-1.5 rounded-full bg-surface px-3 text-[0.8125rem] text-muted shadow-hairline-inset transition-[color,background-color,scale] duration-150 ease-out hover:bg-surface-hover hover:text-fg active:scale-[0.96]";
+  "inline-flex h-10 items-center gap-2 rounded-full border-2 border-fg px-4 text-[0.9375rem] font-[550] text-fg transition-[background-color,color,scale] duration-120 ease-out hover:bg-fg hover:text-bg active:scale-[0.97]";
 
 function OpenIn({
   href,
@@ -45,7 +45,7 @@ export function PostActions({
   return (
     <section
       aria-label="Copy or share this post"
-      className="mt-5 flex flex-wrap items-center gap-2"
+      className="mt-6 flex flex-wrap items-center gap-2"
     >
       <CopyTextButton
         text={markdown}

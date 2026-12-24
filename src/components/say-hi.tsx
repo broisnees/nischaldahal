@@ -131,7 +131,7 @@ export function SayHi() {
         aria-expanded={open}
         aria-controls={mounted ? id : undefined}
         onClick={() => (open ? hide() : show())}
-        className="button-accent h-8 px-3.5 text-sm"
+        className="button-solid h-10 px-5"
       >
         Say hi
       </button>
@@ -227,7 +227,7 @@ export function SayHi() {
                 <button
                   type="submit"
                   disabled={!draft.trim() || sending}
-                  className="button-accent h-8 px-3.5 text-sm disabled:opacity-50"
+                  className="button-solid h-8 px-3.5 text-sm disabled:opacity-50"
                 >
                   {/* Both labels share a cell so the button never resizes. */}
                   <span className="grid">

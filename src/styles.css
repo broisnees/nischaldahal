@@ -1,30 +1,67 @@
 @import "tailwindcss" source(".");
-@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
 @import "@fontsource-variable/geist-mono";
 
+/* Shantell Sans at 700, a little informal, cut to Latin: 27 KB. */
+@font-face {
+  font-family: "Shantell Display";
+  src: url("./assets/shantell-sans-display.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 /*
- * Black and white with one warm accent, a Claude-like terracotta. Theme is system by default
- * or pinned by data-theme on <html> (cookie, read server-side); color-scheme
- * picks the light-dark() value.
- * Text pairs, measured (dark / light):
- *   fg/bg 20.1 / 19.8 · text/bg 13.1 / 10.7 · muted/bg 6.5 / 5.6
- *   muted/surface-hover 5.7 / 4.9 · accent/bg 6.7 / 5.1 · ink on button 6.0+
- * `faint` is decoration only (markers, underlines). Never text.
+ * Black, white, and five live wires. Each section of the site owns one color:
+ * the strand of hair on the home page, the header slab, the link underlines.
+ * Text on a wire color is always black (8.1:1 at worst, on --wire-projects).
+ * Theme is system by default or pinned by data-theme on <html> (cookie, read
+ * server-side); color-scheme picks the light-dark() value.
+ * `faint` and the wire colors are never text on the page background.
  */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #000000);
-  --surface: light-dark(#f6f7f9, #0b0b0c);
-  --surface-hover: light-dark(#eef0f3, #141416);
-  --line: light-dark(#e4e6ea, #1e1f22);
-  --faint: light-dark(#c4c8cf, #3a3d43);
-  --muted: light-dark(#64686f, #8b8f97);
-  --text: light-dark(#3b3e44, #c9ccd2);
-  --fg: light-dark(#0a0a0b, #fafafa);
-  --accent: light-dark(#b5502f, #d97757);
-  --glow: light-dark(rgb(217 119 87 / 0.06), rgb(217 119 87 / 0.09));
-  --hairline: light-dark(rgb(10 10 11 / 0.08), rgb(250 250 250 / 0.08));
+  --surface: light-dark(#f4f4f4, #121212);
+  --surface-hover: light-dark(#e9e9e9, #1f1f1f);
+  --line: light-dark(#d9d9d9, #2b2b2b);
+  --faint: light-dark(#b5b5b5, #4a4a4a);
+  --muted: light-dark(#5c5c5c, #a0a0a0);
+  --text: light-dark(#262626, #d9d9d9);
+  --fg: light-dark(#000000, #ffffff);
+  --accent: light-dark(#c03a10, #ff7a4d);
+  --hairline: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.12));
   --image-outline: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+
+  --wire-projects: #ff7a4d;
+  --wire-writing: #ffd02e;
+  --wire-ask: #5fe08a;
+  --wire-links: #62bbff;
+  --wire-gallery: #ff93cb;
+
+  /* The slab at the top of every page, and what's written on it. */
+  --slab: #000000;
+  --ink: #ffffff;
+  --wire: var(--wire-projects);
+}
+
+[data-zone="projects"] {
+  --wire: var(--wire-projects);
+}
+[data-zone="writing"] {
+  --wire: var(--wire-writing);
+}
+[data-zone="ask"] {
+  --wire: var(--wire-ask);
+}
+[data-zone="links"] {
+  --wire: var(--wire-links);
+}
+[data-zone="gallery"] {
+  --wire: var(--wire-gallery);
+}
+[data-zone]:not([data-zone="home"]) {
+  --slab: var(--wire);
+  --ink: #000000;
 }
 
 :root[data-theme="light"] {
@@ -36,10 +73,12 @@
 }
 
 @theme inline {
-  /* Inter for everything you read (the animations.dev feel), Geist Mono for code. */
+  /* Atkinson for reading, Shantell for titles, Geist Mono for code. */
   --font-sans:
-    "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
-    "Segoe UI Emoji";
+    "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  --font-display:
+    "Shantell Display", "Atkinson Hyperlegible Next Variable", sans-serif;
   --font-mono:
     "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -70,26 +109,18 @@
     text-rendering: geometricPrecision;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    /* Inter's optical sizes: the tight Display cut for headlines, the open
-       text cut for body copy, picked automatically by font size. */
-    font-optical-sizing: auto;
     /* Short and long pages keep the column in the same place. */
     scrollbar-gutter: stable;
   }
 
   body {
     color: var(--text);
-    /* A faint warm light falling on the top of the page. */
-    background:
-      radial-gradient(56rem 22rem at 50% -8rem, var(--glow), transparent 70%)
-        no-repeat,
-      var(--bg);
+    background: var(--bg);
   }
 
-  /* The accent over black mixes to brown, so dark mode selects in neutral. */
   ::selection {
-    background: light-dark(rgb(217 119 87 / 0.24), rgb(250 250 250 / 0.2));
-    color: var(--fg);
+    background: var(--wire);
+    color: #000000;
   }
 
   ::placeholder {
@@ -97,37 +128,36 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    outline: 3px solid var(--fg);
+    outline-offset: 3px;
     border-radius: 4px;
   }
 }
 
-/* Titles: Inter at 575, tight. */
+/* Titles: Shantell, tight. */
 @utility display {
-  font-weight: 575;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--fg);
 }
 
-/* Inline text link: font-metric underline that turns terracotta on hover. */
+/* Inline text link: font-metric underline that fills with the page's wire color on hover. */
 @utility link {
   color: var(--fg);
   text-decoration-line: underline;
-  text-underline-position: from-font;
-  text-decoration-thickness: from-font;
-  text-decoration-color: var(--faint);
-  transition: text-decoration-color 150ms ease;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--wire);
+  text-decoration-skip-ink: none;
+  border-radius: 2px;
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out;
 
   &:hover {
-    text-decoration-color: var(--accent);
-  }
-}
-
-/* Steps out of the 44rem column to 52rem on roomy screens. */
-@utility wide {
-  @media (min-width: 60rem) {
-    margin-inline: -4rem;
+    background: var(--wire);
+    color: #000000;
   }
 }
 
@@ -142,9 +172,8 @@
 }
 
 /*
- * Projects directory. Wide screens: a sticky category sidebar beside the list,
- * the pair stepping out to 58rem. Narrow screens: the categories become one
- * swipeable row above the list.
+ * Projects directory. Wide screens: a sticky category list beside the
+ * projects. Narrow screens: the categories become one swipeable row on top.
  */
 .directory {
   display: grid;
@@ -152,8 +181,7 @@
 
   @media (min-width: 64rem) {
     grid-template-columns: 11.5rem minmax(0, 1fr);
-    gap: 2.5rem;
-    margin-inline: -7rem;
+    gap: 3.5rem;
   }
 }
 
@@ -191,7 +219,7 @@
   padding: 2px 4px;
 }
 
-/* Input shell: soft surface and hairline; a terracotta ring while focused. */
+/* Input shell: soft surface and hairline; a solid ring while focused. */
 @utility field {
   background: var(--surface);
   box-shadow: var(--shadow-hairline-inset);
@@ -199,86 +227,223 @@
 
   &:focus-within {
     box-shadow:
-      inset 0 0 0 1px color-mix(in oklab, var(--accent) 60%, transparent),
-      0 0 0 4px color-mix(in oklab, var(--accent) 16%, transparent);
+      inset 0 0 0 2px var(--fg);
   }
 }
 
-/* Corner brackets: the hover mark for list rows, instead of a gray fill. */
-@utility corners {
-  position: relative;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    --c: linear-gradient(var(--accent), var(--accent));
-    background:
-      var(--c) top left / 8px 1.5px,
-      var(--c) top left / 1.5px 8px,
-      var(--c) top right / 8px 1.5px,
-      var(--c) top right / 1.5px 8px,
-      var(--c) bottom left / 8px 1.5px,
-      var(--c) bottom left / 1.5px 8px,
-      var(--c) bottom right / 8px 1.5px,
-      var(--c) bottom right / 1.5px 8px;
-    background-repeat: no-repeat;
-    opacity: 0;
-    scale: 1.015;
-    transition:
-      opacity 150ms ease-out,
-      scale 150ms ease-out;
-  }
+/* A list row that floods with the page's wire color; its text goes black. */
+@utility flood {
+  border-radius: 14px;
+  transition: background-color 120ms ease-out;
 
   @media (hover: hover) {
-    &:hover::before {
-      opacity: 1;
-      scale: 1;
+    &:hover {
+      background: var(--wire);
+      --fg: #000000;
+      --text: #000000;
+      --muted: #000000;
+      --faint: #000000;
+      --accent: #000000;
     }
   }
 
-  &:focus-visible::before,
-  &:active::before {
-    opacity: 1;
-    scale: 1;
+  &:active {
+    background: var(--wire);
+    --fg: #000000;
+    --muted: #000000;
   }
 }
 
-/* The one filled action on a page: a terracotta pill with a lit top edge. */
-@utility button-accent {
+/* The page's width and side gutters, shared by header, content and footer. */
+@utility shell {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (min-width: 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/*
+ * Reading pages: the text at a readable width, and a rail of facts or contents
+ * beside it. On narrow screens the rail comes first, as a compact block.
+ */
+.with-rail {
+  display: grid;
+  gap: 2.5rem;
+
+  @media (min-width: 64rem) {
+    grid-template-columns: minmax(0, 43rem) minmax(0, 1fr);
+    gap: 4rem;
+
+    & > .rail {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: 2rem;
+      align-self: start;
+    }
+  }
+}
+
+/* The filled action. Text color flips with the slab it sits on. */
+@utility button-solid {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 2.25rem;
-  padding-inline: 1rem;
+  gap: 0.5rem;
   border-radius: 999px;
-  background: linear-gradient(#e38c6e, #d97757);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.3),
-    inset 0 -1px 0 rgb(0 0 0 / 0.12),
-    0 0 0 1px rgb(181 80 47 / 0.55),
-    0 4px 16px -4px rgb(217 119 87 / 0.5);
-  color: #1f0e07;
-  font-weight: 575;
-  transition-property: filter, scale;
-  transition-duration: 160ms;
-  transition-timing-function: ease-out;
-
-  &:hover {
-    filter: brightness(106%);
-  }
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 650;
+  transition: scale 120ms cubic-bezier(0.23, 1, 0.32, 1);
 
   &:active {
-    scale: 0.96;
+    scale: 0.97;
   }
 }
 
-/* Long-form body. Gray text, bright emphasis, tight semibold headings. */
+/*
+ * The slab: a full-width block of color under the header and page title. Its
+ * bottom edge is a lightning line, cut from the same zigzag as the drawing.
+ */
+.slab {
+  background: var(--slab);
+  color: var(--ink);
+}
+
+.slab-edge {
+  display: block;
+  width: 100%;
+  height: clamp(1.25rem, 3.5vw, 3rem);
+  color: var(--slab);
+
+  &[data-top] {
+    rotate: 180deg;
+    margin-top: 0;
+    margin-bottom: -1px;
+  }
+  /* Closes the sub-pixel seam between the slab and the edge. */
+  margin-top: -1px;
+}
+
+/* On the slab, tokens follow the ink so links and focus rings stay visible. */
+.on-slab {
+  --fg: var(--ink);
+  --text: var(--ink);
+  --muted: var(--ink);
+  --bg: var(--slab);
+}
+
+/* The wire color is the slab itself here, so links underline in ink. */
+.on-slab .link {
+  text-decoration-color: currentColor;
+
+  &:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+}
+
+/*
+ * The character. Each hair is a wire: at rest it's part of the drawing, and
+ * when its link is hovered or focused it takes the section's color and jolts.
+ */
+.zap {
+  position: relative;
+  width: min(74vw, 43svh, 30rem);
+  container-type: inline-size;
+  aspect-ratio: 1000 / 1080;
+}
+
+.zap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.zap-hair {
+  transform-box: view-box;
+  fill: #ffffff;
+  transition: fill 150ms ease-out;
+
+  &[data-live="true"] {
+    fill: var(--hair);
+    animation: jolt 260ms steps(2, jump-none);
+  }
+}
+
+@keyframes jolt {
+  0%,
+  50%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: rotate(-3.5deg) scale(1.04);
+  }
+  75% {
+    transform: rotate(2.5deg) scale(1.02);
+  }
+}
+
+.zap-eyes {
+  transition: translate 120ms ease-out;
+}
+
+/* Section names at the tips of the hair. */
+.zap-label {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  height: 2.2em;
+  padding-inline: 0.9em;
+  border-radius: 999px;
+  background: var(--hair);
+  color: #000000;
+  font-family: var(--font-display);
+  /* Sized to the drawing, so labels never reach the next hair. */
+  font-size: clamp(0.9375rem, 4.7cqw, 1.375rem);
+  line-height: 1;
+  white-space: nowrap;
+  transition: scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
+
+  &[data-live="true"] {
+    scale: 1.08;
+  }
+  &:active {
+    scale: 0.97;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zap-hair[data-live="true"] {
+    animation: none;
+  }
+  .zap-eyes,
+  .zap-label {
+    transition: none;
+  }
+  .zap-label[data-live="true"] {
+    scale: none;
+  }
+}
+
+/* The name the character stands on: as wide as the screen allows. */
+.home-name {
+  font-size: min(14vw, 13.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+/* Long-form body. Plain text, bright emphasis, hand-drawn headings. */
 .post {
   font-size: 1.0625rem;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
+  line-height: 1.65;
   color: var(--text);
   overflow-wrap: break-word;
 
@@ -289,7 +454,8 @@
   & h1,
   & h2,
   & h3 {
-    font-weight: 575;
+    font-family: var(--font-display);
+    font-weight: 700;
     color: var(--fg);
     line-height: 1.25;
     letter-spacing: -0.025em;
@@ -314,7 +480,7 @@
 
   & h4 {
     color: var(--fg);
-    font-weight: 575;
+    font-weight: 650;
     margin-top: 1.75em;
   }
 
@@ -325,16 +491,7 @@
   }
 
   & a {
-    color: var(--fg);
-    text-decoration-line: underline;
-    text-underline-position: from-font;
-    text-decoration-thickness: from-font;
-    text-decoration-color: var(--faint);
-    transition: text-decoration-color 150ms ease;
-  }
-
-  & a:hover {
-    text-decoration-color: var(--accent);
+    @apply link;
   }
 
   & h2 a,
@@ -345,7 +502,7 @@
 
   & strong {
     color: var(--fg);
-    font-weight: 575;
+    font-weight: 650;
   }
 
   & ul,
@@ -370,7 +527,7 @@
   }
 
   & blockquote {
-    border-left: 2px solid var(--accent);
+    border-left: 6px solid var(--wire);
     padding-left: 1em;
     color: var(--fg);
   }
@@ -414,7 +571,7 @@
 
   & th {
     color: var(--fg);
-    font-weight: 575;
+    font-weight: 650;
   }
 
   & :not(pre) > code {
@@ -495,24 +652,12 @@
   }
 }
 
-/*
- * Wide blocks: on roomy screens code and lone images step out of the 44rem
- * column to 52rem, so code wraps less and screenshots read bigger. Tables stay
- * in the column so they line up with the text around them.
- */
-@media (min-width: 60rem) {
-  .post .code-figure,
-  .post > p:has(> img:only-child) {
-    margin-inline: -4rem;
-  }
-}
-
-/* <Callout> in MDX: a quiet aside with an accent edge. */
+/* <Callout> in MDX: a quiet aside with a wire-colored edge. */
 .post .callout {
   border-radius: 12px;
   background: var(--surface);
   box-shadow: var(--shadow-hairline-inset);
-  border-left: 2px solid var(--accent);
+  border-left: 6px solid var(--wire);
   padding: 0.875rem 1rem;
 
   & > * + * {
@@ -522,20 +667,20 @@
 
 .post .callout-title {
   color: var(--fg);
-  font-weight: 575;
+  font-weight: 650;
 }
 
 /* Safis figures (@safis/react) in my palette and type. The canvas reads these
    as plain colors, so each theme gets literal values, not light-dark(). */
 .post .safis {
   --bg: #ffffff;
-  --ink: #0a0a0b;
-  --muted: #64686f;
+  --ink: #000000;
+  --muted: #5c5c5c;
   --faint: #c4c8cf;
   --grid: #f0f1f3;
   --rule: #e4e6ea;
-  --brass: #b5502f;
-  --font-text: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --brass: #c03a10;
+  --font-text: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-text);
   --font-display: var(--font-text);
   --font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
@@ -544,23 +689,23 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .post .safis {
     --bg: #000000;
-    --ink: #fafafa;
-    --muted: #8b8f97;
+    --ink: #ffffff;
+    --muted: #a0a0a0;
     --faint: #3a3d43;
     --grid: #121315;
     --rule: #1e1f22;
-    --brass: #d97757;
+    --brass: #ff7a4d;
   }
 }
 
 :root[data-theme="dark"] .post .safis {
   --bg: #000000;
-  --ink: #fafafa;
-  --muted: #8b8f97;
+  --ink: #ffffff;
+  --muted: #a0a0a0;
   --faint: #3a3d43;
   --grid: #121315;
   --rule: #1e1f22;
-  --brass: #d97757;
+  --brass: #ff7a4d;
 }
 
 /* Safis prose controls (<Scrub>, <SetLink>, <Term>) live in my own prose,
@@ -648,6 +793,7 @@
 .full-bleed {
   --full: calc(100vw - var(--sbw, 0px));
   width: var(--full);
+  max-width: none;
   margin-inline: calc(50% - var(--full) / 2);
 }
 
@@ -747,6 +893,12 @@
  * and lift. Visibility flips after the fade so it stays out of the tab order.
  */
 .say-hi {
+  /* Opens over a slab, so it takes the page's own colors back. */
+  --fg: light-dark(#000000, #ffffff);
+  --text: light-dark(#262626, #d9d9d9);
+  --muted: light-dark(#5c5c5c, #a0a0a0);
+  --bg: light-dark(#ffffff, #000000);
+  color: var(--text);
   transform-origin: top right;
   box-shadow:
     0 0 0 1px var(--hairline),

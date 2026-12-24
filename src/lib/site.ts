@@ -532,7 +532,6 @@ export const PROFILES: { name: string; handle: string; href: string }[] = [
     href: "https://gist.github.com/broisnees",
   },
   { name: "Gallery", handle: "Photos from my album", href: "/gallery" },
-  { name: "Resume", handle: "PDF", href: "/resume.pdf" },
   { name: "RSS", handle: "Writing feed", href: "/blogs.rss" },
 ];
 
