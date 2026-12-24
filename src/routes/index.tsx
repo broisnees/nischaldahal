@@ -71,14 +71,14 @@ function Home() {
     <>
       <header className="flex items-start justify-between gap-6 sm:items-center sm:gap-10">
         <div className="min-w-0">
-          <h1 className="display text-[2rem]/[1.1] tracking-[-0.035em] sm:text-[2.5rem]/[1.08]">
-            Nischal Dahal
+          <h1 className="display text-[1.375rem]/[1.2] tracking-[-0.025em] sm:text-[1.5rem]/[1.2]">
+            Hi, I’m Nischal Dahal.
           </h1>
-          <p className="mt-3 max-w-[30rem] text-[0.9375rem]/[1.65] text-pretty text-muted">
+          <p className="mt-2 max-w-[30rem] text-sm/[1.6] text-pretty text-muted">
             Building native desktop apps, developer tools, and open-source
             software for AI workflows.
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8125rem] text-muted">
+          <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted">
             {LINKS.map((link) => (
               <a
                 key={link.label}

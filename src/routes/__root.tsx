@@ -4,10 +4,12 @@ import {
   Link,
   Outlet,
   Scripts,
+  useLocation,
 } from "@tanstack/react-router";
 import { PostHogProvider } from "@posthog/react";
 import type { ReactNode } from "react";
 import { GitHubMark } from "~/components/brand-icons";
+import { CharacterStage } from "~/components/character-stage";
 import { CommandPalette } from "~/components/command-palette";
 import { Icon } from "~/components/icon";
 import { KathmanduTime } from "~/components/kathmandu-time";
@@ -125,6 +127,7 @@ const FOOTER_LINKS = [
 
 function RootDocument({ children }: { children: ReactNode }) {
   const theme = Route.useLoaderData()?.theme ?? "system";
+  const { pathname } = useLocation();
   useOutboundTags();
 
   return (
@@ -151,9 +154,9 @@ function RootDocument({ children }: { children: ReactNode }) {
             <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Link
                 to="/"
-                className="mr-auto text-[0.9375rem] font-[600] tracking-[-0.02em] text-fg sm:mr-4"
+                className="mr-auto font-mono text-sm font-[500] tracking-[-0.02em] text-fg sm:mr-4"
               >
-                Nischal Dahal
+                @broisnees
               </Link>
               <nav
                 aria-label="Main"
@@ -224,6 +227,7 @@ function RootDocument({ children }: { children: ReactNode }) {
               </nav>
             </footer>
           </div>
+          {pathname !== "/" && <CharacterStage floatingOnly />}
         </Analytics>
         <Scripts />
       </body>

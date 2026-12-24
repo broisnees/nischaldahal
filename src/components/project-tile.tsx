@@ -48,9 +48,9 @@ function hostLabel(item: Item) {
 export const indexClass = "space-y-0.5";
 
 export const indexRow =
-  "group -mx-3 flex items-center gap-3.5 rounded-xl px-3 py-2.5 transition-[background-color] duration-150 ease-out hover:bg-surface";
+  "group -mx-2.5 flex items-center gap-3 rounded-lg px-2.5 py-1.5 transition-[background-color] duration-150 ease-out hover:bg-surface";
 
-export const nameClass = "text-fg font-[500] tracking-[-0.012em]";
+export const nameClass = "text-fg font-[500] tracking-[-0.01em]";
 
 function ProjectRow({
   item,
@@ -71,22 +71,22 @@ function ProjectRow({
     >
       <ProjectIcon
         item={item}
-        size={showcase ? 38 : 34}
+        size={showcase ? 28 : 30}
         className="self-start transition-transform duration-200 ease-out group-hover:scale-[1.06] sm:self-center"
       />
       <span className="min-w-0 flex-1">
-        <span className={cn(nameClass, "block text-[0.9375rem]/[1.35]")}>
+        <span className={cn(nameClass, "block text-sm/[1.3]")}>
           {item.name}
         </span>
-        <span className="mt-0.5 block text-[0.875rem]/[1.45] text-pretty text-muted sm:truncate">
+        <span className="block text-[0.8125rem]/[1.4] text-pretty text-muted sm:truncate">
           {item.description}
         </span>
       </span>
       {showcase ? (
         host && (
-          <span className="hidden shrink-0 items-center gap-1 font-mono text-xs text-muted opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover:translate-x-0 group-hover:opacity-100 sm:inline-flex -translate-x-1">
+          <span className="hidden shrink-0 -translate-x-1 items-center gap-1 font-mono text-[0.75rem] text-muted opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover:translate-x-0 group-hover:opacity-100 sm:inline-flex">
             {host}
-            <Icon icon={ArrowUpRight01Icon} size={12} />
+            <Icon icon={ArrowUpRight01Icon} size={11} />
           </span>
         )
       ) : (
