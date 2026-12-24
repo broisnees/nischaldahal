@@ -123,3 +123,72 @@ export function ProjectIndex({
     </ul>
   );
 }
+
+/**
+ * Clean open 2-column project grid for /projects: no cards, no borders,
+ * high scannability, subtle spotlight focus on hover.
+ */
+export function ProjectGrid({
+  items,
+  stars,
+}: {
+  items: Item[];
+  stars?: Promise<Record<string, number>>;
+}) {
+  return (
+    <ul className="spotlight-list grid gap-x-8 gap-y-4 sm:grid-cols-2">
+      {items.map((item) => {
+        const repo = repoOf(item);
+        return (
+          <li key={item.name}>
+            <Link
+              to="/projects/$slug"
+              params={{ slug: slugOf(item) }}
+              className="group flex items-start gap-3 py-0.5"
+            >
+              <ProjectIcon
+                item={item}
+                size={30}
+                className="mt-0.5 transition-transform duration-200 ease-out group-hover:scale-[1.06]"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center justify-between gap-2">
+                  <span className="inline-flex min-w-0 items-center gap-1.5">
+                    <span className={cn(nameClass, "truncate text-sm/[1.3]")}>
+                      {item.name}
+                    </span>
+                    <Icon
+                      icon={ArrowRight02Icon}
+                      size={11}
+                      className="shrink-0 -translate-x-1 text-muted opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover:translate-x-0 group-hover:opacity-100"
+                    />
+                  </span>
+                  {repo && stars && (
+                    <Suspense fallback={null}>
+                      <Await promise={stars} fallback={null}>
+                        {(counts) =>
+                          counts[repo] ? (
+                            <span
+                              aria-label={`${counts[repo]} GitHub stars`}
+                              className="flex shrink-0 items-center gap-0.5 font-mono text-[0.6875rem] text-muted tabular-nums"
+                            >
+                              <Icon icon={StarIcon} size={11} />
+                              {counts[repo]}
+                            </span>
+                          ) : null
+                        }
+                      </Await>
+                    </Suspense>
+                  )}
+                </span>
+                <span className="mt-0.5 block text-xs/[1.5] text-pretty text-muted transition-[color] duration-150 ease-out group-hover:text-text">
+                  {item.description}
+                </span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

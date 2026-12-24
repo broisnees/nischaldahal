@@ -1,8 +1,10 @@
+import { Search01Icon } from "@hugeicons/core-free-icons";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 import { z } from "zod";
+import { Icon } from "~/components/icon";
 import { PageHeader } from "~/components/list";
-import { SearchField } from "~/components/search-field";
-import { ProjectIndex } from "~/components/project-tile";
+import { ProjectGrid } from "~/components/project-tile";
 import { FILTER_OPTIONS } from "~/components/tags";
 import { getStars } from "~/lib/github.functions";
 import { absolute, AUTHOR, breadcrumbs, jsonLd, seo } from "~/lib/seo";
@@ -25,7 +27,9 @@ export const Route = createFileRoute("/projects/")({
   loaderDeps: ({ search }) => ({ filter: search.filter }),
   loader: ({ deps }) => ({ stars: getStars(), filter: deps.filter }),
   head: ({ loaderData }) => {
-    const category = CATALOG_CATEGORIES.find((c) => c.id === loaderData?.filter);
+    const category = CATALOG_CATEGORIES.find(
+      (c) => c.id === loaderData?.filter,
+    );
     const path = category ? `/projects?filter=${category.id}` : "/projects";
     const items = category
       ? CATALOG_PROJECTS.filter((p) => p.category === category.id)
@@ -80,11 +84,6 @@ export const Route = createFileRoute("/projects/")({
   component: Projects,
 });
 
-const count = (filter?: Filter) =>
-  filter
-    ? CATALOG_PROJECTS.filter((p) => p.category === filter).length
-    : CATALOG_PROJECTS.length;
-
 function Projects() {
   const { filter, q } = Route.useSearch();
   const { stars } = Route.useLoaderData();
@@ -114,10 +113,9 @@ function Projects() {
         title="Projects"
         description="Desktop apps, developer tools, MCP servers, agent skills, and open-source packages."
       >
-        <div className="mt-5 space-y-3">
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Categories current={activeFilter} />
-          <SearchField
-            label={`Search ${CATALOG_PROJECTS.length} projects...`}
+          <InlineFilter
             defaultValue={q}
             onChange={(value) =>
               navigate({
@@ -134,36 +132,34 @@ function Projects() {
         <p className="text-sm text-muted">Nothing matches “{q}”.</p>
       )}
 
-      {groups.map(({ category, items }) => (
-        <section
-          key={category.id}
-          aria-labelledby={`cat-${category.id}`}
-          className="mb-8 last:mb-0"
-        >
-          <h2
-            id={`cat-${category.id}`}
-            className="mb-2 flex items-baseline gap-2"
-          >
-            <span className="text-xs font-[500] text-muted">
-              {category.title}
-            </span>
-            <span className="font-mono text-[0.6875rem] text-faint tabular-nums">
-              {items.length}
-            </span>
-          </h2>
-          <ProjectIndex items={items} stars={stars} showcase />
-        </section>
-      ))}
+      <div className="space-y-10">
+        {groups.map(({ category, items }) => (
+          <section key={category.id} aria-labelledby={`cat-${category.id}`}>
+            <h2
+              id={`cat-${category.id}`}
+              className="mb-3.5 flex items-baseline gap-2"
+            >
+              <span className="text-xs font-[500] text-fg">
+                {category.title}
+              </span>
+              <span className="font-mono text-[0.6875rem] text-muted tabular-nums">
+                {items.length}
+              </span>
+            </h2>
+            <ProjectGrid items={items} stars={stars} />
+          </section>
+        ))}
+      </div>
     </>
   );
 }
 
-/** Clean borderless text tabs with zero bubble clutter. */
+/** Flush-aligned plain text tabs, zero pill borders or stray offset boxes. */
 function Categories({ current }: { current?: Filter }) {
   return (
     <nav
       aria-label="Categories"
-      className="scroll-row -mx-5 flex items-center gap-1 px-5 sm:-mx-2 sm:flex-wrap sm:px-0"
+      className="scroll-row flex items-center gap-x-4 text-xs"
     >
       {FILTER_OPTIONS.filter((o) => o.value !== "setup").map((option) => {
         const active = current === option.value;
@@ -176,19 +172,71 @@ function Categories({ current }: { current?: Filter }) {
             resetScroll={false}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "inline-flex h-7 shrink-0 items-baseline gap-1 rounded-md px-2 text-xs whitespace-nowrap transition-[color,background-color] duration-150 ease-out",
+              "shrink-0 py-1 whitespace-nowrap transition-[color] duration-150 ease-out",
               active
-                ? "bg-surface font-[500] text-fg"
+                ? "font-[500] text-fg underline decoration-fg decoration-1 underline-offset-6"
                 : "text-muted hover:text-fg",
             )}
           >
-            <span>{option.label}</span>
-            <span className="font-mono text-[0.6875rem] text-faint tabular-nums">
-              {count(option.value)}
-            </span>
+            {option.label}
           </Link>
         );
       })}
     </nav>
+  );
+}
+
+/** Compact inline filter input aligned cleanly on the right of the tab bar. */
+function InlineFilter({
+  defaultValue,
+  onChange,
+}: {
+  defaultValue?: string;
+  onChange: (value: string) => void;
+}) {
+  const input = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement;
+      if (
+        target.isContentEditable ||
+        /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)
+      )
+        return;
+      e.preventDefault();
+      input.current?.focus();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <label className="group flex h-8 w-full cursor-text items-center gap-2 rounded-lg bg-surface px-2.5 transition-[background-color,box-shadow] duration-150 ease-out focus-within:bg-surface-hover focus-within:ring-1 focus-within:ring-faint sm:w-44">
+      <Icon
+        icon={Search01Icon}
+        size={13}
+        className="shrink-0 text-muted group-focus-within:text-fg"
+      />
+      <input
+        ref={input}
+        type="search"
+        aria-label="Filter projects"
+        placeholder="Filter..."
+        defaultValue={defaultValue}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key !== "Escape") return;
+          e.currentTarget.value = "";
+          onChange("");
+          e.currentTarget.blur();
+        }}
+        className="min-w-0 flex-1 bg-transparent text-xs text-fg outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:appearance-none"
+      />
+      <kbd className="hidden font-mono text-[0.6875rem] text-faint group-focus-within:opacity-0 sm:inline">
+        /
+      </kbd>
+    </label>
   );
 }

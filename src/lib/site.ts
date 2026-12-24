@@ -90,7 +90,7 @@ export type Item = {
 const gh = (repo: string) => `https://github.com/broisnees/${repo}`;
 
 export const PROJECTS: Item[] = [
-  // Apps
+  // Apps (active flagship projects first)
   {
     name: "stroke.click",
     slug: "stroke",
@@ -101,17 +101,6 @@ export const PROJECTS: Item[] = [
     active: true,
     featured: true,
     platforms: ["macOS", "Windows", "Linux"],
-  },
-  {
-    name: "eWiz",
-    slug: "ewiz",
-    href: "https://ewiz.app",
-    description: "Menu bar battery care for Apple silicon Macs.",
-    tag: "macOS",
-    category: "apps",
-    active: true,
-    featured: true,
-    platforms: ["macOS"],
   },
   {
     name: "A1Edit",
@@ -151,6 +140,28 @@ export const PROJECTS: Item[] = [
     active: true,
     featured: true,
     platforms: ["Web", "Android"],
+  },
+  {
+    name: "smooly",
+    href: "https://smooly.pages.dev",
+    repo: "panelab/smooly",
+    description:
+      "Smooth scrolling, button remapping, and gestures for any mouse.",
+    tag: "Mouse utility",
+    category: "apps",
+    active: true,
+    featured: true,
+    platforms: ["macOS", "Windows", "Linux"],
+  },
+  {
+    name: "eWiz",
+    slug: "ewiz",
+    href: "https://ewiz.app",
+    description: "Menu bar battery care for Apple silicon Macs.",
+    tag: "macOS",
+    category: "apps",
+    featured: true,
+    platforms: ["macOS"],
   },
   {
     name: "deck",
@@ -230,18 +241,6 @@ export const PROJECTS: Item[] = [
     platforms: ["macOS", "Linux", "Windows"],
     install:
       "curl -fsSL https://raw.githubusercontent.com/broisnees/zorail/main/scripts/install-cli.sh | bash",
-  },
-  {
-    name: "smooly",
-    href: "https://smooly.pages.dev",
-    repo: "panelab/smooly",
-    description:
-      "Smooth scrolling, button remapping, and gestures for any mouse.",
-    tag: "Mouse utility",
-    category: "apps",
-    active: true,
-    featured: true,
-    platforms: ["macOS", "Windows", "Linux"],
   },
   {
     name: "rim",
