@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
-import { metaClass, PageHeader, RowBody, rowClass } from "~/components/list";
+import { PageHeader, RowBody, rowClass } from "~/components/list";
 import { SearchField } from "~/components/search-field";
 import { listPosts } from "~/lib/posts.functions";
 import { absolute, AUTHOR, breadcrumbs, jsonLd, PERSON, seo } from "~/lib/seo";
@@ -78,27 +78,30 @@ function Writing() {
             .
           </>
         }
-      />
-
-      <SearchField
-        label="Filter posts"
-        defaultValue={q}
-        onChange={(value) =>
-          navigate({
-            search: { q: value.trim() || undefined },
-            replace: true,
-          })
-        }
-      />
+        aside={`${posts.length} posts`}
+      >
+        <div className="mt-8">
+          <SearchField
+            label="Filter posts"
+            defaultValue={q}
+            onChange={(value) =>
+              navigate({
+                search: { q: value.trim() || undefined },
+                replace: true,
+              })
+            }
+          />
+        </div>
+      </PageHeader>
 
       {years.size === 0 && (
         <p className="mt-8 text-muted">Nothing matches “{q}”.</p>
       )}
 
       {[...years].map(([year, group]) => (
-        <section key={year} className="mt-8">
-          <h2 className={`mb-2 text-muted ${metaClass}`}>{year}</h2>
-          <ul>
+        <section key={year} className="split mt-12">
+          <h2 className="display text-xl/7 tabular-nums">{year}</h2>
+          <ul className="-mt-2.5">
             {group.map((post) => (
               <li key={post.slug}>
                 <Link
@@ -108,6 +111,7 @@ function Writing() {
                 >
                   <RowBody
                     title={post.title}
+                    description={post.description}
                     detail={post.date && formatDate(post.date)}
                   />
                 </Link>

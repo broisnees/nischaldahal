@@ -2,7 +2,13 @@ import { ChatGptIcon, ClaudeIcon } from "@hugeicons/core-free-icons";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { Icon } from "~/components/icon";
-import { PageHeader, pill, RowBody, rowClass } from "~/components/list";
+import {
+  PageHeader,
+  pill,
+  RowBody,
+  rowClass,
+  Section,
+} from "~/components/list";
 import { SearchField } from "~/components/search-field";
 import { ANSWERS, type Answer, rank, terms, TOPICS } from "~/lib/answers";
 import { listPosts } from "~/lib/posts.functions";
@@ -74,79 +80,81 @@ function Ask() {
     <>
       <PageHeader
         title="Ask me"
-        description="Short, straight answers about me, the things I’ve built, and problems I’ve already solved."
-      />
+        description="Short answers about me, the things I’ve built and problems I’ve solved."
+        aside={`${ANSWERS.length} answers`}
+      >
+        <div className="mt-8">
+          <SearchField
+            label="Search answers, projects and posts"
+            defaultValue={q}
+            onChange={(value) =>
+              navigate({
+                search: { q: value.trim() || undefined },
+                replace: true,
+                resetScroll: false,
+              })
+            }
+          />
+        </div>
+      </PageHeader>
 
-      <div>
-        <SearchField
-          label="Search answers, projects and posts"
-          defaultValue={q}
-          onChange={(value) =>
-            navigate({
-              search: { q: value.trim() || undefined },
-              replace: true,
-              resetScroll: false,
-            })
-          }
-        />
-
-        {q ? (
-          <div className="mt-12">
-            {/* Announced as the results change under the field. */}
-            <p role="status" className="sr-only">
-              {answers.length + projects.length + writing.length} results
+      {q ? (
+        <>
+          {/* Announced as the results change under the field. */}
+          <p role="status" className="sr-only">
+            {answers.length + projects.length + writing.length} results
+          </p>
+          {none && (
+            <p className="lg:ml-64">
+              I haven’t answered “{q}” here. Press Say hi at the top of the page
+              and ask me directly, or hand my site to an assistant below.
             </p>
-            {none && (
-              <p>
-                I haven’t answered “{q}” here. Press Say hi at the top of the
-                page and ask me directly, or hand my site to an assistant below.
-              </p>
-            )}
-            <List items={answers.slice(0, 4)} />
-            {projects.length > 0 && (
-              <section className="mt-12">
-                <h2 className="display mb-2 text-[1.375rem]/8">Projects</h2>
-                {projects.map((p) => (
-                  <Link
-                    key={p.name}
-                    to="/projects/$slug"
-                    params={{ slug: slugOf(p) }}
-                    className={rowClass}
-                  >
-                    <RowBody title={p.name} description={p.description} />
-                  </Link>
-                ))}
-              </section>
-            )}
-            {writing.length > 0 && (
-              <section className="mt-12">
-                <h2 className="display mb-2 text-[1.375rem]/8">Writing</h2>
-                {writing.map((p) => (
-                  <Link
-                    key={p.slug}
-                    to="/writing/$slug"
-                    params={{ slug: p.slug }}
-                    className={rowClass}
-                  >
-                    <RowBody title={p.title} description={p.description} />
-                  </Link>
-                ))}
-              </section>
-            )}
-          </div>
-        ) : (
-          TOPICS.map((topic) => (
-            <section key={topic} className="mt-14">
-              <h2 className="display mb-5 text-[1.375rem]/8 sm:text-[1.625rem]/9">
-                {topic}
-              </h2>
-              <List items={ANSWERS.filter((a) => a.topic === topic)} />
-            </section>
-          ))
-        )}
+          )}
+          {answers.length > 0 && (
+            <div className="split">
+              <h2 className="display text-xl/7">Answers</h2>
+              <List items={answers.slice(0, 4)} />
+            </div>
+          )}
+          {projects.length > 0 && (
+            <Section title="Projects">
+              {projects.map((p) => (
+                <Link
+                  key={p.name}
+                  to="/projects/$slug"
+                  params={{ slug: slugOf(p) }}
+                  className={rowClass}
+                >
+                  <RowBody title={p.name} description={p.description} />
+                </Link>
+              ))}
+            </Section>
+          )}
+          {writing.length > 0 && (
+            <Section title="Writing">
+              {writing.map((p) => (
+                <Link
+                  key={p.slug}
+                  to="/writing/$slug"
+                  params={{ slug: p.slug }}
+                  className={rowClass}
+                >
+                  <RowBody title={p.title} description={p.description} />
+                </Link>
+              ))}
+            </Section>
+          )}
+        </>
+      ) : (
+        TOPICS.map((topic) => (
+          <section key={topic} className="split mt-16 first-of-type:mt-0">
+            <h2 className="display text-xl/7">{topic}</h2>
+            <List items={ANSWERS.filter((a) => a.topic === topic)} />
+          </section>
+        ))
+      )}
 
-        <Assistants question={q} />
-      </div>
+      <Assistants question={q} />
     </>
   );
 }
@@ -161,7 +169,7 @@ function List({ items }: { items: Answer[] }) {
               {item.question}
             </a>
           </h3>
-          <p className="mt-1.5 text-pretty">{item.answer}</p>
+          <p className="mt-1.5 max-w-[43rem] text-pretty">{item.answer}</p>
           {item.links && (
             <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
               {item.links.map((link) => (
@@ -185,9 +193,8 @@ function Assistants({ question }: { question?: string }) {
     `Read ${absolute("/llms-full.txt")}, then ${question ? `answer this about Nischal Dahal: ${question}` : "be ready to answer questions about Nischal Dahal"}.`,
   );
   return (
-    <section className="mt-20">
-      <h2 className="display text-[1.375rem]/8">Need more than this?</h2>
-      <p className="mt-1 text-muted">
+    <Section title="Need more?">
+      <p className="text-muted">
         Open an assistant that has read everything I’ve published here.
       </p>
       <div className="mt-5 flex flex-wrap gap-2">
@@ -210,6 +217,6 @@ function Assistants({ question }: { question?: string }) {
           Ask ChatGPT
         </a>
       </div>
-    </section>
+    </Section>
   );
 }

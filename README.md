@@ -45,7 +45,9 @@ Posts and write-ups are real MDX: import any React component and it hydrates (se
 
 ## Design
 
-Black, white and grays, set in Inter on one 44rem column. No accent color: tokens are at the top of `src/styles.css`. The drawing on the home page is `public/character.svg`, filled with the text color through a CSS mask so it works in both themes; `public/favicon.svg` is a bolder version of its head.
+Black, white and grays, set in Inter, no accent color: tokens are at the top of `src/styles.css`. The drawing on the home page is `public/character.svg`, filled with the text color through a CSS mask so it works in both themes; `public/favicon.svg` is a bolder version of its head.
+
+Every page sits on one grid (`split` in `src/styles.css`): labels, dates and contents in a 13rem column on the left, content on the right. Projects and links are open index rows with thin lines between them (`indexClass`), no cards.
 
 ## Answer engines
 

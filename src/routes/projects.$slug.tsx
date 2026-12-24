@@ -9,9 +9,9 @@ import { Suspense } from "react";
 import { Icon } from "~/components/icon";
 import { InstallCommand } from "~/components/install-command";
 import { ProjectIcon, projectLogo } from "~/components/project-icon";
-import { ProjectList } from "~/components/project-tile";
-import { CATEGORY_ICONS, ItemTags, Tag } from "~/components/tags";
-import { More, PageHeader, pill } from "~/components/list";
+import { ProjectIndex } from "~/components/project-tile";
+import { More, PageHeader, pill, Section } from "~/components/list";
+import { Contents, Facts } from "~/components/rail";
 import { MdxBody } from "~/components/mdx";
 import { getStars } from "~/lib/github.functions";
 import { projectContent } from "~/lib/mdx-content";
@@ -177,13 +177,12 @@ function ProjectPage() {
 
   return (
     <article>
-      <ProjectIcon
-        item={project}
-        size={64}
-        className="mx-auto mb-6 shadow-raised"
-      />
-      <PageHeader title={project.name} description={project.description}>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+      <PageHeader
+        title={project.name}
+        description={project.description}
+        aside={<ProjectIcon item={project} size={72} />}
+      >
+        <div className="mt-6 flex flex-wrap items-center gap-2">
           {!isGitHub && (
             <a href={project.href} className={pill}>
               Visit
@@ -225,57 +224,54 @@ function ProjectPage() {
             </a>
           )}
         </div>
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-sm text-muted tabular-nums">
-          <Tag
-            icon={CATEGORY_ICONS[project.category]}
-            label={categoryTitle(project.category)}
-          />
-          <ItemTags item={project} />
-          {project.hasWriteup && project.published && (
-            <span>
-              {formatDate(project.published, "long")} · {project.readMinutes}{" "}
-              min read
-            </span>
-          )}
-        </div>
       </PageHeader>
 
-      {project.install && (
-        <section aria-label="Install" className="mb-12">
-          <h2 className="mb-2 text-sm text-muted">Install</h2>
-          <InstallCommand command={project.install} />
-        </section>
-      )}
-
-      {project.hasWriteup ? (
-        <MdxBody slug={project.slug} kind="projects" />
-      ) : (
-        <p className="text-center text-muted">
-          I haven’t written this one up yet.
-        </p>
-      )}
+      <div className="split">
+        <div className="space-y-8">
+          <Facts
+            facts={[
+              ["Made by", "Nischal Dahal"],
+              ["Type", categoryTitle(project.category)],
+              ["Runs on", project.platforms?.join(", ")],
+              [
+                "Written",
+                project.published && formatDate(project.published, "long"),
+              ],
+            ]}
+          />
+          <Contents headings={project.headings} />
+        </div>
+        <div className="min-w-0">
+          {project.install && (
+            <section aria-label="Install" className="mb-10">
+              <h2 className="mb-2 text-sm text-muted">Install</h2>
+              <InstallCommand command={project.install} />
+            </section>
+          )}
+          {project.hasWriteup ? (
+            <MdxBody slug={project.slug} kind="projects" />
+          ) : (
+            <p className="text-muted">I haven’t written this one up yet.</p>
+          )}
+        </div>
+      </div>
 
       {questions.length > 0 && (
-        <section aria-labelledby="questions" className="mt-16">
-          <h2 id="questions" className="display text-[1.375rem]/8">
-            Questions about {project.name}
-          </h2>
-          <dl className="mt-4 space-y-5">
+        <Section title="Questions">
+          <dl className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
             {questions.map((q) => (
               <div key={q.question}>
                 <dt className="font-[550] text-fg">{q.question}</dt>
-                <dd className="mt-1 text-pretty">{q.answer}</dd>
+                <dd className="mt-1 text-[0.9375rem]/[1.55] break-words text-pretty text-muted">
+                  {q.answer}
+                </dd>
               </div>
             ))}
           </dl>
-        </section>
+        </Section>
       )}
 
       <Related project={project} />
-
-      <footer className="mt-10">
-        <More to="/projects">All projects</More>
-      </footer>
     </article>
   );
 }
@@ -293,11 +289,11 @@ function Related({ project }: { project: Item & { slug: string } }) {
   );
   if (related.length === 0) return null;
   return (
-    <section aria-labelledby="related" className="mt-16">
-      <h2 id="related" className="mb-1 text-sm font-[550] text-fg">
-        More {categoryTitle(project.category).toLowerCase()}
-      </h2>
-      <ProjectList items={related} />
-    </section>
+    <Section
+      title={`More ${categoryTitle(project.category).toLowerCase()}`}
+      aside={<More to="/projects">All projects</More>}
+    >
+      <ProjectIndex items={related} />
+    </Section>
   );
 }

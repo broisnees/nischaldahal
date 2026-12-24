@@ -1,8 +1,4 @@
-import {
-  ArrowRight01Icon,
-  NpmIcon,
-  StarIcon,
-} from "@hugeicons/core-free-icons";
+import { NpmIcon, StarIcon } from "@hugeicons/core-free-icons";
 import { Await, Link } from "@tanstack/react-router";
 import { Suspense } from "react";
 import { type Item, repoOf, slugOf } from "~/lib/site";
@@ -35,33 +31,58 @@ function Runs({ item }: { item: Item }) {
   );
 }
 
+/** An open list: thin lines between rows, no boxes. */
+export const indexClass = "divide-y divide-line border-y border-line";
+
+/** The link in an index row. Its `.name` is underlined on hover. */
+export const indexRow =
+  "group grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-4 py-4 sm:gap-x-5";
+
+export const nameClass =
+  "text-fg underline decoration-transparent decoration-2 underline-offset-4 transition-[text-decoration-color] duration-150 ease-out group-hover:decoration-current";
+
 /**
- * One project as a directory row: app icon, name, one line of what it is,
- * where it runs. Stars (only above 30) stream into the right edge without
- * moving anything; the row is already its full height.
+ * One project as an index row: icon, name, what it is, where it runs. The
+ * description sits beside the name where there's room and under it on a phone.
+ * Stars (only above 30) stream in without moving anything.
  */
-export function ProjectRow({
+function ProjectRow({
   item,
   stars,
+  large,
 }: {
   item: Item;
   stars?: Promise<Record<string, number>>;
+  large: boolean;
 }) {
   const repo = repoOf(item);
   return (
     <Link
       to="/projects/$slug"
       params={{ slug: slugOf(item) }}
-      className="group -mx-3 flex items-center gap-3.5 rounded-xl px-3 py-2.5 transition-[background-color] duration-150 ease-out hover:bg-surface-hover"
+      className={cn(
+        indexRow,
+        large
+          ? "sm:grid-cols-[2.5rem_14rem_minmax(0,1fr)_auto] sm:py-6 lg:grid-cols-[2.5rem_19rem_minmax(0,1fr)_auto]"
+          : "sm:grid-cols-[2.5rem_12rem_minmax(0,1fr)_auto]",
+      )}
     >
-      <ProjectIcon item={item} size={40} />
-      <span className="min-w-0 flex-1">
-        <span className="block truncate font-[550] text-fg">{item.name}</span>
-        <span className="line-clamp-2 block text-sm/[1.45] text-pretty text-muted">
+      <ProjectIcon item={item} size={40} className="max-sm:self-start" />
+      <span className="contents max-sm:block">
+        <span
+          className={cn(
+            nameClass,
+            "block break-words",
+            large ? "display text-xl sm:text-[1.75rem]/[1.15]" : "font-[575]",
+          )}
+        >
+          {item.name}
+        </span>
+        <span className="block text-[0.9375rem]/[1.5] text-pretty text-muted max-sm:mt-0.5">
           {item.description}
         </span>
       </span>
-      <span className="hidden shrink-0 items-center gap-3 sm:flex">
+      <span className="hidden items-center gap-3 sm:flex">
         {repo && stars && (
           // Its own boundary: Await adds none for a null fallback, and the
           // whole page would hide while the stars load.
@@ -82,30 +103,26 @@ export function ProjectRow({
           </Suspense>
         )}
         <Runs item={item} />
-        <Icon
-          icon={ArrowRight01Icon}
-          size={15}
-          className="text-faint transition-[color,translate] duration-150 ease-out group-hover:translate-x-0.5 group-hover:text-accent"
-        />
       </span>
     </Link>
   );
 }
 
-export function ProjectList({
+export function ProjectIndex({
   items,
   stars,
-  className,
+  large = false,
 }: {
   items: Item[];
   stars?: Promise<Record<string, number>>;
-  className?: string;
+  /** Bigger names, for the home page. */
+  large?: boolean;
 }) {
   return (
-    <ul className={cn("flex flex-col", className)}>
+    <ul className={indexClass}>
       {items.map((item) => (
         <li key={item.name}>
-          <ProjectRow item={item} stars={stars} />
+          <ProjectRow item={item} stars={stars} large={large} />
         </li>
       ))}
     </ul>

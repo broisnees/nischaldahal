@@ -3,7 +3,7 @@ import { z } from "zod";
 import { Icon } from "~/components/icon";
 import { PageHeader } from "~/components/list";
 import { SearchField } from "~/components/search-field";
-import { ProjectList } from "~/components/project-tile";
+import { ProjectIndex } from "~/components/project-tile";
 import { CATEGORY_ICONS, FILTER_OPTIONS } from "~/components/tags";
 import { getStars } from "~/lib/github.functions";
 import { absolute, AUTHOR, breadcrumbs, jsonLd, seo } from "~/lib/seo";
@@ -104,6 +104,7 @@ function Projects() {
       <PageHeader
         title="Projects"
         description="Apps, developer tools, agent skills and packages I’ve built."
+        aside={`${PROJECTS.length} projects`}
       />
 
       {/* A directory: categories on the left, projects on the right. On
@@ -132,16 +133,18 @@ function Projects() {
               <section
                 key={category.id}
                 aria-labelledby={`cat-${category.id}`}
-                className="mb-10 last:mb-0"
+                className="mb-12 last:mb-0"
               >
                 <h2
                   id={`cat-${category.id}`}
-                  className="mb-1 flex items-baseline gap-2 text-sm"
+                  className="mb-4 flex items-baseline gap-2.5"
                 >
                   <span className="font-[550] text-fg">{category.title}</span>
-                  <span className="truncate text-muted">{category.blurb}</span>
+                  <span className="truncate text-sm text-muted">
+                    {category.blurb}
+                  </span>
                 </h2>
-                <ProjectList items={items} stars={stars} />
+                <ProjectIndex items={items} stars={stars} />
               </section>
             );
           })}

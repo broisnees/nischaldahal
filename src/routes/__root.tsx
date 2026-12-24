@@ -154,25 +154,24 @@ function RootDocument({ children }: { children: ReactNode }) {
         suppressHydrationWarning
       >
         <Analytics>
-          {/* 44rem at 17px: room for lists and tables, lines near 80 characters. */}
-          <div className="mx-auto max-w-[44rem] px-5 pt-6 pb-10 sm:px-6 sm:pt-8">
+          <div className="mx-auto max-w-[70rem] px-5 pt-6 pb-10 sm:px-8 sm:pt-8">
             <a
               href="#main"
               className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-bg focus:px-3 focus:py-2"
             >
               Skip to content
             </a>
-            <header className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <header className="flex flex-wrap items-center gap-x-5 gap-y-2 lg:gap-x-12">
               <Link
                 to="/"
-                className="mr-auto font-[575] tracking-[-0.02em] text-fg"
+                className="mr-auto font-[575] tracking-[-0.02em] text-fg lg:mr-0 lg:w-52"
               >
                 Nischal Dahal
               </Link>
               {/* Link padding hangs outside the column so the words sit on its edges. */}
               <nav
                 aria-label="Main"
-                className="order-last -mx-2 flex w-full text-sm text-muted sm:order-none sm:w-auto"
+                className="order-last -mx-2 flex w-full text-[0.9375rem] text-muted sm:order-none sm:w-auto lg:mr-auto"
               >
                 {NAV.map((item) => (
                   <Link
@@ -201,38 +200,38 @@ function RootDocument({ children }: { children: ReactNode }) {
                 <SayHi />
               </div>
             </header>
-            <main id="main" className="mt-16 sm:mt-24">
+            <main id="main" className="mt-12 sm:mt-20">
               {children}
             </main>
-            <footer className="mt-28 border-t border-line pt-6">
-              <nav
-                aria-label="Footer"
-                className="-mx-2 flex flex-wrap text-sm text-muted"
-              >
-                {FOOTER.map((item) =>
-                  "to" in item ? (
-                    <Link
-                      key={item.label}
-                      to={item.to}
-                      className="rounded-md px-2 py-1 transition-[color] duration-150 ease-out hover:text-fg"
-                    >
-                      {item.label}
-                    </Link>
-                  ) : (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      className="rounded-md px-2 py-1 transition-[color] duration-150 ease-out hover:text-fg"
-                    >
-                      {item.label}
-                    </a>
-                  ),
-                )}
-              </nav>
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                <span className={`text-muted ${metaClass}`}>
-                  Kathmandu <KathmanduTime />
-                </span>
+            <footer className="split mt-28 border-t border-line pt-6">
+              <span className={`text-muted ${metaClass}`}>
+                Kathmandu <KathmanduTime />
+              </span>
+              <div className="flex flex-wrap items-start justify-between gap-6">
+                <nav
+                  aria-label="Footer"
+                  className="-mx-2 flex flex-wrap text-sm text-muted"
+                >
+                  {FOOTER.map((item) =>
+                    "to" in item ? (
+                      <Link
+                        key={item.label}
+                        to={item.to}
+                        className="rounded-md px-2 py-1 transition-[color] duration-150 ease-out hover:text-fg"
+                      >
+                        {item.label}
+                      </Link>
+                    ) : (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        className="rounded-md px-2 py-1 transition-[color] duration-150 ease-out hover:text-fg"
+                      >
+                        {item.label}
+                      </a>
+                    ),
+                  )}
+                </nav>
                 <ThemeSwitch theme={theme} />
               </div>
             </footer>

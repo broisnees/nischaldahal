@@ -126,7 +126,7 @@ export const PERSON = {
   url: SITE_URL,
   image: absolute("/avatar.jpg"),
   description:
-    "System architect and AI engineer in Kathmandu, Nepal. Designs the whole thing, from the database schema to the last pixel: desktop apps, developer tools, MCP servers and agent skills.",
+    "System architect and AI engineer in Kathmandu, Nepal. Builds desktop apps, developer tools, MCP servers and agent skills.",
   jobTitle: "System architect",
   email: "mailto:broisnees@gmail.com",
   address: {

@@ -85,7 +85,7 @@ export const PROJECTS: Item[] = [
     name: "stroke.click",
     slug: "stroke",
     href: "https://stroke.click",
-    description: "A fast, minimal desktop database client.",
+    description: "A desktop database client for macOS, Windows and Linux.",
     category: "apps",
     featured: true,
     platforms: ["macOS", "Windows", "Linux"],
@@ -132,8 +132,7 @@ export const PROJECTS: Item[] = [
   {
     name: "cool-notch",
     href: gh("cool-notch"),
-    description:
-      "Turns the MacBook notch into a living surface: live activities, HUDs and widgets.",
+    description: "Live activities, HUDs and widgets in the MacBook notch.",
     category: "apps",
     platforms: ["macOS"],
   },
@@ -208,15 +207,14 @@ export const PROJECTS: Item[] = [
   {
     name: "snipost",
     href: gh("snipost"),
-    description:
-      "A minimal screenshot tool for macOS: snip, auto-beautify, post.",
+    description: "A screenshot tool for macOS: snip, style and post.",
     category: "apps",
     platforms: ["macOS"],
   },
   {
     name: "strata",
     href: gh("strata"),
-    description: "A calmer Activity Monitor for macOS.",
+    description: "An activity monitor for macOS.",
     category: "apps",
     platforms: ["macOS"],
   },
@@ -231,7 +229,7 @@ export const PROJECTS: Item[] = [
   {
     name: "rzen",
     href: gh("rzen"),
-    description: "A fast, memory-lean, Zen-style browser in Rust.",
+    description: "A Zen-style browser written in Rust.",
     category: "apps",
     platforms: ["macOS"],
   },
@@ -255,7 +253,7 @@ export const PROJECTS: Item[] = [
   {
     name: "phobos",
     href: gh("phobos"),
-    description: "The best token is the token never spent.",
+    description: "Claude Code skills and hooks that cut wasted tokens.",
     category: "skills",
     platforms: ["macOS", "Linux", "Windows"],
     install:

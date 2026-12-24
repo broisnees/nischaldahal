@@ -118,10 +118,25 @@
   }
 }
 
-/* Steps out of the 44rem column to 52rem on roomy screens. */
-@utility wide {
-  @media (min-width: 60rem) {
-    margin-inline: -4rem;
+/*
+ * The grid every page shares: a narrow column for labels (section names, dates,
+ * contents) and a wide one for content. The label stays in view while its
+ * content scrolls. Narrow screens stack the two.
+ */
+@utility split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+
+  @media (min-width: 64rem) {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 3rem;
+
+    & > :first-child {
+      position: sticky;
+      top: 2rem;
+      align-self: start;
+    }
   }
 }
 
@@ -137,17 +152,17 @@
 
 /*
  * Projects directory. Wide screens: a sticky category sidebar beside the list,
- * the pair stepping out to 58rem. Narrow screens: the categories become one
+ * on the same columns as .split. Narrow screens: the categories become one
  * swipeable row above the list.
  */
 .directory {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.75rem;
 
   @media (min-width: 64rem) {
-    grid-template-columns: 11.5rem minmax(0, 1fr);
-    gap: 2.5rem;
-    margin-inline: -7rem;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 3rem;
   }
 }
 
@@ -444,16 +459,9 @@
   }
 }
 
-/*
- * Wide blocks: on roomy screens code and lone images step out of the 44rem
- * column to 52rem, so code wraps less and screenshots read bigger. Tables stay
- * in the column so they line up with the text around them.
- */
-@media (min-width: 60rem) {
-  .post .code-figure,
-  .post > p:has(> img:only-child) {
-    margin-inline: -4rem;
-  }
+/* Text keeps to a readable measure; code, tables and images use the full column. */
+.post > :is(p, ul, ol, h1, h2, h3, h4, blockquote):not(:has(> img:only-child)) {
+  max-width: 43rem;
 }
 
 /* <Callout> in MDX: a quiet aside with an accent edge. */

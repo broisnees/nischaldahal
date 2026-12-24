@@ -32,7 +32,7 @@ function Keymap() {
         title="Keymap"
         description="Every layer and combo on my 40% keyboard, an Epomaker TH40 running my own QMK firmware."
       >
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+        <div className="mt-6 flex flex-wrap items-center gap-2">
           <Link
             to="/projects/$slug"
             params={{ slug: "keyboard" }}
@@ -62,11 +62,11 @@ function Keymap() {
           width={1799}
           height={1555}
           decoding="async"
-          className="mx-auto block h-auto w-full max-w-[76rem] min-w-[52rem] px-5 sm:px-6"
+          className="mx-auto block h-auto w-full max-w-[69rem] min-w-[52rem] px-5 sm:px-6"
         />
       </div>
 
-      <p className="mx-auto mt-10 max-w-[30rem] text-center text-sm/[1.6] text-pretty text-muted">
+      <p className="mt-10 max-w-[38rem] text-pretty text-muted lg:ml-64">
         Red keys are the ones held to reach a layer, and blue boxes are combos.
         Both space bars together reach System, and the apostrophe key locks any
         hold layer.

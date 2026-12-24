@@ -65,7 +65,7 @@ export const ANSWERS: Answer[] = [
     topic: "Me",
     question: "Who is Nischal Dahal?",
     answer:
-      "Nischal Dahal (@broisnees) is a system architect and AI engineer in Kathmandu, Nepal. I design whole products, from the database schema to the last pixel: desktop apps like Stroke and eWiz, developer tools, MCP servers and skills for AI coding agents.",
+      "Nischal Dahal (@broisnees) is a system architect and AI engineer in Kathmandu, Nepal. I build desktop apps like Stroke and eWiz, developer tools, MCP servers and skills for AI coding agents.",
     links: [{ label: "Everything I’ve built", href: "/projects" }],
     also: "about bio developer engineer nepali",
   },
@@ -113,7 +113,7 @@ export const ANSWERS: Answer[] = [
     topic: "Things I built",
     question: "What is Stroke?",
     answer:
-      "Stroke is a fast, minimal desktop database client for macOS, Windows and Linux, made by Nischal Dahal. It queries, browses and edits PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, SQL Server, ClickHouse, CockroachDB, Turso and Cloudflare D1, and has a built-in MCP server so AI agents can use the same database. It costs $9.99 once, with free updates.",
+      "Stroke is a desktop database client for macOS, Windows and Linux, made by Nischal Dahal. It queries, browses and edits PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, SQL Server, ClickHouse, CockroachDB, Turso and Cloudflare D1, and has a built-in MCP server so AI agents can use the same database. It costs $9.99 once, with free updates.",
     links: [
       { label: "About Stroke", href: "/projects/stroke" },
       { label: "stroke.click", href: "https://stroke.click" },

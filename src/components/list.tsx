@@ -1,12 +1,8 @@
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { Link } from "@tanstack/react-router";
-import type { IconSvgElement } from "@hugeicons/react";
 import type { ReactNode } from "react";
 import { cn } from "~/lib/utils";
 import { Icon } from "./icon";
-
-/** Self-hosted (96px) so the byline never waits on a third-party host. */
-const AVATAR = "/avatar.jpg";
 
 /** Small facts (dates, counts, places): quiet, with even digits. */
 export const metaClass = "text-sm tabular-nums";
@@ -16,90 +12,69 @@ export const pill =
   "inline-flex h-8 items-center gap-1.5 rounded-full bg-surface px-3.5 text-sm text-fg shadow-hairline-inset transition-[background-color,scale] duration-150 ease-out hover:bg-surface-hover active:scale-[0.96]";
 
 /**
- * Centered title block every page opens with, so content starts at the same
- * height. `children` sits under the description (byline, actions).
+ * The block every page opens with, on the shared grid: `aside` (an icon, a
+ * count, facts) in the label column, the title and `children` in the wide one.
  */
 export function PageHeader({
   title,
   description,
+  aside,
+  long = false,
   children,
 }: {
   title: ReactNode;
   description?: ReactNode;
+  aside?: ReactNode;
+  /** A sentence rather than a word or two (post titles): one size down. */
+  long?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <header className="mb-14 text-center sm:mb-16">
-      <h1 className="display text-[2rem]/[1.15] text-balance sm:text-[2.5rem]/[1.1]">
-        {title}
-      </h1>
-      {description && (
-        <p className="mx-auto mt-4 max-w-[30rem] text-lg/[1.6] tracking-[-0.01em] text-pretty text-muted">
-          {description}
-        </p>
-      )}
-      {children}
+    <header className="split mb-12 border-b border-line pb-10 sm:mb-16 sm:pb-14">
+      <div className="text-sm text-muted lg:pt-2">{aside}</div>
+      <div>
+        <h1
+          className={cn(
+            "display text-balance break-words",
+            long
+              ? "text-[clamp(2rem,4.5vw,3.25rem)]/[1.08]"
+              : "text-[clamp(2.75rem,7vw,4.5rem)]/[1]",
+          )}
+        >
+          {title}
+        </h1>
+        {description && (
+          <p className="mt-4 max-w-[38rem] text-lg/[1.55] tracking-[-0.01em] text-pretty text-muted">
+            {description}
+          </p>
+        )}
+        {children}
+      </div>
     </header>
   );
 }
 
-/** Avatar, name, then any facts about the page. */
-export function Byline({
-  children,
-  className,
-}: {
-  children?: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "mt-6 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-muted",
-        className,
-      )}
-    >
-      <img
-        src={AVATAR}
-        alt=""
-        width={22}
-        height={22}
-        className="size-[22px] rounded-full outline-1 -outline-offset-1 outline-(--image-outline)"
-      />
-      {/* The site header already names me on phones; skip it so facts stay on one line. */}
-      <span className="hidden text-sm text-fg sm:inline">Nischal Dahal</span>
-      {children}
-    </div>
-  );
-}
-
-/** A fact in the byline, set off with a dot. */
-export function Fact({ children }: { children: ReactNode }) {
-  return (
-    <span className={`flex items-center gap-2.5 ${metaClass}`}>
-      <span aria-hidden className="size-1 rounded-full bg-accent" />
-      {children}
-    </span>
-  );
-}
-
+/** A titled part of a page: the name (and `aside`) on the left, content on the right. */
 export function Section({
   title,
-  icon,
+  id,
+  aside,
   children,
 }: {
-  title: string;
-  icon?: IconSvgElement;
+  title: ReactNode;
+  id?: string;
+  aside?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <section className="mt-20">
-      <h2 className="display mb-4 flex items-center gap-2.5 text-[1.375rem]/8 sm:text-[1.625rem]/9">
-        {icon && (
-          <Icon icon={icon} size={22} className="shrink-0 text-accent" />
-        )}
-        {title}
-      </h2>
-      {children}
+    <section className="split mt-20 border-t border-line pt-6 sm:mt-28">
+      <div>
+        <h2 id={id} className="display text-xl/7">
+          {title}
+        </h2>
+        {aside}
+      </div>
+      <div className="min-w-0">{children}</div>
     </section>
   );
 }
@@ -156,7 +131,7 @@ export function More({
   return (
     <Link
       to={to}
-      className="group mt-4 inline-flex items-center gap-1.5 text-sm text-muted transition-[color] duration-150 ease-out hover:text-fg"
+      className="group mt-2 inline-flex items-center gap-1.5 text-sm text-muted transition-[color] duration-150 ease-out hover:text-fg"
     >
       {children}
       <Icon
