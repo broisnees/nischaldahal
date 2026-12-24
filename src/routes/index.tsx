@@ -10,6 +10,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { CharacterStage } from "~/components/character-stage";
 import { Icon } from "~/components/icon";
 import { More, Section } from "~/components/list";
+import { ProjectIcon } from "~/components/project-icon";
 import { ProjectIndex } from "~/components/project-tile";
 import {
   absolute,
@@ -140,26 +141,29 @@ function Home() {
         }
         className="mt-10 sm:mt-12"
       >
-        <ul className="spotlight-list grid gap-x-8 gap-y-3 sm:grid-cols-2">
+        <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
           {HOME_SETUP.map((item) => (
             <li key={item.name}>
               <Link
                 to="/projects/$slug"
                 params={{ slug: slugOf(item) }}
-                className="group block py-0.5"
+                className="group flex items-start gap-3 py-0.5"
               >
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="font-mono text-[0.8125rem] font-[500] text-fg decoration-faint underline-offset-4 group-hover:underline">
-                    {item.name === "skills" ? "broisnees/skills" : item.name}
+                <ProjectIcon item={item} size={28} className="mt-0.5" />
+                <span className="min-w-0 flex-1">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="text-sm/[1.3] font-[500] text-fg decoration-faint underline-offset-4 group-hover:underline">
+                      {item.name === "skills" ? "broisnees/skills" : item.name}
+                    </span>
+                    <Icon
+                      icon={ArrowRight02Icon}
+                      size={11}
+                      className="-translate-x-1 text-muted opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover:translate-x-0 group-hover:opacity-100"
+                    />
                   </span>
-                  <Icon
-                    icon={ArrowRight02Icon}
-                    size={11}
-                    className="-translate-x-1 text-muted opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover:translate-x-0 group-hover:opacity-100"
-                  />
-                </span>
-                <span className="mt-0.5 block text-xs/[1.5] text-pretty text-muted transition-[color] duration-150 ease-out group-hover:text-text">
-                  {item.description}
+                  <span className="mt-0.5 block text-xs/[1.5] text-pretty text-muted transition-[color] duration-150 ease-out group-hover:text-text">
+                    {item.description}
+                  </span>
                 </span>
               </Link>
             </li>

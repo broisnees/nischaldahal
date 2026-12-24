@@ -121,7 +121,7 @@ function Writing() {
             <h2 className="pt-1.5 font-mono text-xs text-muted tabular-nums">
               {year}
             </h2>
-            <ul className="spotlight-list space-y-0.5">
+            <ul className="space-y-0.5">
               {group.map((post) => (
                 <li key={post.slug}>
                   <Link

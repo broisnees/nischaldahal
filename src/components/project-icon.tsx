@@ -25,6 +25,7 @@ import {
   RankingIcon,
   SearchList01Icon,
   SecurityCheckIcon,
+  SmartPhone01Icon,
   Activity01Icon,
   FileScriptIcon,
   Tag01Icon,
@@ -112,6 +113,7 @@ const ICONS: Record<string, IconSvgElement> = {
   tower: Layers01Icon,
   "connect-mcp": Plug01Icon,
   pcvison: ViewIcon,
+  phone: SmartPhone01Icon,
 };
 
 /** The real icon's path for a project, if it has one (for search and social cards). */

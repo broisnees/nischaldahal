@@ -224,17 +224,6 @@
   }
 }
 
-/* Focus-dim spotlight: hovering one row softly recedes its siblings. */
-@media (hover: hover) {
-  .spotlight-list > li {
-    transition: opacity 180ms ease-out;
-  }
-
-  .spotlight-list:has(> li:hover) > li:not(:hover) {
-    opacity: 0.48;
-  }
-}
-
 /* Single theme toggle icon visibility (shows Sun in dark mode, Moon in light mode). */
 .theme-icon-sun {
   display: none;
@@ -263,7 +252,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spotlight-list > li {
+  .thought-bubble {
     transition: none;
   }
 }

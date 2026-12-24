@@ -59,11 +59,7 @@ function ProjectRow({
       params={{ slug: slugOf(item) }}
       className={indexRow}
     >
-      <ProjectIcon
-        item={item}
-        size={28}
-        className="self-start transition-transform duration-200 ease-out group-hover:scale-[1.06] sm:self-center"
-      />
+      <ProjectIcon item={item} size={28} className="self-start sm:self-center" />
       <span className="min-w-0 flex-1">
         <span className="inline-flex items-center gap-1.5">
           <span className={cn(nameClass, "text-sm/[1.3]")}>{item.name}</span>
@@ -114,7 +110,7 @@ export function ProjectIndex({
   showcase?: boolean;
 }) {
   return (
-    <ul className={cn(indexClass, "spotlight-list")}>
+    <ul className={indexClass}>
       {items.map((item) => (
         <li key={item.name}>
           <ProjectRow item={item} stars={stars} showcase={showcase} />
@@ -136,7 +132,7 @@ export function ProjectGrid({
   stars?: Promise<Record<string, number>>;
 }) {
   return (
-    <ul className="spotlight-list grid gap-x-8 gap-y-4 sm:grid-cols-2">
+    <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
       {items.map((item) => {
         const repo = repoOf(item);
         return (
@@ -146,11 +142,7 @@ export function ProjectGrid({
               params={{ slug: slugOf(item) }}
               className="group flex items-start gap-3 py-0.5"
             >
-              <ProjectIcon
-                item={item}
-                size={30}
-                className="mt-0.5 transition-transform duration-200 ease-out group-hover:scale-[1.06]"
-              />
+              <ProjectIcon item={item} size={30} className="mt-0.5" />
               <span className="min-w-0 flex-1">
                 <span className="flex items-center justify-between gap-2">
                   <span className="inline-flex min-w-0 items-center gap-1.5">
