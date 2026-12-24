@@ -1,10 +1,9 @@
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { Link } from "@tanstack/react-router";
+import type { IconSvgElement } from "@hugeicons/react";
 import type { ReactNode } from "react";
 import { cn } from "~/lib/utils";
-import { Bulb } from "./bulb";
 import { Icon } from "./icon";
-import { SlabEdge } from "./slab-edge";
 
 /** Self-hosted (96px) so the byline never waits on a third-party host. */
 const AVATAR = "/avatar.jpg";
@@ -12,61 +11,34 @@ const AVATAR = "/avatar.jpg";
 /** Small facts (dates, counts, places): quiet, with even digits. */
 export const metaClass = "text-sm tabular-nums";
 
-/** A quiet rounded action: Visit, GitHub, Resume. */
+/** A quiet rounded action: Visit, GitHub. */
 export const pill =
-  "inline-flex h-10 items-center gap-2 rounded-full border-2 border-fg px-4 font-[550] text-fg transition-[background-color,color,scale] duration-120 ease-out hover:bg-fg hover:text-bg active:scale-[0.97]";
+  "inline-flex h-8 items-center gap-1.5 rounded-full bg-surface px-3.5 text-sm text-fg shadow-hairline-inset transition-[background-color,scale] duration-150 ease-out hover:bg-surface-hover active:scale-[0.96]";
 
 /**
- * The slab every page opens with: the section's color edge to edge, a big
- * title, then a lightning line. `children` sits under the description.
+ * Centered title block every page opens with, so content starts at the same
+ * height. `children` sits under the description (byline, actions).
  */
 export function PageHeader({
   title,
   description,
-  icon,
-  long = false,
-  figure = false,
   children,
 }: {
   title: ReactNode;
   description?: ReactNode;
-  icon?: ReactNode;
-  /** A sentence rather than a word or two (post titles): one size down. */
-  long?: boolean;
-  /** My character beside the title, where there is room. */
-  figure?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <header className="full-bleed mb-12 sm:mb-16">
-      <div className="slab on-slab">
-        <div className="shell relative pt-8 pb-6 sm:pt-14 sm:pb-8">
-          {figure && (
-            <div aria-hidden className="header-figure">
-              <img src="/character.svg" alt="" width={215} height={232} />
-              <Bulb />
-            </div>
-          )}
-          {icon && <div className="mb-5">{icon}</div>}
-          <h1
-            className={cn(
-              "display max-w-[20ch] text-balance break-words",
-              long
-                ? "text-[clamp(2.25rem,5.6vw,4.25rem)]/[1.05]"
-                : "text-[clamp(3rem,10vw,7rem)]/[0.98]",
-            )}
-          >
-            {title}
-          </h1>
-          {description && (
-            <p className="mt-4 max-w-[38rem] text-xl/[1.45] text-pretty sm:text-[1.375rem]/[1.45]">
-              {description}
-            </p>
-          )}
-          {children}
-        </div>
-      </div>
-      <SlabEdge />
+    <header className="mb-14 text-center sm:mb-16">
+      <h1 className="display text-[2rem]/[1.15] text-balance sm:text-[2.5rem]/[1.1]">
+        {title}
+      </h1>
+      {description && (
+        <p className="mx-auto mt-4 max-w-[30rem] text-lg/[1.6] tracking-[-0.01em] text-pretty text-muted">
+          {description}
+        </p>
+      )}
+      {children}
     </header>
   );
 }
@@ -82,7 +54,7 @@ export function Byline({
   return (
     <div
       className={cn(
-        "mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-muted",
+        "mt-6 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-muted",
         className,
       )}
     >
@@ -104,7 +76,7 @@ export function Byline({
 export function Fact({ children }: { children: ReactNode }) {
   return (
     <span className={`flex items-center gap-2.5 ${metaClass}`}>
-      <span aria-hidden className="size-1 rounded-full bg-current" />
+      <span aria-hidden className="size-1 rounded-full bg-accent" />
       {children}
     </span>
   );
@@ -112,14 +84,19 @@ export function Fact({ children }: { children: ReactNode }) {
 
 export function Section({
   title,
+  icon,
   children,
 }: {
   title: string;
+  icon?: IconSvgElement;
   children: ReactNode;
 }) {
   return (
-    <section className="mt-24 sm:mt-32">
-      <h2 className="display mb-6 text-[2.25rem]/[1.05] sm:mb-8 sm:text-[3.25rem]/[1.05]">
+    <section className="mt-20">
+      <h2 className="display mb-4 flex items-center gap-2.5 text-[1.375rem]/8 sm:text-[1.625rem]/9">
+        {icon && (
+          <Icon icon={icon} size={22} className="shrink-0 text-accent" />
+        )}
         {title}
       </h2>
       {children}
@@ -127,8 +104,12 @@ export function Section({
   );
 }
 
-/** Classes for the link that wraps a `RowBody`. */
-export const rowClass = "row flex items-start gap-4 py-3 leading-6";
+/**
+ * Classes for the link that wraps a `RowBody`. Text stays on the column edge;
+ * the hover fill reaches 12px outside it.
+ */
+export const rowClass =
+  "-mx-3 flex flex-col gap-0.5 rounded-xl px-3 py-2.5 leading-6 transition-[background-color] duration-150 ease-out hover:bg-surface-hover sm:flex-row sm:items-baseline sm:justify-between sm:gap-6";
 
 /** One list row: title (and description) on the left, a quiet fact on the right. */
 export function RowBody({
@@ -145,31 +126,22 @@ export function RowBody({
 }) {
   return (
     <>
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-        <span className="min-w-0">
-          <span className="block text-lg/[1.4] font-[650] text-pretty text-fg">
-            {title}
-          </span>
-          {description && (
-            <span className="mt-0.5 line-clamp-2 block text-base/[1.45] text-pretty text-muted">
-              {description}
-            </span>
-          )}
-          {meta && (
-            <span className="mt-1 block text-[0.8125rem] text-muted">
-              {meta}
-            </span>
-          )}
-        </span>
-        {detail && (
-          <span
-            className={`shrink-0 whitespace-nowrap text-muted ${metaClass}`}
-          >
-            {detail}
+      <span className="min-w-0">
+        <span className="block font-[550] text-pretty text-fg">{title}</span>
+        {description && (
+          <span className="mt-0.5 line-clamp-2 block text-sm/[1.5] text-pretty text-muted">
+            {description}
           </span>
         )}
+        {meta && (
+          <span className="mt-1 block text-[0.8125rem] text-muted">{meta}</span>
+        )}
       </span>
-      <Bulb className="row-bulb" />
+      {detail && (
+        <span className={`shrink-0 whitespace-nowrap text-muted ${metaClass}`}>
+          {detail}
+        </span>
+      )}
     </>
   );
 }
@@ -182,12 +154,15 @@ export function More({
   children: ReactNode;
 }) {
   return (
-    <Link to={to} className="button-solid group mt-6 h-11 px-5">
+    <Link
+      to={to}
+      className="group mt-4 inline-flex items-center gap-1.5 text-sm text-muted transition-[color] duration-150 ease-out hover:text-fg"
+    >
       {children}
       <Icon
         icon={ArrowRight02Icon}
-        size={18}
-        className="transition-[translate] duration-150 ease-out group-hover:translate-x-0.5"
+        size={14}
+        className="text-accent transition-[translate] duration-150 ease-out group-hover:translate-x-0.5"
       />
     </Link>
   );

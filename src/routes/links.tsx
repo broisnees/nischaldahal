@@ -11,7 +11,6 @@ import {
   SourceCodeIcon,
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
-import { Bulb } from "~/components/bulb";
 import { Icon } from "~/components/icon";
 import { PageHeader } from "~/components/list";
 import { breadcrumbs, jsonLd, seo } from "~/lib/seo";
@@ -45,28 +44,29 @@ const ICONS: Record<string, IconSvgElement> = {
 function Links() {
   return (
     <>
-      <PageHeader figure title="Links" description="Where else to find me." />
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <PageHeader title="Links" description="Where else to find me." />
+      <ul className="grid gap-2 sm:grid-cols-2">
         {PROFILES.map((p) => (
           <li key={p.name}>
             <a
               href={p.href}
               target="_blank"
               rel="noopener"
-              className="row flex items-center gap-4 p-5 shadow-hairline-inset"
+              className="group flex items-center gap-3.5 rounded-xl bg-surface px-4 py-3 shadow-hairline-inset transition-[background-color] duration-150 ease-out hover:bg-surface-hover"
             >
-              <Icon
-                icon={ICONS[p.name] ?? ArrowUpRight01Icon}
-                size={28}
-                className="shrink-0 text-fg"
-              />
-              <span className="min-w-0 flex-1">
-                <span className="block text-lg/[1.3] font-[650] text-fg">
-                  {p.name}
-                </span>
-                <span className="block truncate text-muted">{p.handle}</span>
+              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-surface-hover text-fg shadow-hairline-inset">
+                <Icon icon={ICONS[p.name] ?? ArrowUpRight01Icon} size={17} />
               </span>
-              <Bulb className="row-bulb" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-[550] text-fg">{p.name}</span>
+                <span className="block truncate text-sm text-muted">
+                  {p.handle}
+                </span>
+              </span>
+              <Icon
+                icon={ArrowUpRight01Icon}
+                className="shrink-0 text-muted transition-[color,translate] duration-150 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+              />
             </a>
           </li>
         ))}

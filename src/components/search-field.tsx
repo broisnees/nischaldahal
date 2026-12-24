@@ -34,10 +34,10 @@ export function SearchField({
   }, []);
 
   return (
-    <label className="field group flex h-14 cursor-text items-center gap-3 rounded-2xl px-4 text-lg">
+    <label className="field group -mx-3 flex h-10 cursor-text items-center gap-2.5 rounded-xl px-3">
       <Icon
         icon={Search01Icon}
-        className="shrink-0 text-muted transition-[color] duration-150 ease-out group-focus-within:text-fg"
+        className="shrink-0 text-muted transition-[color] duration-150 ease-out group-focus-within:text-accent"
       />
       <input
         ref={input}

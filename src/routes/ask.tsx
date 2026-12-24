@@ -73,12 +73,11 @@ function Ask() {
   return (
     <>
       <PageHeader
-        figure
         title="Ask me"
         description="Short, straight answers about me, the things I’ve built, and problems I’ve already solved."
       />
 
-      <div className="max-w-[43rem]">
+      <div>
         <SearchField
           label="Search answers, projects and posts"
           defaultValue={q}
@@ -98,15 +97,15 @@ function Ask() {
               {answers.length + projects.length + writing.length} results
             </p>
             {none && (
-              <p className="text-lg/[1.5]">
+              <p>
                 I haven’t answered “{q}” here. Press Say hi at the top of the
                 page and ask me directly, or hand my site to an assistant below.
               </p>
             )}
             <List items={answers.slice(0, 4)} />
             {projects.length > 0 && (
-              <section className="mt-14">
-                <h2 className="display mb-3 text-3xl">Projects</h2>
+              <section className="mt-12">
+                <h2 className="display mb-2 text-[1.375rem]/8">Projects</h2>
                 {projects.map((p) => (
                   <Link
                     key={p.name}
@@ -120,8 +119,8 @@ function Ask() {
               </section>
             )}
             {writing.length > 0 && (
-              <section className="mt-14">
-                <h2 className="display mb-3 text-3xl">Writing</h2>
+              <section className="mt-12">
+                <h2 className="display mb-2 text-[1.375rem]/8">Writing</h2>
                 {writing.map((p) => (
                   <Link
                     key={p.slug}
@@ -137,8 +136,10 @@ function Ask() {
           </div>
         ) : (
           TOPICS.map((topic) => (
-            <section key={topic} className="mt-16">
-              <h2 className="display mb-6 text-[2.25rem]/[1.05]">{topic}</h2>
+            <section key={topic} className="mt-14">
+              <h2 className="display mb-5 text-[1.375rem]/8 sm:text-[1.625rem]/9">
+                {topic}
+              </h2>
               <List items={ANSWERS.filter((a) => a.topic === topic)} />
             </section>
           ))
@@ -152,20 +153,20 @@ function Ask() {
 
 function List({ items }: { items: Answer[] }) {
   return (
-    <div className="space-y-11">
+    <div className="space-y-8">
       {items.map((item) => (
         <article key={item.id} id={item.id} className="scroll-mt-8">
-          <h3 className="text-[1.375rem]/[1.3] font-[650] text-balance text-fg">
+          <h3 className="font-[550] text-balance text-fg">
             <a href={`#${item.id}`} className="hover:underline">
               {item.question}
             </a>
           </h3>
-          <p className="mt-2 text-lg/[1.6] text-pretty">{item.answer}</p>
+          <p className="mt-1.5 text-pretty">{item.answer}</p>
           {item.links && (
-            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
+            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
               {item.links.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="link font-[550]">
+                  <a href={link.href} className="link">
                     {link.label}
                   </a>
                 </li>
@@ -185,8 +186,8 @@ function Assistants({ question }: { question?: string }) {
   );
   return (
     <section className="mt-20">
-      <h2 className="display text-3xl">Need more than this?</h2>
-      <p className="mt-2 text-lg/[1.5]">
+      <h2 className="display text-[1.375rem]/8">Need more than this?</h2>
+      <p className="mt-1 text-muted">
         Open an assistant that has read everything I’ve published here.
       </p>
       <div className="mt-5 flex flex-wrap gap-2">
@@ -196,7 +197,7 @@ function Assistants({ question }: { question?: string }) {
           rel="noopener"
           className={pill}
         >
-          <Icon icon={ClaudeIcon} size={18} />
+          <Icon icon={ClaudeIcon} size={14} />
           Ask Claude
         </a>
         <a
@@ -205,7 +206,7 @@ function Assistants({ question }: { question?: string }) {
           rel="noopener"
           className={pill}
         >
-          <Icon icon={ChatGptIcon} size={18} />
+          <Icon icon={ChatGptIcon} size={14} />
           Ask ChatGPT
         </a>
       </div>

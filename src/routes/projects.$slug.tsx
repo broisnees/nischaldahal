@@ -10,9 +10,9 @@ import { Icon } from "~/components/icon";
 import { InstallCommand } from "~/components/install-command";
 import { ProjectIcon, projectLogo } from "~/components/project-icon";
 import { ProjectList } from "~/components/project-tile";
+import { CATEGORY_ICONS, ItemTags, Tag } from "~/components/tags";
 import { More, PageHeader, pill } from "~/components/list";
 import { MdxBody } from "~/components/mdx";
-import { Contents, Facts } from "~/components/rail";
 import { getStars } from "~/lib/github.functions";
 import { projectContent } from "~/lib/mdx-content";
 import { questionsAbout } from "~/lib/answers";
@@ -177,21 +177,26 @@ function ProjectPage() {
 
   return (
     <article>
-      <PageHeader
-        title={project.name}
-        description={project.description}
-        icon={<ProjectIcon item={project} size={72} />}
-      >
-        <div className="mt-6 flex flex-wrap items-center gap-2">
+      <ProjectIcon
+        item={project}
+        size={64}
+        className="mx-auto mb-6 shadow-raised"
+      />
+      <PageHeader title={project.name} description={project.description}>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           {!isGitHub && (
             <a href={project.href} className={pill}>
               Visit
-              <Icon icon={ArrowUpRight01Icon} size={18} />
+              <Icon
+                icon={ArrowUpRight01Icon}
+                size={14}
+                className="text-muted"
+              />
             </a>
           )}
           {repo && (
             <a href={`https://github.com/${repo}`} className={pill}>
-              <Icon icon={GithubIcon} size={18} />
+              <Icon icon={GithubIcon} size={14} className="text-muted" />
               GitHub
               {/* Streams in after the page; empty for private repos. */}
               {/* Its own boundary: Await adds none for a null fallback, and the
@@ -200,7 +205,7 @@ function ProjectPage() {
                 <Await promise={stars} fallback={null}>
                   {(counts) =>
                     counts[repo] ? (
-                      <span className="flex items-center gap-1 tabular-nums">
+                      <span className="flex items-center gap-1 text-muted tabular-nums">
                         <Icon icon={StarIcon} size={13} />
                         {counts[repo]}
                       </span>
@@ -215,67 +220,60 @@ function ProjectPage() {
               href={`https://www.npmjs.com/package/${project.npm}`}
               className={pill}
             >
-              <Icon icon={NpmIcon} size={18} />
+              <Icon icon={NpmIcon} size={14} className="text-muted" />
               npm
             </a>
           )}
         </div>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-sm text-muted tabular-nums">
+          <Tag
+            icon={CATEGORY_ICONS[project.category]}
+            label={categoryTitle(project.category)}
+          />
+          <ItemTags item={project} />
+          {project.hasWriteup && project.published && (
+            <span>
+              {formatDate(project.published, "long")} · {project.readMinutes}{" "}
+              min read
+            </span>
+          )}
+        </div>
       </PageHeader>
 
-      <div className="with-rail">
-        <div className="rail space-y-10">
-          <Facts
-            facts={[
-              ["Made by", "Nischal Dahal"],
-              ["Type", categoryTitle(project.category)],
-              ["Runs on", project.platforms?.join(", ")],
-              [
-                "Written",
-                project.published && formatDate(project.published, "long"),
-              ],
-            ]}
-          />
-          {project.headings.length > 2 && (
-            <Contents headings={project.headings} bare />
-          )}
-        </div>
-        <div className="min-w-0">
-          {project.install && (
-            <section aria-label="Install" className="mb-10">
-              <h2 className="mb-2 font-[650] text-fg">Install</h2>
-              <InstallCommand command={project.install} />
-            </section>
-          )}
+      {project.install && (
+        <section aria-label="Install" className="mb-12">
+          <h2 className="mb-2 text-sm text-muted">Install</h2>
+          <InstallCommand command={project.install} />
+        </section>
+      )}
 
-          {project.hasWriteup ? (
-            <MdxBody slug={project.slug} kind="projects" />
-          ) : (
-            <p>I haven’t written this one up yet.</p>
-          )}
+      {project.hasWriteup ? (
+        <MdxBody slug={project.slug} kind="projects" />
+      ) : (
+        <p className="text-center text-muted">
+          I haven’t written this one up yet.
+        </p>
+      )}
 
-          {questions.length > 0 && (
-            <section aria-labelledby="questions" className="mt-16">
-              <h2 id="questions" className="display text-3xl">
-                Questions about {project.name}
-              </h2>
-              <dl className="mt-5 space-y-6">
-                {questions.map((q) => (
-                  <div key={q.question}>
-                    <dt className="text-lg/[1.4] font-[650] text-fg">
-                      {q.question}
-                    </dt>
-                    <dd className="mt-1 text-pretty">{q.answer}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          )}
-        </div>
-      </div>
+      {questions.length > 0 && (
+        <section aria-labelledby="questions" className="mt-16">
+          <h2 id="questions" className="display text-[1.375rem]/8">
+            Questions about {project.name}
+          </h2>
+          <dl className="mt-4 space-y-5">
+            {questions.map((q) => (
+              <div key={q.question}>
+                <dt className="font-[550] text-fg">{q.question}</dt>
+                <dd className="mt-1 text-pretty">{q.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       <Related project={project} />
 
-      <footer>
+      <footer className="mt-10">
         <More to="/projects">All projects</More>
       </footer>
     </article>
@@ -295,14 +293,11 @@ function Related({ project }: { project: Item & { slug: string } }) {
   );
   if (related.length === 0) return null;
   return (
-    <section aria-labelledby="related" className="mt-24">
-      <h2 id="related" className="display mb-4 text-3xl">
+    <section aria-labelledby="related" className="mt-16">
+      <h2 id="related" className="mb-1 text-sm font-[550] text-fg">
         More {categoryTitle(project.category).toLowerCase()}
       </h2>
-      <ProjectList
-        items={related}
-        className="grid gap-x-12 gap-y-1 lg:grid-cols-2"
-      />
+      <ProjectList items={related} />
     </section>
   );
 }

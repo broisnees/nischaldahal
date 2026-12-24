@@ -1,67 +1,29 @@
 @import "tailwindcss" source(".");
-@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/inter/opsz.css";
 @import "@fontsource-variable/geist-mono";
 
-/* Shantell Sans at 700, a little informal, cut to Latin: 27 KB. */
-@font-face {
-  font-family: "Shantell Display";
-  src: url("./assets/shantell-sans-display.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-
 /*
- * Black, white, and five live wires. Each section of the site owns one color:
- * the strand of hair on the home page, the header slab, the link underlines.
- * Text on a wire color is always black (8.1:1 at worst, on --wire-projects).
- * Theme is system by default or pinned by data-theme on <html> (cookie, read
- * server-side); color-scheme picks the light-dark() value.
- * `faint` and the wire colors are never text on the page background.
+ * Black, white and grays, no accent color. Theme is system by default
+ * or pinned by data-theme on <html> (cookie, read server-side); color-scheme
+ * picks the light-dark() value.
+ * Text pairs, measured (dark / light):
+ *   fg/bg 20.1 / 19.8 · text/bg 13.1 / 10.7 · muted/bg 6.5 / 5.6
+ *   muted/surface-hover 5.7 / 4.9 · accent is fg
+ * `faint` is decoration only (markers, underlines). Never text.
  */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #000000);
-  --surface: light-dark(#f4f4f4, #121212);
-  --surface-hover: light-dark(#e9e9e9, #1f1f1f);
-  --line: light-dark(#d9d9d9, #2b2b2b);
-  --faint: light-dark(#b5b5b5, #4a4a4a);
-  --muted: light-dark(#5c5c5c, #a0a0a0);
-  --text: light-dark(#262626, #d9d9d9);
-  --fg: light-dark(#000000, #ffffff);
-  --accent: light-dark(#c03a10, #ff7a4d);
-  --hairline: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.12));
+  --surface: light-dark(#f6f7f9, #0b0b0c);
+  --surface-hover: light-dark(#eef0f3, #141416);
+  --line: light-dark(#e4e6ea, #1e1f22);
+  --faint: light-dark(#c4c8cf, #3a3d43);
+  --muted: light-dark(#64686f, #8b8f97);
+  --text: light-dark(#3b3e44, #c9ccd2);
+  --fg: light-dark(#0a0a0b, #fafafa);
+  --accent: var(--fg);
+  --hairline: light-dark(rgb(10 10 11 / 0.08), rgb(250 250 250 / 0.08));
   --image-outline: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
-
-  --wire-projects: #ff7a4d;
-  --wire-writing: #ffd02e;
-  --wire-ask: #5fe08a;
-  --wire-links: #62bbff;
-  --wire-gallery: #ff93cb;
-
-  /* The slab at the top of every page, and what's written on it. */
-  --slab: #000000;
-  --ink: #ffffff;
-  --wire: var(--wire-projects);
-}
-
-[data-zone="projects"] {
-  --wire: var(--wire-projects);
-}
-[data-zone="writing"] {
-  --wire: var(--wire-writing);
-}
-[data-zone="ask"] {
-  --wire: var(--wire-ask);
-}
-[data-zone="links"] {
-  --wire: var(--wire-links);
-}
-[data-zone="gallery"] {
-  --wire: var(--wire-gallery);
-}
-[data-zone]:not([data-zone="home"]) {
-  --slab: var(--wire);
-  --ink: #000000;
 }
 
 :root[data-theme="light"] {
@@ -73,12 +35,10 @@
 }
 
 @theme inline {
-  /* Atkinson for reading, Shantell for titles, Geist Mono for code. */
+  /* Inter for everything you read (the animations.dev feel), Geist Mono for code. */
   --font-sans:
-    "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji";
-  --font-display:
-    "Shantell Display", "Atkinson Hyperlegible Next Variable", sans-serif;
+    "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji";
   --font-mono:
     "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -109,6 +69,9 @@
     text-rendering: geometricPrecision;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Inter's optical sizes: the tight Display cut for headlines, the open
+       text cut for body copy, picked automatically by font size. */
+    font-optical-sizing: auto;
     /* Short and long pages keep the column in the same place. */
     scrollbar-gutter: stable;
   }
@@ -119,8 +82,8 @@
   }
 
   ::selection {
-    background: var(--wire);
-    color: #000000;
+    background: light-dark(rgb(0 0 0 / 0.12), rgb(250 250 250 / 0.2));
+    color: var(--fg);
   }
 
   ::placeholder {
@@ -128,36 +91,37 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--fg);
-    outline-offset: 3px;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
     border-radius: 4px;
   }
 }
 
-/* Titles: Shantell, tight. */
+/* Titles: Inter at 575, tight. */
 @utility display {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 575;
+  letter-spacing: -0.025em;
   color: var(--fg);
 }
 
-/* Inline text link: font-metric underline that fills with the page's wire color on hover. */
+/* Inline text link: font-metric underline that darkens on hover. */
 @utility link {
   color: var(--fg);
   text-decoration-line: underline;
-  text-underline-offset: 0.18em;
-  text-decoration-thickness: 2px;
-  text-decoration-color: var(--wire);
-  text-decoration-skip-ink: none;
-  border-radius: 2px;
-  transition:
-    background-color 150ms ease-out,
-    color 150ms ease-out;
+  text-underline-position: from-font;
+  text-decoration-thickness: from-font;
+  text-decoration-color: var(--faint);
+  transition: text-decoration-color 150ms ease;
 
   &:hover {
-    background: var(--wire);
-    color: #000000;
+    text-decoration-color: var(--accent);
+  }
+}
+
+/* Steps out of the 44rem column to 52rem on roomy screens. */
+@utility wide {
+  @media (min-width: 60rem) {
+    margin-inline: -4rem;
   }
 }
 
@@ -172,8 +136,9 @@
 }
 
 /*
- * Projects directory. Wide screens: a sticky category list beside the
- * projects. Narrow screens: the categories become one swipeable row on top.
+ * Projects directory. Wide screens: a sticky category sidebar beside the list,
+ * the pair stepping out to 58rem. Narrow screens: the categories become one
+ * swipeable row above the list.
  */
 .directory {
   display: grid;
@@ -181,7 +146,8 @@
 
   @media (min-width: 64rem) {
     grid-template-columns: 11.5rem minmax(0, 1fr);
-    gap: 3.5rem;
+    gap: 2.5rem;
+    margin-inline: -7rem;
   }
 }
 
@@ -219,7 +185,7 @@
   padding: 2px 4px;
 }
 
-/* Input shell: soft surface and hairline; a solid ring while focused. */
+/* Input shell: soft surface and hairline; a clear ring while focused. */
 @utility field {
   background: var(--surface);
   box-shadow: var(--shadow-hairline-inset);
@@ -227,374 +193,41 @@
 
   &:focus-within {
     box-shadow:
-      inset 0 0 0 2px var(--fg);
+      inset 0 0 0 1px color-mix(in oklab, var(--accent) 60%, transparent),
+      0 0 0 4px color-mix(in oklab, var(--accent) 16%, transparent);
   }
 }
 
-/*
- * A list row with a light bulb at its end. Pointing at the row switches the
- * bulb on, in the page's wire color, and its light falls across the row. It
- * goes off at once, so moving down a list never leaves a second one lit.
- */
-@utility row {
-  position: relative;
-  isolation: isolate;
-  border-radius: 8px;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -0.5rem -1.25rem;
-    z-index: -1;
-    background: radial-gradient(
-      75% 50% at calc(100% - 2.1rem) 50%,
-      light-dark(color-mix(in srgb, var(--wire) 75%, transparent), color-mix(in srgb, var(--wire) 45%, transparent)),
-      light-dark(color-mix(in srgb, var(--wire) 28%, transparent), color-mix(in srgb, var(--wire) 20%, transparent)) 45%,
-      transparent
-    );
-    mask-image: linear-gradient(to left, transparent, #000 2.5rem);
-    opacity: 0;
-    pointer-events: none;
-  }
-  & .row-bulb {
-    width: 1.625rem;
-    height: 1.625rem;
-    color: var(--muted);
-  }
-
-  &:is(:hover, :focus-visible, :active) {
-    --muted: var(--fg);
-    --bulb-glass: var(--wire);
-    --bulb-rays: 1;
-
-    &::before {
-      opacity: 1;
-      animation: switch-on 260ms linear;
-    }
-  }
-}
-
-/* A bulb catching: a flash, a dip, then steady. */
-@keyframes switch-on {
-  0% {
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.9;
-  }
-  40% {
-    opacity: 0.25;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-/* The page's width and side gutters, shared by header, content and footer. */
-@utility shell {
-  width: 100%;
-  max-width: 68rem;
-  margin-inline: auto;
-  padding-inline: 1.25rem;
-
-  @media (min-width: 40rem) {
-    padding-inline: 2rem;
-  }
-}
-
-/*
- * Reading pages: the text at a readable width, and a rail of facts or contents
- * beside it. On narrow screens the rail comes first, as a compact block.
- */
-.with-rail {
-  display: grid;
-  gap: 2.5rem;
-
-  @media (min-width: 64rem) {
-    grid-template-columns: minmax(0, 43rem) minmax(0, 1fr);
-    gap: 4rem;
-
-    & > .rail {
-      grid-column: 2;
-      grid-row: 1;
-      position: sticky;
-      top: 2rem;
-      align-self: start;
-    }
-  }
-}
-
-/* The filled action. Text color flips with the slab it sits on. */
-@utility button-solid {
+/* The one filled action on a page: a solid pill in the text color. */
+@utility button-accent {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  height: 2.25rem;
+  padding-inline: 1rem;
   border-radius: 999px;
   background: var(--fg);
   color: var(--bg);
-  font-weight: 650;
-  transition: scale 120ms cubic-bezier(0.23, 1, 0.32, 1);
+  font-weight: 575;
+  transition: scale 160ms ease-out;
 
   &:active {
-    scale: 0.97;
+    scale: 0.96;
   }
 }
 
-/*
- * The slab: a full-width block of color under the header and page title. Its
- * bottom edge is a lightning line, cut from the same zigzag as the drawing.
- */
-.slab {
-  background: var(--slab);
-  color: var(--ink);
-}
-
-.slab-edge {
-  display: block;
-  width: 100%;
-  height: clamp(1.25rem, 3.5vw, 3rem);
-  color: var(--slab);
-
-  &[data-top] {
-    rotate: 180deg;
-    margin-top: 0;
-    margin-bottom: -1px;
-  }
-  /* Closes the sub-pixel seam between the slab and the edge. */
-  margin-top: -1px;
-}
-
-/* On the slab, tokens follow the ink so links and focus rings stay visible. */
-.on-slab {
-  --fg: var(--ink);
-  --text: var(--ink);
-  --muted: var(--ink);
-  --bg: var(--slab);
-}
-
-/* The wire color is the slab itself here, so links underline in ink. */
-.on-slab .link {
-  text-decoration-color: currentColor;
-
-  &:hover {
-    background: var(--fg);
-    color: var(--bg);
-  }
-}
-
-/*
- * The character. Each hair is a wire: at rest it's part of the drawing, and
- * when its link is hovered or focused it takes the section's color and jolts.
- */
-.zap {
-  position: relative;
-  width: min(74vw, 43svh, 30rem);
-  container-type: inline-size;
+/* My drawing, filled with the text color so it's right in both themes. */
+.drawing {
   aspect-ratio: 1000 / 1080;
+  background: var(--fg);
+  mask: url("/character.svg") center / contain no-repeat;
 }
 
-.zap svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.zap-hair {
-  transform-box: view-box;
-  fill: #ffffff;
-  transition: fill 150ms ease-out;
-
-  &[data-live="true"] {
-    fill: var(--hair);
-    animation: jolt 260ms steps(2, jump-none);
-  }
-}
-
-@keyframes jolt {
-  0%,
-  50%,
-  100% {
-    transform: none;
-  }
-  25% {
-    transform: rotate(-3.5deg) scale(1.04);
-  }
-  75% {
-    transform: rotate(2.5deg) scale(1.02);
-  }
-}
-
-.zap-eyes {
-  transition: translate 120ms ease-out;
-}
-
-/* Section names at the tips of the hair. */
-.zap-label {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  height: 2.2em;
-  padding-inline: 0.9em;
-  border-radius: 999px;
-  background: var(--hair);
-  color: #000000;
-  font-family: var(--font-display);
-  /* Sized to the drawing, so labels never reach the next hair. */
-  font-size: clamp(0.9375rem, 4.7cqw, 1.375rem);
-  line-height: 1;
-  white-space: nowrap;
-  transition: scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
-
-  &[data-live="true"] {
-    scale: 1.08;
-  }
-  &:active {
-    scale: 0.97;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .zap-hair[data-live="true"] {
-    animation: none;
-  }
-  .zap-eyes,
-  .zap-label {
-    transition: none;
-  }
-  .zap-label[data-live="true"] {
-    scale: none;
-  }
-}
-
-/* The bulb that hangs beside the character: a cord, the glass, and its light. */
-.lamp {
-  --size: clamp(2.5rem, 6vw, 4.25rem);
-  position: absolute;
-  top: 0;
-  left: max(4%, 50% - 27rem);
-
-  &[data-on="true"] {
-    --bulb-glass: var(--wire-writing);
-    --bulb-rays: 1;
-  }
-}
-
-.lamp-light {
-  position: absolute;
-  top: calc(var(--size) * 2.4);
-  left: calc(var(--size) / 2);
-  width: calc(var(--size) * 12);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgb(255 208 46 / 0.5),
-    rgb(255 208 46 / 0.16) 45%,
-    transparent
-  );
-  /* Fades out before the header bar, which would cut it in a straight line. */
-  mask-image: linear-gradient(transparent 30%, #000 50%);
-  opacity: 0;
-  pointer-events: none;
-
-  .lamp[data-on="true"] & {
-    opacity: 1;
-    animation: switch-on 420ms linear;
-  }
-}
-
-.lamp-switch {
-  position: relative;
-  display: block;
-  width: var(--size);
-  cursor: pointer;
-  color: #ffffff;
-  transform-origin: top;
-
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    &:hover {
-      animation: sway 900ms ease-in-out;
-    }
-  }
-}
-
-.lamp-cord {
-  display: block;
-  width: 3px;
-  height: calc(var(--size) * 1.7);
-  margin-inline: auto;
-  background: currentColor;
-}
-
-/* Hangs by its screw cap. */
-.lamp-bulb {
-  width: 100%;
-  margin-top: -5%;
-  rotate: 180deg;
-}
-
-@keyframes sway {
-  25% {
-    transform: rotate(5deg);
-  }
-  50% {
-    transform: rotate(-3.5deg);
-  }
-  75% {
-    transform: rotate(1.5deg);
-  }
-}
-
-/* The character with an idea, standing on the edge of a section's header. */
-.header-figure {
-  --bulb-glass: #ffffff;
-  --bulb-rays: 1;
-  position: absolute;
-  right: 1.25rem;
-  bottom: -0.5rem;
-  display: none;
-
-  & img {
-    width: auto;
-    height: 14.5rem;
-  }
-  & svg {
-    position: absolute;
-    top: -0.75rem;
-    left: -2.75rem;
-    width: 3.75rem;
-    color: var(--ink);
-    animation: switch-on 420ms linear;
-  }
-
-  @media (min-width: 56rem) {
-    display: block;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lamp-light,
-  .header-figure svg,
-  .row::before {
-    animation: none !important;
-  }
-}
-
-/* The name the character stands on: as wide as the screen allows. */
-.home-name {
-  font-size: min(14vw, 13.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-}
-
-/* Long-form body. Plain text, bright emphasis, hand-drawn headings. */
+/* Long-form body. Gray text, bright emphasis, tight semibold headings. */
 .post {
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
   color: var(--text);
   overflow-wrap: break-word;
 
@@ -605,8 +238,7 @@
   & h1,
   & h2,
   & h3 {
-    font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 575;
     color: var(--fg);
     line-height: 1.25;
     letter-spacing: -0.025em;
@@ -631,7 +263,7 @@
 
   & h4 {
     color: var(--fg);
-    font-weight: 650;
+    font-weight: 575;
     margin-top: 1.75em;
   }
 
@@ -642,7 +274,16 @@
   }
 
   & a {
-    @apply link;
+    color: var(--fg);
+    text-decoration-line: underline;
+    text-underline-position: from-font;
+    text-decoration-thickness: from-font;
+    text-decoration-color: var(--faint);
+    transition: text-decoration-color 150ms ease;
+  }
+
+  & a:hover {
+    text-decoration-color: var(--accent);
   }
 
   & h2 a,
@@ -653,7 +294,7 @@
 
   & strong {
     color: var(--fg);
-    font-weight: 650;
+    font-weight: 575;
   }
 
   & ul,
@@ -678,7 +319,7 @@
   }
 
   & blockquote {
-    border-left: 6px solid var(--wire);
+    border-left: 2px solid var(--accent);
     padding-left: 1em;
     color: var(--fg);
   }
@@ -722,7 +363,7 @@
 
   & th {
     color: var(--fg);
-    font-weight: 650;
+    font-weight: 575;
   }
 
   & :not(pre) > code {
@@ -803,12 +444,24 @@
   }
 }
 
-/* <Callout> in MDX: a quiet aside with a wire-colored edge. */
+/*
+ * Wide blocks: on roomy screens code and lone images step out of the 44rem
+ * column to 52rem, so code wraps less and screenshots read bigger. Tables stay
+ * in the column so they line up with the text around them.
+ */
+@media (min-width: 60rem) {
+  .post .code-figure,
+  .post > p:has(> img:only-child) {
+    margin-inline: -4rem;
+  }
+}
+
+/* <Callout> in MDX: a quiet aside with an accent edge. */
 .post .callout {
   border-radius: 12px;
   background: var(--surface);
   box-shadow: var(--shadow-hairline-inset);
-  border-left: 6px solid var(--wire);
+  border-left: 2px solid var(--accent);
   padding: 0.875rem 1rem;
 
   & > * + * {
@@ -818,20 +471,20 @@
 
 .post .callout-title {
   color: var(--fg);
-  font-weight: 650;
+  font-weight: 575;
 }
 
 /* Safis figures (@safis/react) in my palette and type. The canvas reads these
    as plain colors, so each theme gets literal values, not light-dark(). */
 .post .safis {
   --bg: #ffffff;
-  --ink: #000000;
-  --muted: #5c5c5c;
+  --ink: #0a0a0b;
+  --muted: #64686f;
   --faint: #c4c8cf;
   --grid: #f0f1f3;
   --rule: #e4e6ea;
-  --brass: #c03a10;
-  --font-text: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+  --brass: #b5502f;
+  --font-text: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-text);
   --font-display: var(--font-text);
   --font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
@@ -840,23 +493,23 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .post .safis {
     --bg: #000000;
-    --ink: #ffffff;
-    --muted: #a0a0a0;
+    --ink: #fafafa;
+    --muted: #8b8f97;
     --faint: #3a3d43;
     --grid: #121315;
     --rule: #1e1f22;
-    --brass: #ff7a4d;
+    --brass: #d97757;
   }
 }
 
 :root[data-theme="dark"] .post .safis {
   --bg: #000000;
-  --ink: #ffffff;
-  --muted: #a0a0a0;
+  --ink: #fafafa;
+  --muted: #8b8f97;
   --faint: #3a3d43;
   --grid: #121315;
   --rule: #1e1f22;
-  --brass: #ff7a4d;
+  --brass: #d97757;
 }
 
 /* Safis prose controls (<Scrub>, <SetLink>, <Term>) live in my own prose,
@@ -944,7 +597,6 @@
 .full-bleed {
   --full: calc(100vw - var(--sbw, 0px));
   width: var(--full);
-  max-width: none;
   margin-inline: calc(50% - var(--full) / 2);
 }
 
@@ -1044,12 +696,6 @@
  * and lift. Visibility flips after the fade so it stays out of the tab order.
  */
 .say-hi {
-  /* Opens over a slab, so it takes the page's own colors back. */
-  --fg: light-dark(#000000, #ffffff);
-  --text: light-dark(#262626, #d9d9d9);
-  --muted: light-dark(#5c5c5c, #a0a0a0);
-  --bg: light-dark(#ffffff, #000000);
-  color: var(--text);
   transform-origin: top right;
   box-shadow:
     0 0 0 1px var(--hairline),

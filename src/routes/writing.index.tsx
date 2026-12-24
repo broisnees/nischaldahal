@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
-import { PageHeader, RowBody, rowClass } from "~/components/list";
+import { metaClass, PageHeader, RowBody, rowClass } from "~/components/list";
 import { SearchField } from "~/components/search-field";
 import { listPosts } from "~/lib/posts.functions";
 import { absolute, AUTHOR, breadcrumbs, jsonLd, PERSON, seo } from "~/lib/seo";
@@ -68,7 +68,6 @@ function Writing() {
   return (
     <>
       <PageHeader
-        figure
         title="Writing"
         description={
           <>
@@ -97,8 +96,8 @@ function Writing() {
       )}
 
       {[...years].map(([year, group]) => (
-        <section key={year} className="mt-12">
-          <h2 className="display mb-2 text-3xl">{year}</h2>
+        <section key={year} className="mt-8">
+          <h2 className={`mb-2 text-muted ${metaClass}`}>{year}</h2>
           <ul>
             {group.map((post) => (
               <li key={post.slug}>
@@ -109,7 +108,6 @@ function Writing() {
                 >
                   <RowBody
                     title={post.title}
-                    description={post.description}
                     detail={post.date && formatDate(post.date)}
                   />
                 </Link>

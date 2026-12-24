@@ -1,9 +1,12 @@
-import { NpmIcon, StarIcon } from "@hugeicons/core-free-icons";
+import {
+  ArrowRight01Icon,
+  NpmIcon,
+  StarIcon,
+} from "@hugeicons/core-free-icons";
 import { Await, Link } from "@tanstack/react-router";
 import { Suspense } from "react";
 import { type Item, repoOf, slugOf } from "~/lib/site";
 import { cn } from "~/lib/utils";
-import { Bulb } from "./bulb";
 import { Icon } from "./icon";
 import { ProjectIcon } from "./project-icon";
 import { PLATFORM_ICONS } from "./tags";
@@ -40,30 +43,25 @@ function Runs({ item }: { item: Item }) {
 export function ProjectRow({
   item,
   stars,
-  simple = false,
 }: {
   item: Item;
   stars?: Promise<Record<string, number>>;
-  /** Leaves out the platform icons. */
-  simple?: boolean;
 }) {
   const repo = repoOf(item);
   return (
     <Link
       to="/projects/$slug"
       params={{ slug: slugOf(item) }}
-      className="row flex items-start gap-4 py-3"
+      className="group -mx-3 flex items-center gap-3.5 rounded-xl px-3 py-2.5 transition-[background-color] duration-150 ease-out hover:bg-surface-hover"
     >
-      <ProjectIcon item={item} size={48} />
+      <ProjectIcon item={item} size={40} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-lg/[1.4] font-[650] text-fg">
-          {item.name}
-        </span>
-        <span className="line-clamp-2 block text-base/[1.4] text-pretty text-muted">
+        <span className="block truncate font-[550] text-fg">{item.name}</span>
+        <span className="line-clamp-2 block text-sm/[1.45] text-pretty text-muted">
           {item.description}
         </span>
       </span>
-      <span className="hidden h-12 shrink-0 items-center gap-3 empty:hidden sm:flex">
+      <span className="hidden shrink-0 items-center gap-3 sm:flex">
         {repo && stars && (
           // Its own boundary: Await adds none for a null fallback, and the
           // whole page would hide while the stars load.
@@ -83,10 +81,12 @@ export function ProjectRow({
             </Await>
           </Suspense>
         )}
-        {!simple && <Runs item={item} />}
-      </span>
-      <span className="grid h-12 place-items-center">
-        <Bulb className="row-bulb" />
+        <Runs item={item} />
+        <Icon
+          icon={ArrowRight01Icon}
+          size={15}
+          className="text-faint transition-[color,translate] duration-150 ease-out group-hover:translate-x-0.5 group-hover:text-accent"
+        />
       </span>
     </Link>
   );
@@ -95,19 +95,17 @@ export function ProjectRow({
 export function ProjectList({
   items,
   stars,
-  simple,
   className,
 }: {
   items: Item[];
   stars?: Promise<Record<string, number>>;
-  simple?: boolean;
   className?: string;
 }) {
   return (
     <ul className={cn("flex flex-col", className)}>
       {items.map((item) => (
         <li key={item.name}>
-          <ProjectRow item={item} stars={stars} simple={simple} />
+          <ProjectRow item={item} stars={stars} />
         </li>
       ))}
     </ul>
