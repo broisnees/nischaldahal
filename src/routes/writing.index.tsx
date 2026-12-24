@@ -6,7 +6,6 @@ import { listPosts } from "~/lib/posts.functions";
 import { absolute, AUTHOR, breadcrumbs, jsonLd, PERSON, seo } from "~/lib/seo";
 import { formatDate } from "~/lib/site";
 
-// `/writing?q=payment` filters the list. Anything malformed is dropped, not an error.
 const searchSchema = z.object({
   q: z.string().trim().max(60).optional().catch(undefined),
 });
@@ -18,7 +17,16 @@ export const Route = createFileRoute("/writing/")({
     ...seo({
       title: "Writing",
       description:
-        "Posts by Nischal Dahal on fast interfaces, AI agents, payments in Nepal (Khalti, eSewa), React Router, Cloudflare Workers and deployment.",
+        "Technical articles by Nischal Dahal on fast interfaces, AI agents, Markdown for agents, Nepal payment gateways (Khalti, eSewa), React Router, Cloudflare Workers, and deployment.",
+      keywords: [
+        "Nischal Dahal writing",
+        "AI agents",
+        "eSewa payment gateway",
+        "Khalti payment gateway",
+        "Cloudflare Workers",
+        "React Router",
+        "system architecture",
+      ],
       path: "/writing",
       markdown: true,
     }),
@@ -71,7 +79,7 @@ function Writing() {
         title="Writing"
         description={
           <>
-            Notes on things I built and figured out.{" "}
+            Notes on engineering, tools, and systems.{" "}
             <a href="/blogs.rss" className="link">
               RSS
             </a>
@@ -80,7 +88,7 @@ function Writing() {
         }
         aside={`${posts.length} posts`}
       >
-        <div className="mt-8">
+        <div className="mt-5">
           <SearchField
             label="Filter posts"
             defaultValue={q}
@@ -95,13 +103,13 @@ function Writing() {
       </PageHeader>
 
       {years.size === 0 && (
-        <p className="mt-8 text-muted">Nothing matches “{q}”.</p>
+        <p className="text-sm text-muted">Nothing matches “{q}”.</p>
       )}
 
       {[...years].map(([year, group]) => (
-        <section key={year} className="split mt-12">
-          <h2 className="display text-xl/7 tabular-nums">{year}</h2>
-          <ul className="-mt-2.5">
+        <section key={year} className="mb-8 last:mb-0">
+          <h2 className="label mb-2 tabular-nums">{year}</h2>
+          <ul className="divide-y divide-line border-y border-line">
             {group.map((post) => (
               <li key={post.slug}>
                 <Link

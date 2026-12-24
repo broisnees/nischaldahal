@@ -1,25 +1,26 @@
 import type { ReactNode } from "react";
 
-/** Links to each section of a long page, for the label column. */
+/** Compact inline jump strip for long posts or project write-ups. */
 export function Contents({
   headings,
 }: {
   headings: { id: string; text: string }[];
 }) {
-  // Short pages don't need it; the empty column keeps the text in place.
-  if (headings.length < 3) return <div className="max-lg:hidden" />;
+  if (headings.length < 3) return null;
   return (
-    // Phones get the text right away; the list only earns its place beside it.
-    <nav aria-labelledby="contents" className="text-sm max-lg:hidden">
-      <h2 id="contents" className="mb-1.5 font-[550] text-fg">
+    <nav
+      aria-labelledby="contents"
+      className="mb-7 border-b border-line pb-4 text-[0.8125rem]"
+    >
+      <h2 id="contents" className="label mb-2">
         On this page
       </h2>
-      <ul>
+      <ul className="flex flex-wrap gap-x-4 gap-y-1">
         {headings.map((h) => (
           <li key={h.id}>
             <a
               href={`#${h.id}`}
-              className="block py-1 leading-[1.4] text-muted transition-[color] duration-150 ease-out hover:text-fg"
+              className="text-muted transition-[color] duration-150 ease-out hover:text-fg"
             >
               {h.text}
             </a>
@@ -30,23 +31,22 @@ export function Contents({
   );
 }
 
-/** Name and value pairs; ones without a value are left out. */
+/** Compact inline metadata strip; empty entries are omitted. */
 export function Facts({
   facts,
 }: {
   facts: [name: string, value: ReactNode][];
 }) {
+  const entries = facts.filter(([, value]) => Boolean(value));
+  if (entries.length === 0) return null;
   return (
-    <dl className="flex flex-wrap gap-x-8 gap-y-3 text-sm lg:flex-col">
-      {facts.map(
-        ([name, value]) =>
-          value && (
-            <div key={name}>
-              <dt className="text-muted">{name}</dt>
-              <dd className="font-[550] text-fg">{value}</dd>
-            </div>
-          ),
-      )}
+    <dl className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs">
+      {entries.map(([name, value]) => (
+        <div key={name} className="flex items-baseline gap-1.5">
+          <dt className="text-muted">{name}</dt>
+          <dd className="font-[550] text-fg">{value}</dd>
+        </div>
+      ))}
     </dl>
   );
 }

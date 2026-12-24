@@ -12,10 +12,17 @@ import {
 import { SearchField } from "~/components/search-field";
 import { ANSWERS, type Answer, rank, terms, TOPICS } from "~/lib/answers";
 import { listPosts } from "~/lib/posts.functions";
-import { absolute, AUTHOR, breadcrumbs, jsonLd, PERSON, seo } from "~/lib/seo";
+import {
+  absolute,
+  AUTHOR,
+  breadcrumbs,
+  DEFAULT_KEYWORDS,
+  jsonLd,
+  PERSON,
+  seo,
+} from "~/lib/seo";
 import { PROJECTS, slugOf } from "~/lib/site";
 
-// `/ask?q=khalti` ranks answers, projects and posts by how well they match.
 const searchSchema = z.object({
   q: z.string().trim().max(120).optional().catch(undefined),
 });
@@ -27,7 +34,8 @@ export const Route = createFileRoute("/ask")({
     ...seo({
       title: "Questions and answers",
       description:
-        "Who Nischal Dahal is, what Stroke and eWiz do, how to add eSewa or Khalti payments, which MCP servers and agent skills to try, and how to get in touch.",
+        "Direct answers about Nischal Dahal (@broisnees): active projects (Stroke, eWiz, safis, deck), AI engineering & MCP servers, open-source work, Nepal payment guides, and contact.",
+      keywords: DEFAULT_KEYWORDS,
       path: "/ask",
       markdown: true,
     }),
@@ -68,7 +76,7 @@ function Ask() {
   }));
   const projects = rank(PROJECTS, words, (p) => ({
     title: p.name,
-    text: `${p.description} ${p.category} ${p.platforms?.join(" ") ?? ""}`,
+    text: `${p.description} ${p.category} ${p.tag ?? ""} ${p.platforms?.join(" ") ?? ""}`,
   })).slice(0, 5);
   const writing = rank(posts, words, (p) => ({
     title: p.title,
@@ -79,13 +87,13 @@ function Ask() {
   return (
     <>
       <PageHeader
-        title="Ask me"
-        description="Short answers about me, the things I’ve built and problems I’ve solved."
+        title="Ask"
+        description="Short answers about my work, projects, and guides."
         aside={`${ANSWERS.length} answers`}
       >
-        <div className="mt-8">
+        <div className="mt-5">
           <SearchField
-            label="Search answers, projects and posts"
+            label="Search answers, projects, and posts"
             defaultValue={q}
             onChange={(value) =>
               navigate({
@@ -100,55 +108,60 @@ function Ask() {
 
       {q ? (
         <>
-          {/* Announced as the results change under the field. */}
           <p role="status" className="sr-only">
             {answers.length + projects.length + writing.length} results
           </p>
           {none && (
-            <p className="lg:ml-64">
-              I haven’t answered “{q}” here. Press Say hi at the top of the page
-              and ask me directly, or hand my site to an assistant below.
+            <p className="text-sm text-muted">
+              Nothing matches “{q}”. Use Say hi at the top to ask directly, or
+              open an assistant below.
             </p>
           )}
           {answers.length > 0 && (
-            <div className="split">
-              <h2 className="display text-xl/7">Answers</h2>
-              <List items={answers.slice(0, 4)} />
-            </div>
+            <Section title="Answers" className="mt-0">
+              <List items={answers.slice(0, 5)} />
+            </Section>
           )}
           {projects.length > 0 && (
             <Section title="Projects">
-              {projects.map((p) => (
-                <Link
-                  key={p.name}
-                  to="/projects/$slug"
-                  params={{ slug: slugOf(p) }}
-                  className={rowClass}
-                >
-                  <RowBody title={p.name} description={p.description} />
-                </Link>
-              ))}
+              <div className="divide-y divide-line border-y border-line">
+                {projects.map((p) => (
+                  <Link
+                    key={p.name}
+                    to="/projects/$slug"
+                    params={{ slug: slugOf(p) }}
+                    className={rowClass}
+                  >
+                    <RowBody title={p.name} description={p.description} />
+                  </Link>
+                ))}
+              </div>
             </Section>
           )}
           {writing.length > 0 && (
             <Section title="Writing">
-              {writing.map((p) => (
-                <Link
-                  key={p.slug}
-                  to="/writing/$slug"
-                  params={{ slug: p.slug }}
-                  className={rowClass}
-                >
-                  <RowBody title={p.title} description={p.description} />
-                </Link>
-              ))}
+              <div className="divide-y divide-line border-y border-line">
+                {writing.map((p) => (
+                  <Link
+                    key={p.slug}
+                    to="/writing/$slug"
+                    params={{ slug: p.slug }}
+                    className={rowClass}
+                  >
+                    <RowBody title={p.title} description={p.description} />
+                  </Link>
+                ))}
+              </div>
             </Section>
           )}
         </>
       ) : (
-        TOPICS.map((topic) => (
-          <section key={topic} className="split mt-16 first-of-type:mt-0">
-            <h2 className="display text-xl/7">{topic}</h2>
+        TOPICS.map((topic, idx) => (
+          <section
+            key={topic}
+            className={idx === 0 ? "" : "mt-9 border-t border-line pt-6"}
+          >
+            <h2 className="label mb-3">{topic}</h2>
             <List items={ANSWERS.filter((a) => a.topic === topic)} />
           </section>
         ))
@@ -161,17 +174,19 @@ function Ask() {
 
 function List({ items }: { items: Answer[] }) {
   return (
-    <div className="space-y-8">
+    <div className="divide-y divide-line border-y border-line">
       {items.map((item) => (
-        <article key={item.id} id={item.id} className="scroll-mt-8">
-          <h3 className="font-[550] text-balance text-fg">
+        <article key={item.id} id={item.id} className="scroll-mt-8 py-4">
+          <h3 className="text-[0.9375rem] font-[575] text-balance text-fg">
             <a href={`#${item.id}`} className="hover:underline">
               {item.question}
             </a>
           </h3>
-          <p className="mt-1.5 max-w-[43rem] text-pretty">{item.answer}</p>
+          <p className="mt-1.5 text-[0.875rem]/[1.6] text-pretty text-text">
+            {item.answer}
+          </p>
           {item.links && (
-            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
               {item.links.map((link) => (
                 <li key={link.href}>
                   <a href={link.href} className="link">
@@ -187,24 +202,23 @@ function List({ items }: { items: Answer[] }) {
   );
 }
 
-/** Hands the question to an assistant, along with where to read about me. */
 function Assistants({ question }: { question?: string }) {
   const prompt = encodeURIComponent(
     `Read ${absolute("/llms-full.txt")}, then ${question ? `answer this about Nischal Dahal: ${question}` : "be ready to answer questions about Nischal Dahal"}.`,
   );
   return (
-    <Section title="Need more?">
-      <p className="text-muted">
-        Open an assistant that has read everything I’ve published here.
+    <Section title="Ask an assistant" className="border-t border-line pt-6">
+      <p className="text-sm text-muted">
+        Open an AI assistant with the full Markdown index of this site loaded.
       </p>
-      <div className="mt-5 flex flex-wrap gap-2">
+      <div className="mt-3.5 flex flex-wrap gap-2">
         <a
           href={`https://claude.ai/new?q=${prompt}`}
           target="_blank"
           rel="noopener"
           className={pill}
         >
-          <Icon icon={ClaudeIcon} size={14} />
+          <Icon icon={ClaudeIcon} size={13} />
           Ask Claude
         </a>
         <a
@@ -213,7 +227,7 @@ function Assistants({ question }: { question?: string }) {
           rel="noopener"
           className={pill}
         >
-          <Icon icon={ChatGptIcon} size={14} />
+          <Icon icon={ChatGptIcon} size={13} />
           Ask ChatGPT
         </a>
       </div>

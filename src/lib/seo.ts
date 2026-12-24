@@ -5,6 +5,29 @@ const HANDLE = "@broisnees";
 /** 1200x630 card for pages without their own; built by `bun run og`. */
 const DEFAULT_IMAGE = "/og/default.png";
 
+export const DEFAULT_KEYWORDS = [
+  "Nischal Dahal",
+  "broisnees",
+  "AI engineer",
+  "system architect",
+  "solution engineer",
+  "product engineer",
+  "open source contributor",
+  "software engineer Nepal",
+  "Kathmandu",
+  "MCP servers",
+  "AI coding agents",
+  "developer tools",
+  "desktop apps",
+  "Stroke database client",
+  "eWiz",
+  "safis",
+  "TypeScript",
+  "Rust",
+  "React",
+  "Cloudflare Workers",
+];
+
 export function absolute(path: string) {
   return new URL(path, SITE_URL).href;
 }
@@ -22,6 +45,7 @@ type Seo = {
   image?: string;
   imageAlt?: string;
   modifiedTime?: string;
+  keywords?: string[];
   /** The page has a Markdown version at `path` + ".md" ("/index.md" for home). */
   markdown?: boolean;
   /** Keep thin pages (e.g. a project with no write-up yet) out of search. */
@@ -36,6 +60,7 @@ export function seo({
   type = "website",
   publishedTime,
   modifiedTime,
+  keywords,
   markdown = false,
   image = DEFAULT_IMAGE,
   imageAlt,
@@ -43,22 +68,24 @@ export function seo({
 }: Seo) {
   const fullTitle = title
     ? `${title} | ${NAME}`
-    : `${NAME} · System architect in Kathmandu`;
+    : `${NAME} — AI Engineer, System Architect & Product Engineer`;
   const url = absolute(path);
   const imageUrl = absolute(image);
   const alt = imageAlt ?? title ?? NAME;
+  const keywordList = keywords?.length ? keywords : DEFAULT_KEYWORDS;
 
   return {
     meta: [
       { title: fullTitle },
       { name: "description", content: description },
+      { name: "keywords", content: keywordList.join(", ") },
       { name: "author", content: NAME },
       {
         name: "robots",
         // Let search and AI overviews quote as much as they need, with a big image.
         content: noindex
           ? "noindex, follow"
-          : "index, follow, max-snippet:-1, max-image-preview:large",
+          : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
       },
       { property: "og:type", content: type },
       { property: "og:site_name", content: NAME },
@@ -122,29 +149,97 @@ export const PERSON = {
   "@type": "Person",
   "@id": PERSON_ID,
   name: NAME,
-  alternateName: ["broisnees", "broisnischal"],
+  alternateName: ["broisnees", "broisnischal", "neeswebservice"],
   url: SITE_URL,
+  mainEntityOfPage: SITE_URL,
   image: absolute("/avatar.jpg"),
   description:
-    "System architect and AI engineer in Kathmandu, Nepal. Builds desktop apps, developer tools, MCP servers and agent skills.",
-  jobTitle: "System architect",
+    "Nischal Dahal (@broisnees) is an AI engineer, system architect, solution engineer, product engineer, and open-source contributor based in Kathmandu, Nepal. Creator of Stroke, eWiz, safis, deck, panespace, MCP servers, and developer tools.",
+  jobTitle: [
+    "AI Engineer",
+    "System Architect",
+    "Solution Engineer",
+    "Product Engineer",
+    "Open Source Contributor",
+  ],
+  hasOccupation: [
+    {
+      "@type": "Occupation",
+      name: "AI Engineer",
+      description:
+        "Builds Model Context Protocol (MCP) servers, AI coding agent skills, LLM workflow tools, and agentic developer infrastructure.",
+      skills:
+        "Model Context Protocol, AI Agents, Claude Code Skills, LLM Tooling, Prompt Engineering",
+    },
+    {
+      "@type": "Occupation",
+      name: "System Architect",
+      description:
+        "Designs full-stack architectures, database clients, high-throughput interfaces, edge systems on Cloudflare Workers, and Kubernetes deployments.",
+      skills:
+        "Distributed Systems, Database Architecture, Cloudflare Workers, Kubernetes, TypeScript, Rust, Go",
+    },
+    {
+      "@type": "Occupation",
+      name: "Solution Engineer",
+      description:
+        "Designs and ships end-to-end technical integrations including Nepali payment gateways (eSewa, Khalti, Fonepay, connectIPS), self-hosted CI runners, and enterprise tooling.",
+      skills:
+        "Technical Architecture, API Integration, Payment Gateways, DevOps, Developer Platforms",
+    },
+    {
+      "@type": "Occupation",
+      name: "Product Engineer",
+      description:
+        "Designs, engineers, and ships cross-platform desktop and native macOS products including Stroke, eWiz, deck, panespace, decibel, and A1Edit.",
+      skills:
+        "Product Design, macOS Development, Desktop Apps, Tauri, Swift, React, UX Engineering",
+    },
+    {
+      "@type": "Occupation",
+      name: "Open Source Contributor",
+      description:
+        "Maintains 45+ open-source repositories, npm libraries, MCP servers, developer CLIs, and agent skills under @broisnees.",
+      skills:
+        "Open Source Maintenance, npm Packages, CLI Tools, Developer Experience, Documentation",
+    },
+  ],
   email: "mailto:broisnees@gmail.com",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Kathmandu",
+    addressRegion: "Bagmati",
     addressCountry: "NP",
   },
   knowsAbout: [
+    "AI Engineering",
+    "Systems Architecture",
+    "Solutions Engineering",
+    "Product Engineering",
+    "Open Source Software",
+    "Model Context Protocol (MCP)",
+    "AI Coding Agents",
+    "Generative Engine Optimization (GEO)",
     "TypeScript",
+    "Rust",
+    "Swift",
+    "Go",
     "React",
     "Node.js",
+    "Tauri",
     "Flutter",
+    "PostgreSQL",
+    "SQLite",
+    "DuckDB",
+    "ClickHouse",
     "Kubernetes",
     "Cloudflare Workers",
-    "Model Context Protocol",
-    "Desktop apps",
-    "AI agents",
-    "Nepali payment gateways",
+    "macOS Applications",
+    "Desktop Applications",
+    "Developer Tools",
+    "Nepali Payment Gateways",
+    "eSewa",
+    "Khalti",
   ],
   sameAs: [
     "https://github.com/broisnees",
@@ -153,6 +248,7 @@ export const PERSON = {
     "https://linkedin.com/in/broisnischal",
     "https://www.npmjs.com/~neeswebservice",
     "https://pub.dev/publishers/nischal-dahal.com.np/packages",
+    "https://gist.github.com/broisnees",
   ],
 };
 
@@ -161,9 +257,19 @@ export const WEBSITE = {
   "@id": WEBSITE_ID,
   url: SITE_URL,
   name: NAME,
-  description: "Projects and writing by Nischal Dahal, a system architect.",
+  alternateName: "broisnees",
+  description:
+    "Projects, open-source tools, and technical writing by Nischal Dahal — AI engineer, system architect, solution engineer, and product engineer.",
   inLanguage: "en",
   publisher: { "@id": PERSON_ID },
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${SITE_URL}/ask?q={search_term_string}`,
+    },
+    "query-input": "required name=search_term_string",
+  },
 };
 
 export const AUTHOR = { "@id": PERSON_ID };

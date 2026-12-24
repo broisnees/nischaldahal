@@ -9,7 +9,13 @@ export const PLATFORMS: Platform[] = [
 ];
 
 export type Category =
-  "apps" | "tools" | "mcp" | "skills" | "npm" | "extensions" | "setup";
+  | "apps"
+  | "tools"
+  | "mcp"
+  | "skills"
+  | "npm"
+  | "extensions"
+  | "setup";
 
 /** Every project sits in exactly one of these; the filter on /projects is one each. */
 export const CATEGORIES: {
@@ -24,37 +30,37 @@ export const CATEGORIES: {
     id: "tools",
     title: "Developer tools",
     label: "Tools",
-    blurb: "CLIs and things that live in the terminal.",
+    blurb: "CLIs and terminal utilities.",
   },
   {
     id: "mcp",
     title: "MCP servers",
     label: "MCP",
-    blurb: "Tools that give AI agents new abilities.",
+    blurb: "Tools that extend AI agents.",
   },
   {
     id: "skills",
     title: "Agent skills",
     label: "Skills",
-    blurb: "Skills and plugins for Claude Code and other agents.",
+    blurb: "Skills and plugins for coding agents.",
   },
   {
     id: "npm",
     title: "npm packages",
     label: "npm",
-    blurb: "Libraries to build on, published on npm.",
+    blurb: "Published libraries on npm.",
   },
   {
     id: "extensions",
     title: "Browser extensions",
     label: "Extensions",
-    blurb: "Extensions for Chromium browsers, and a template to build one.",
+    blurb: "Chromium extensions and starter template.",
   },
   {
     id: "setup",
     title: "Setup",
     label: "Setup",
-    blurb: "My machine, keyboard, and agent setup.",
+    blurb: "Machine, keyboard, and agent setup.",
   },
 ];
 
@@ -65,6 +71,8 @@ export type Item = {
   /** Where the product lives: its site, or the repo when there's no site. */
   href: string;
   description: string;
+  /** Short 1-2 word domain label shown beside active/selected work. */
+  tag?: string;
   /** owner/name on GitHub, when `href` points somewhere else. */
   repo?: string;
   category: Category;
@@ -73,6 +81,8 @@ export type Item = {
   install?: string;
   /** Package name on npm (published by me). */
   npm?: string;
+  /** Currently active focus on the home page. */
+  active?: boolean;
   /** Shown on the home page. */
   featured?: boolean;
 };
@@ -85,8 +95,11 @@ export const PROJECTS: Item[] = [
     name: "stroke.click",
     slug: "stroke",
     href: "https://stroke.click",
-    description: "A desktop database client for macOS, Windows and Linux.",
+    description:
+      "Desktop database client for Postgres, MySQL, SQLite, DuckDB, and more, with built-in MCP.",
+    tag: "Database",
     category: "apps",
+    active: true,
     featured: true,
     platforms: ["macOS", "Windows", "Linux"],
   },
@@ -95,8 +108,10 @@ export const PROJECTS: Item[] = [
     slug: "ewiz",
     href: "https://ewiz.app",
     description:
-      "Menu bar battery care for Apple silicon Macs: a charge limit that holds even asleep, and heat-aware charging.",
+      "Apple silicon battery care with sleep-safe charge limits and thermal pause.",
+    tag: "macOS",
     category: "apps",
+    active: true,
     featured: true,
     platforms: ["macOS"],
   },
@@ -106,7 +121,8 @@ export const PROJECTS: Item[] = [
     href: "https://a1edit.app",
     repo: "panelab/a1edit",
     description:
-      "A free, open-source video editor that works the way Premiere Pro does.",
+      "Open-source cross-platform video editor modeled on Premiere Pro.",
+    tag: "Video editor",
     category: "apps",
     platforms: ["macOS", "Windows", "Linux"],
     install: "curl -fsSL https://a1edit.app/install.sh | sh",
@@ -115,8 +131,10 @@ export const PROJECTS: Item[] = [
     name: "deck",
     href: gh("deck"),
     description:
-      "Terminals, a browser and your coding agents in one native Mac window.",
+      "Terminals, browser, and coding agents inside one native Mac workspace.",
+    tag: "Workspace",
     category: "apps",
+    active: true,
     featured: true,
     platforms: ["macOS"],
   },
@@ -124,7 +142,8 @@ export const PROJECTS: Item[] = [
     name: "decibel",
     href: gh("decibel"),
     description:
-      "Volume boost, a 10-band EQ, per-app volume and media controls in the Mac menu bar.",
+      "Per-app volume, 10-band EQ, and media controls in the Mac menu bar.",
+    tag: "Audio",
     category: "apps",
     featured: true,
     platforms: ["macOS"],
@@ -132,15 +151,14 @@ export const PROJECTS: Item[] = [
   {
     name: "cool-notch",
     href: gh("cool-notch"),
-    description: "Live activities, HUDs and widgets in the MacBook notch.",
+    description: "Live activities, HUDs, and widgets in the MacBook notch.",
     category: "apps",
     platforms: ["macOS"],
   },
   {
     name: "claudebot",
     href: gh("claudebot"),
-    description:
-      "A pixel desktop pet modeled on Clawd, the critter from Claude Code.",
+    description: "Pixel desktop pet modeled on Clawd from Claude Code.",
     category: "apps",
     platforms: ["macOS", "Windows", "Linux"],
   },
@@ -150,7 +168,7 @@ export const PROJECTS: Item[] = [
     href: "https://pool.ewiz.app",
     repo: "broisnees/pool",
     description:
-      "Online 8-ball pool in the browser: quick match, private rooms or a bot.",
+      "Online 8-ball pool in the browser with quick match, private rooms, and a bot.",
     category: "apps",
     platforms: ["Web"],
   },
@@ -158,7 +176,7 @@ export const PROJECTS: Item[] = [
     name: "commit-rank",
     href: gh("commit-rank"),
     description:
-      "GitHub leaderboards: commits, pull requests and reviews ranked by country.",
+      "GitHub leaderboards ranking commits, PRs, and reviews by country.",
     category: "apps",
     platforms: ["Web"],
   },
@@ -175,7 +193,8 @@ export const PROJECTS: Item[] = [
     href: "https://discerns.app",
     repo: "broisnees/discerns",
     description:
-      "The shared clipboard for your team and your AI agents: prompts, memories, snippets and env files in one place.",
+      "Shared clipboard for teams and AI agents: prompts, memories, snippets, and env files.",
+    tag: "AI memory",
     category: "apps",
     platforms: ["Web"],
   },
@@ -192,7 +211,7 @@ export const PROJECTS: Item[] = [
     name: "smooly",
     href: "https://github.com/panelab/smooly",
     description:
-      "Momentum scrolling, button remapping and gestures for any mouse, on Windows, macOS and Linux.",
+      "Momentum scrolling, button remapping, and gestures for any mouse.",
     category: "apps",
     platforms: ["macOS", "Windows", "Linux"],
   },
@@ -200,28 +219,29 @@ export const PROJECTS: Item[] = [
     name: "rim",
     href: gh("rim"),
     description:
-      "Turns the edges and corners of a Mac trackpad into controls, with haptics.",
+      "Turns Mac trackpad edges and corners into haptic controls.",
     category: "apps",
     platforms: ["macOS"],
   },
   {
     name: "snipost",
     href: gh("snipost"),
-    description: "A screenshot tool for macOS: snip, style and post.",
+    description: "macOS screenshot tool: snip, style, and post.",
     category: "apps",
     platforms: ["macOS"],
   },
   {
     name: "strata",
     href: gh("strata"),
-    description: "An activity monitor for macOS.",
+    description: "Lightweight activity monitor for macOS.",
     category: "apps",
     platforms: ["macOS"],
   },
   {
     name: "panespace",
     href: gh("panespace"),
-    description: "An i3-style tiling window manager for macOS.",
+    description: "i3-style tiling window manager for macOS.",
+    tag: "Window mgr",
     category: "apps",
     featured: true,
     platforms: ["macOS"],
@@ -229,22 +249,21 @@ export const PROJECTS: Item[] = [
   {
     name: "rzen",
     href: gh("rzen"),
-    description: "A Zen-style browser written in Rust.",
+    description: "Zen-style browser written in Rust.",
     category: "apps",
     platforms: ["macOS"],
   },
   {
     name: "vacora",
     href: gh("vacora"),
-    description:
-      "Checks brand and product name availability across 100+ platforms.",
+    description: "Checks brand and product name availability across 100+ sites.",
     category: "apps",
     platforms: ["Web"],
   },
   {
     name: "torendo",
     href: gh("torendo"),
-    description: "A NEPSE market analyzer built with Streamlit.",
+    description: "NEPSE stock market analyzer built with Streamlit.",
     category: "apps",
     platforms: ["Web"],
   },
@@ -263,7 +282,7 @@ export const PROJECTS: Item[] = [
     name: "zap",
     href: gh("zap"),
     description:
-      "A cross-platform universal package manager that detects your system.",
+      "Cross-platform universal package manager that detects your OS.",
     category: "tools",
     platforms: ["macOS", "Linux", "Windows"],
     install:
@@ -273,7 +292,7 @@ export const PROJECTS: Item[] = [
     name: "paper",
     href: gh("paper"),
     description:
-      "Terminal wallpaper manager that searches Wallhaven, Unsplash and Pexels.",
+      "Terminal wallpaper manager for Wallhaven, Unsplash, and Pexels.",
     category: "tools",
     platforms: ["Linux", "macOS", "Windows"],
     install:
@@ -290,8 +309,7 @@ export const PROJECTS: Item[] = [
   {
     name: "selfaction",
     href: gh("selfaction"),
-    description:
-      "Self-hosted runners and cache, compatible with GitHub Actions.",
+    description: "Self-hosted runners and cache compatible with GitHub Actions.",
     category: "tools",
     platforms: ["macOS", "Linux"],
     install: "go install github.com/broisnees/selfaction@latest",
@@ -302,6 +320,7 @@ export const PROJECTS: Item[] = [
     name: "wasper",
     href: gh("wasper"),
     description: "Host an MCP server and API proxy from any OpenAPI spec.",
+    tag: "MCP",
     category: "mcp",
     platforms: ["macOS", "Linux"],
     install: "npm install -g wasper-cli",
@@ -310,7 +329,7 @@ export const PROJECTS: Item[] = [
   {
     name: "azure-mcp",
     href: gh("azure-mcp"),
-    description: "Interact with Azure Boards through MCP tools.",
+    description: "Manage Azure Boards through MCP tools.",
     category: "mcp",
     install: "npx azure-board-mcp install",
     npm: "azure-board-mcp",
@@ -319,7 +338,7 @@ export const PROJECTS: Item[] = [
     name: "vite-mcp",
     href: gh("vite-mcp"),
     description:
-      "A Vite plugin that gives MCP clients access to the browser during development.",
+      "Vite plugin giving MCP clients browser access during development.",
     category: "mcp",
     install: "npm install vite-mcp",
     npm: "vite-mcp",
@@ -327,15 +346,13 @@ export const PROJECTS: Item[] = [
   {
     name: "registry-mcp",
     href: gh("registry-mcp"),
-    description:
-      "Search npm, JSR, Deno and other registries from one MCP tool.",
+    description: "Search npm, JSR, and Deno registries from one MCP tool.",
     category: "mcp",
   },
   {
     name: "connect-mcp",
     href: gh("connect-mcp"),
-    description:
-      "An MCP server that gives Claude a shell on my remote machines.",
+    description: "MCP server giving Claude shell access to remote machines.",
     category: "mcp",
   },
 
@@ -345,7 +362,7 @@ export const PROJECTS: Item[] = [
     href: "https://stroke.click/studio",
     repo: "stroke-app/stroke",
     description:
-      "Opens your project's database in Stroke, or in the web studio when the app isn't installed.",
+      "Opens your project database in Stroke or the web studio.",
     category: "npm",
     install: "npx strokedb",
     npm: "strokedb",
@@ -353,7 +370,7 @@ export const PROJECTS: Item[] = [
   {
     name: "prisma-type-generator",
     href: gh("prisma-type-generator"),
-    description: "A type generator for Prisma.",
+    description: "TypeScript type generator for Prisma schemas.",
     category: "npm",
     install: "npm install prisma-type-generator",
     npm: "prisma-type-generator",
@@ -362,7 +379,7 @@ export const PROJECTS: Item[] = [
     name: "mailcheckr",
     href: gh("mailcheckr"),
     description:
-      "Email validation: syntax, typos, disposable domains, MX records, and optional SMTP probing.",
+      "Email validation covering syntax, typos, disposable domains, MX, and SMTP.",
     category: "npm",
     install: "bun add mailcheckr",
     npm: "mailcheckr",
@@ -383,15 +400,19 @@ export const PROJECTS: Item[] = [
     href: "https://safis.fyi",
     repo: "broisnees/safis",
     description:
-      "An agent skill that teaches an idea by building a page you can drag, turn, and cut open.",
+      "Agent skill that explains ideas by building interactive pages you can drag and dissect.",
+    tag: "Agent skill",
     category: "skills",
+    active: true,
+    featured: true,
     install: "npx skills add broisnees/safis -g",
   },
   {
     name: "nepal-payments-skill",
     href: gh("nepal-payments-skill"),
     description:
-      "An agent skill that adds eSewa, Khalti, Fonepay, connectIPS and other Nepali payment gateways to any app.",
+      "Agent skill adding eSewa, Khalti, Fonepay, and connectIPS to any app.",
+    tag: "Payments",
     category: "skills",
     install: "npx skills add broisnees/nepal-payments-skill -g",
   },
@@ -399,7 +420,7 @@ export const PROJECTS: Item[] = [
     name: "claude-sudo",
     href: gh("claude-sudo"),
     description:
-      "A sudo mode for Claude Code: no approval prompt on every tool call, and sudo just works.",
+      "Sudo mode for Claude Code with zero repetitive approval prompts.",
     category: "skills",
     install:
       "curl -fsSL https://raw.githubusercontent.com/broisnees/claude-sudo/main/install.sh | bash",
@@ -409,14 +430,13 @@ export const PROJECTS: Item[] = [
   {
     name: "where2search",
     href: gh("where2search"),
-    description:
-      "Search a term across AI tools and search engines from one place.",
+    description: "Search across AI tools and search engines from one bar.",
     category: "extensions",
   },
   {
     name: "chrome-extension-template",
     href: gh("chrome-extension-template"),
-    description: "A starting point for building Chrome extensions.",
+    description: "Minimal starter template for Chrome extensions.",
     category: "extensions",
   },
 
@@ -434,7 +454,7 @@ export const PROJECTS: Item[] = [
     name: "keyboard",
     href: gh("keyboard"),
     description:
-      "Epomaker TH40 on my own QMK firmware. Three lamps show what Claude Code is doing.",
+      "Epomaker TH40 on custom QMK firmware with Claude Code status lamps.",
     category: "setup",
     install:
       "git clone https://github.com/broisnees/keyboard.git && cd keyboard && ./setup.sh",
@@ -442,7 +462,7 @@ export const PROJECTS: Item[] = [
   {
     name: "skills",
     href: gh("skills"),
-    description: "Claude skills that write in my voice and strip the AI tells.",
+    description: "Claude skills that write cleanly without AI filler.",
     category: "skills",
     install:
       "git clone https://github.com/broisnees/skills.git ~/src/claude-skills && bash ~/src/claude-skills/me/install.sh",
@@ -450,8 +470,7 @@ export const PROJECTS: Item[] = [
   {
     name: "tower",
     href: gh("tower"),
-    description:
-      "A control plane for the Claude Code and Codex agents I run in tmux.",
+    description: "Control plane for Claude Code and Codex agents in tmux.",
     category: "setup",
     platforms: ["Linux"],
     install:
@@ -460,8 +479,7 @@ export const PROJECTS: Item[] = [
   {
     name: "pcvison",
     href: gh("pcvison"),
-    description:
-      "Lets Claude see and drive my Linux desktop, and read what the machine is doing.",
+    description: "Lets Claude inspect and control a Linux desktop.",
     category: "setup",
     platforms: ["Linux"],
   },
@@ -469,24 +487,34 @@ export const PROJECTS: Item[] = [
     name: "phone",
     href: gh("phone"),
     description:
-      "My rooted Nothing Phone (1): Magisk and LSPosed modules, apps I wrote, and a recovery kit.",
+      "Rooted Nothing Phone (1) setup: Magisk, LSPosed modules, and recovery kit.",
     category: "setup",
     platforms: ["Android"],
   },
 ];
 
-/** Home page highlights, in this order. */
-const FEATURED_ORDER = [
-  "stroke",
-  "safis",
-  "ewiz",
-  "deck",
-  "panespace",
-  "decibel",
-];
-export const FEATURED = FEATURED_ORDER.flatMap(
+/** Active projects currently being built — shown first on the home page. */
+const CURRENT_ORDER = ["stroke", "safis", "ewiz", "deck"];
+export const CURRENT = CURRENT_ORDER.flatMap(
   (slug) => PROJECTS.find((p) => (p.slug ?? p.name) === slug) ?? [],
 );
+
+/** Additional notable projects spanning apps, MCP, and skills. */
+const SELECTED_ORDER = [
+  "panespace",
+  "decibel",
+  "a1edit",
+  "discerns",
+  "wasper",
+  "nepal-payments-skill",
+];
+export const SELECTED = SELECTED_ORDER.flatMap(
+  (slug) => PROJECTS.find((p) => (p.slug ?? p.name) === slug) ?? [],
+);
+
+/** Backwards-compatible featured list. */
+export const FEATURED = [...CURRENT, ...SELECTED.slice(0, 2)];
+
 export const SETUP = PROJECTS.filter((p) => p.category === "setup");
 
 /** /projects?filter=<category> */

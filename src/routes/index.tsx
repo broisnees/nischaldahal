@@ -5,111 +5,177 @@ import {
 } from "@hugeicons/core-free-icons";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Icon } from "~/components/icon";
-import { More, pill, RowBody, rowClass, Section } from "~/components/list";
-import { ProjectIndex } from "~/components/project-tile";
-import { ANSWERS } from "~/lib/answers";
+import { More, pill, Section } from "~/components/list";
+import { ProjectIndex, ProjectTwoCol } from "~/components/project-tile";
 import { listPosts } from "~/lib/posts.functions";
-import { jsonLd, PERSON, seo, WEBSITE } from "~/lib/seo";
-import { FEATURED, formatDate, PROJECTS, SETUP } from "~/lib/site";
+import { absolute, DEFAULT_KEYWORDS, jsonLd, PERSON, seo, WEBSITE } from "~/lib/seo";
+import {
+  CATEGORIES,
+  CURRENT,
+  formatDate,
+  PROJECTS,
+  SELECTED,
+  slugOf,
+} from "~/lib/site";
 
 export const Route = createFileRoute("/")({
   loader: () => listPosts(),
   head: () => ({
     ...seo({
       description:
-        "Nischal Dahal (@broisnees) is a system architect and AI engineer in Kathmandu, Nepal, building desktop apps like Stroke, developer tools and MCP servers.",
+        "Nischal Dahal (@broisnees) — AI engineer, system architect, solution engineer, product engineer, and open-source contributor in Kathmandu, Nepal. Creator of Stroke, eWiz, safis, deck, panespace, MCP servers, and developer tools.",
+      keywords: DEFAULT_KEYWORDS,
       path: "/",
       type: "profile",
       markdown: true,
     }),
     scripts: [
-      jsonLd(WEBSITE, {
-        "@type": "ProfilePage",
-        "@id": `${WEBSITE.url}/#profile`,
-        url: WEBSITE.url,
-        name: "Nischal Dahal",
-        isPartOf: { "@id": WEBSITE["@id"] },
-        mainEntity: PERSON,
-      }),
+      jsonLd(
+        WEBSITE,
+        {
+          "@type": "ProfilePage",
+          "@id": `${WEBSITE.url}/#profile`,
+          url: WEBSITE.url,
+          name: "Nischal Dahal",
+          isPartOf: { "@id": WEBSITE["@id"] },
+          mainEntity: PERSON,
+        },
+        {
+          "@type": "ItemList",
+          "@id": `${WEBSITE.url}/#featured-projects`,
+          name: "Featured and active projects by Nischal Dahal",
+          itemListElement: [...CURRENT, ...SELECTED].map((item, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: item.name,
+            description: item.description,
+            url: absolute(`/projects/${slugOf(item)}`),
+          })),
+        },
+      ),
     ],
   }),
   component: Home,
 });
 
-/** Pool Clash, my online 8-ball game. */
 const POOL = "https://pool.ewiz.app";
-
-/** The questions worth a spot on the home page. */
-const ASKED = ["what-is-stroke", "esewa-khalti", "mcp-servers", "contact"].map(
-  (id) => ANSWERS.find((a) => a.id === id)!,
-);
 
 const LINKS = [
   { label: "GitHub", href: "https://github.com/broisnees", icon: GithubIcon },
   { label: "X", href: "https://x.com/broisnees", icon: NewTwitterIcon },
 ];
 
+const CATEGORY_COUNTS = CATEGORIES.map((c) => ({
+  ...c,
+  count: PROJECTS.filter((p) => p.category === c.id).length,
+}));
+
 function Home() {
-  const posts = Route.useLoaderData().slice(0, 5);
+  const allPosts = Route.useLoaderData();
+  const posts = allPosts.slice(0, 5);
 
   return (
     <>
-      {/* The drawing stands on the line that closes the header. */}
-      <header className="grid items-end gap-x-12 gap-y-8 border-b border-line lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="pb-10 max-lg:order-last sm:pb-14">
-          <h1 className="display text-[clamp(3rem,9vw,6.5rem)]/[0.95] tracking-[-0.045em]">
-            Nischal Dahal
-          </h1>
-          <p className="mt-6 max-w-[34rem] text-xl/[1.5] tracking-[-0.01em] text-pretty">
-            I’m a system architect and AI engineer in Kathmandu, Nepal. I build
-            desktop apps, developer tools, MCP servers and skills for AI coding
-            agents.
+      {/* Compact hero: identity, clear plain-English focus, and drawing — zero bloat. */}
+      <header className="flex items-start justify-between gap-5 border-b border-line pb-7 sm:items-center sm:gap-10">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+            <h1 className="display text-[1.75rem]/[1.1] tracking-[-0.03em] sm:text-[2.125rem]/[1.08]">
+              Nischal Dahal
+            </h1>
+            <span className="text-xs text-muted">Kathmandu</span>
+          </div>
+          <p className="mt-2.5 max-w-[34rem] text-[0.9375rem]/[1.55] text-pretty text-text">
+            Building desktop apps, developer tools, and open-source software for
+            AI workflows — databases, macOS utilities, MCP servers, and agent
+            skills.
           </p>
-          <div className="mt-7 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap items-center gap-1.5">
             {LINKS.map((link) => (
-              <a key={link.label} href={link.href} className={pill}>
-                <Icon icon={link.icon} size={14} className="text-muted" />
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener"
+                className={pill}
+              >
+                <Icon icon={link.icon} size={13} className="text-muted" />
                 {link.label}
               </a>
             ))}
-            <a href={POOL} className={pill}>
-              <Icon icon={Billiard01Icon} size={14} className="text-muted" />
+            <a
+              href={POOL}
+              target="_blank"
+              rel="noopener"
+              className={pill}
+            >
+              <Icon icon={Billiard01Icon} size={13} className="text-muted" />
               Play pool
             </a>
           </div>
         </div>
         <div
           role="img"
-          aria-label="Drawing of me with lightning for hair, thinking"
-          className="drawing w-44 sm:w-56 lg:w-full"
+          aria-label="Drawing of Nischal Dahal with lightning for hair, thinking"
+          className="drawing w-20 shrink-0 sm:w-28"
         />
       </header>
 
-      <section aria-labelledby="projects" className="mt-12 sm:mt-16">
-        <div className="mb-5 flex items-baseline justify-between gap-4">
-          <h2 id="projects" className="display text-xl/7">
-            Projects
-          </h2>
-          <More to="/projects">All {PROJECTS.length} projects</More>
-        </div>
-        <ProjectIndex items={FEATURED} large />
-      </section>
+      {/* Immediately above the fold: what I'm actively building right now. */}
+      <Section
+        title="Currently working on"
+        id="current"
+        leading={<span aria-hidden className="status-dot" />}
+        aside={<More to="/projects">All {PROJECTS.length} projects</More>}
+        className="mt-7 sm:mt-8"
+      >
+        <ProjectIndex items={CURRENT} showTag />
+      </Section>
+
+      {/* Breadth at a peek: open hairline 2-column index + category counts. */}
+      <Section
+        title="More work"
+        id="work"
+        aside={
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+            {CATEGORY_COUNTS.map((c) => (
+              <Link
+                key={c.id}
+                to="/projects"
+                search={{ filter: c.id }}
+                className="transition-[color] duration-150 ease-out hover:text-fg tabular-nums"
+              >
+                {c.label} <span className="text-faint">{c.count}</span>
+              </Link>
+            ))}
+          </div>
+        }
+      >
+        <ProjectTwoCol items={SELECTED} />
+      </Section>
 
       {posts.length > 0 && (
-        <Section title="Writing" aside={<More to="/writing">All writing</More>}>
-          <ul className="-mt-2.5">
+        <Section
+          title="Writing"
+          id="writing"
+          aside={<More to="/writing">All {allPosts.length} posts</More>}
+        >
+          <ul className="divide-y divide-line border-y border-line">
             {posts.map((post) => (
               <li key={post.slug}>
                 <Link
                   to="/writing/$slug"
                   params={{ slug: post.slug }}
-                  className={rowClass}
+                  className="-mx-2.5 flex flex-col gap-0.5 rounded-lg px-2.5 py-2.5 transition-[background-color] duration-150 ease-out hover:bg-surface sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
                 >
-                  <RowBody
-                    title={post.title}
-                    description={post.description}
-                    detail={post.date && formatDate(post.date)}
-                  />
+                  <span className="min-w-0 text-[0.9375rem] font-[550] text-pretty text-fg">
+                    {post.title}
+                  </span>
+                  {post.date && (
+                    <span className="shrink-0 font-mono text-xs text-muted tabular-nums">
+                      {formatDate(post.date)}
+                    </span>
+                  )}
                 </Link>
               </li>
             ))}
@@ -117,38 +183,42 @@ function Home() {
         </Section>
       )}
 
-      <Section title="Questions" aside={<More to="/ask">All answers</More>}>
-        <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          {ASKED.map((item) => (
-            <div key={item.id}>
-              <dt className="font-[550] text-balance text-fg">
-                <Link to="/ask" hash={item.id} className="hover:underline">
-                  {item.question}
-                </Link>
-              </dt>
-              <dd className="mt-1.5 line-clamp-4 text-[0.9375rem]/[1.55] text-pretty text-muted">
-                {item.answer}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
-
-      <Section
-        title="Setup"
-        aside={
-          <p className="mt-2 text-sm text-pretty text-muted">
-            The machine, keyboard and agents I work with. The keyboard’s layers
-            are on the{" "}
+      {/* Compact closing row: setup + Q&A without hogging vertical space. */}
+      <section className="mt-10 grid gap-6 border-t border-line pt-6 sm:mt-12 sm:grid-cols-2 sm:gap-10">
+        <div>
+          <h2 className="text-[0.8125rem] font-[600] text-fg">Setup</h2>
+          <p className="mt-1.5 text-[0.8125rem]/[1.55] text-pretty text-muted">
+            40% TH40 keyboard on custom QMK firmware, Linux dotfiles, and tmux
+            agent tooling. See the{" "}
             <Link to="/keymap" className="link">
               keymap
+            </Link>{" "}
+            or{" "}
+            <Link
+              to="/projects"
+              search={{ filter: "setup" }}
+              className="link"
+            >
+              setup repos
             </Link>
             .
           </p>
-        }
-      >
-        <ProjectIndex items={SETUP} />
-      </Section>
+        </div>
+        <div>
+          <h2 className="text-[0.8125rem] font-[600] text-fg">Questions</h2>
+          <p className="mt-1.5 text-[0.8125rem]/[1.55] text-pretty text-muted">
+            Quick answers on tools, stack, and Nepal payment guides on{" "}
+            <Link to="/ask" className="link">
+              Ask
+            </Link>
+            , or read everything in Markdown via{" "}
+            <a href="/llms.txt" className="link">
+              llms.txt
+            </a>
+            .
+          </p>
+        </div>
+      </section>
     </>
   );
 }

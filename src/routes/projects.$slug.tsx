@@ -49,7 +49,6 @@ export const Route = createFileRoute("/projects/$slug")({
       getProject({ data: { slug: params.slug } }),
       projectContent.load(params.slug),
     ]);
-    // Not awaited: the page renders now and the star count streams in.
     return { project, stars: getStars() };
   },
   head: ({ loaderData }) => {
@@ -59,7 +58,6 @@ export const Route = createFileRoute("/projects/$slug")({
     const page = absolute(`/projects/${project.slug}`);
     const logo = projectLogo(project.slug);
     const library = project.category === "npm";
-    // Other spellings people search: "stroke" for stroke.click, the npm name.
     const alternateName = [
       project.name.replace(/\.(click|fyi|app)$/, ""),
       project.slug,
@@ -75,11 +73,21 @@ export const Route = createFileRoute("/projects/$slug")({
       project.npm && `https://www.npmjs.com/package/${project.npm}`,
     ].filter((x): x is string => Boolean(x));
 
+    const keywords = [
+      project.name,
+      ...alternateName,
+      categoryTitle(project.category),
+      ...(project.platforms ?? []),
+      "Nischal Dahal",
+      "broisnees",
+      "open source",
+    ];
+
     return {
       ...seo({
-        // "eWiz: Menu bar battery care for Apple silicon Macs | Nischal Dahal"
         title: project.metaTitle,
         description: project.metaDescription,
+        keywords,
         path: `/projects/${project.slug}`,
         type: project.hasWriteup ? "article" : "website",
         publishedTime: project.published,
@@ -87,8 +95,6 @@ export const Route = createFileRoute("/projects/$slug")({
         markdown: true,
         image: project.image,
         imageAlt: project.name,
-        // A page with only a one-liner is too thin to rank; it joins the
-        // index once it has a write-up.
         noindex: !project.hasWriteup,
       }),
       scripts: [
@@ -106,6 +112,7 @@ export const Route = createFileRoute("/projects/$slug")({
                   : {}),
                 ...(logo ? { image: absolute(logo) } : {}),
                 sameAs: links,
+                keywords: keywords.join(", "),
                 ...(project.published
                   ? {
                       datePublished: project.published,
@@ -113,6 +120,7 @@ export const Route = createFileRoute("/projects/$slug")({
                     }
                   : {}),
                 author: AUTHOR,
+                creator: AUTHOR,
               }
             : {
                 "@type": "SoftwareApplication",
@@ -131,6 +139,7 @@ export const Route = createFileRoute("/projects/$slug")({
                 ...(logo ? { image: absolute(logo) } : {}),
                 ...(project.install ? { installUrl: page } : {}),
                 sameAs: links,
+                keywords: keywords.join(", "),
                 ...(project.published
                   ? {
                       datePublished: project.published,
@@ -138,6 +147,7 @@ export const Route = createFileRoute("/projects/$slug")({
                     }
                   : {}),
                 author: AUTHOR,
+                creator: AUTHOR,
               },
           ...(questions.length
             ? [
@@ -180,32 +190,49 @@ function ProjectPage() {
       <PageHeader
         title={project.name}
         description={project.description}
-        aside={<ProjectIcon item={project} size={72} />}
+        icon={<ProjectIcon item={project} size={44} />}
       >
-        <div className="mt-6 flex flex-wrap items-center gap-2">
+        <Facts
+          facts={[
+            ["Type", categoryTitle(project.category)],
+            ["Runs on", project.platforms?.join(", ")],
+            [
+              "Updated",
+              project.published && formatDate(project.published, "long"),
+            ],
+          ]}
+        />
+        <div className="mt-4 flex flex-wrap items-center gap-1.5">
           {!isGitHub && (
-            <a href={project.href} className={pill}>
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noopener"
+              className={pill}
+            >
               Visit
               <Icon
                 icon={ArrowUpRight01Icon}
-                size={14}
+                size={13}
                 className="text-muted"
               />
             </a>
           )}
           {repo && (
-            <a href={`https://github.com/${repo}`} className={pill}>
-              <Icon icon={GithubIcon} size={14} className="text-muted" />
+            <a
+              href={`https://github.com/${repo}`}
+              target="_blank"
+              rel="noopener"
+              className={pill}
+            >
+              <Icon icon={GithubIcon} size={13} className="text-muted" />
               GitHub
-              {/* Streams in after the page; empty for private repos. */}
-              {/* Its own boundary: Await adds none for a null fallback, and the
-                  whole page would hide while the stars load. */}
               <Suspense fallback={null}>
                 <Await promise={stars} fallback={null}>
                   {(counts) =>
                     counts[repo] ? (
-                      <span className="flex items-center gap-1 text-muted tabular-nums">
-                        <Icon icon={StarIcon} size={13} />
+                      <span className="flex items-center gap-1 font-mono text-xs text-muted tabular-nums">
+                        <Icon icon={StarIcon} size={12} />
                         {counts[repo]}
                       </span>
                     ) : null
@@ -217,52 +244,42 @@ function ProjectPage() {
           {project.npm && (
             <a
               href={`https://www.npmjs.com/package/${project.npm}`}
+              target="_blank"
+              rel="noopener"
               className={pill}
             >
-              <Icon icon={NpmIcon} size={14} className="text-muted" />
+              <Icon icon={NpmIcon} size={13} className="text-muted" />
               npm
             </a>
           )}
         </div>
       </PageHeader>
 
-      <div className="split">
-        <div className="space-y-8">
-          <Facts
-            facts={[
-              ["Made by", "Nischal Dahal"],
-              ["Type", categoryTitle(project.category)],
-              ["Runs on", project.platforms?.join(", ")],
-              [
-                "Written",
-                project.published && formatDate(project.published, "long"),
-              ],
-            ]}
-          />
-          <Contents headings={project.headings} />
-        </div>
-        <div className="min-w-0">
-          {project.install && (
-            <section aria-label="Install" className="mb-10">
-              <h2 className="mb-2 text-sm text-muted">Install</h2>
-              <InstallCommand command={project.install} />
-            </section>
-          )}
-          {project.hasWriteup ? (
-            <MdxBody slug={project.slug} kind="projects" />
-          ) : (
-            <p className="text-muted">I haven’t written this one up yet.</p>
-          )}
-        </div>
-      </div>
+      <Contents headings={project.headings} />
+
+      {project.install && (
+        <section aria-label="Install" className="mb-7">
+          <h2 className="label mb-2">Install</h2>
+          <InstallCommand command={project.install} />
+        </section>
+      )}
+
+      {project.hasWriteup ? (
+        <MdxBody slug={project.slug} kind="projects" />
+      ) : (
+        <p className="text-sm text-muted">Write-up coming soon.</p>
+      )}
 
       {questions.length > 0 && (
-        <Section title="Questions">
-          <dl className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
+        <Section
+          title="Quick facts"
+          className="border-t border-line pt-6"
+        >
+          <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {questions.map((q) => (
               <div key={q.question}>
-                <dt className="font-[550] text-fg">{q.question}</dt>
-                <dd className="mt-1 text-[0.9375rem]/[1.55] break-words text-pretty text-muted">
+                <dt className="text-sm font-[550] text-fg">{q.question}</dt>
+                <dd className="mt-1 text-[0.8125rem]/[1.55] break-words text-pretty text-muted">
                   {q.answer}
                 </dd>
               </div>
@@ -276,10 +293,6 @@ function ProjectPage() {
   );
 }
 
-/**
- * The next four in the same category, wrapping around, so every project is
- * linked from as many pages as its neighbors.
- */
 function Related({ project }: { project: Item & { slug: string } }) {
   const group = PROJECTS.filter((p) => p.category === project.category);
   const here = group.findIndex((p) => slugOf(p) === project.slug);
@@ -292,6 +305,7 @@ function Related({ project }: { project: Item & { slug: string } }) {
     <Section
       title={`More ${categoryTitle(project.category).toLowerCase()}`}
       aside={<More to="/projects">All projects</More>}
+      className="border-t border-line pt-6"
     >
       <ProjectIndex items={related} />
     </Section>

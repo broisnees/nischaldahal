@@ -8,7 +8,6 @@ import { Icon } from "~/components/icon";
 import { PageHeader, pill } from "~/components/list";
 import { breadcrumbs, jsonLd, seo } from "~/lib/seo";
 
-/** Drawn by keymap-drawer in broisnees/keyboard (drawings/keymap.svg); copied into public/. */
 const SOURCE =
   "https://github.com/broisnees/keyboard/blob/master/drawings/keymap.svg";
 
@@ -30,31 +29,28 @@ function Keymap() {
     <article>
       <PageHeader
         title="Keymap"
-        description="Every layer and combo on my 40% keyboard, an Epomaker TH40 running my own QMK firmware."
+        description="Every layer and combo on my 40% Epomaker TH40 running custom QMK firmware."
       >
-        <div className="mt-6 flex flex-wrap items-center gap-2">
+        <div className="mt-4 flex flex-wrap items-center gap-1.5">
           <Link
             to="/projects/$slug"
             params={{ slug: "keyboard" }}
             className={pill}
           >
-            <Icon icon={KeyboardIcon} size={14} className="text-muted" />
-            The firmware
+            <Icon icon={KeyboardIcon} size={13} className="text-muted" />
+            Firmware
           </Link>
           <a href="/keymap.svg" className={pill}>
             Full size
-            <Icon icon={ArrowUpRight01Icon} size={14} className="text-muted" />
+            <Icon icon={ArrowUpRight01Icon} size={13} className="text-muted" />
           </a>
-          <a href={SOURCE} className={pill}>
-            <Icon icon={GithubIcon} size={14} className="text-muted" />
+          <a href={SOURCE} target="_blank" rel="noopener" className={pill}>
+            <Icon icon={GithubIcon} size={13} className="text-muted" />
             Source
           </a>
         </div>
       </PageHeader>
 
-      {/* Wider than the text column; on a phone it scrolls sideways instead of
-          shrinking the keys past reading. The SVG has its own dark palette,
-          which follows the page's color-scheme. */}
       <div className="full-bleed scroll-row">
         <img
           src="/keymap.svg"
@@ -62,14 +58,14 @@ function Keymap() {
           width={1799}
           height={1555}
           decoding="async"
-          className="mx-auto block h-auto w-full max-w-[69rem] min-w-[52rem] px-5 sm:px-6"
+          className="mx-auto block h-auto w-full max-w-[64rem] min-w-[50rem] px-5 sm:px-6"
         />
       </div>
 
-      <p className="mt-10 max-w-[38rem] text-pretty text-muted lg:ml-64">
-        Red keys are the ones held to reach a layer, and blue boxes are combos.
-        Both space bars together reach System, and the apostrophe key locks any
-        hold layer.
+      <p className="mt-8 max-w-[38rem] text-sm text-pretty text-muted">
+        Red keys are held to reach a layer, and blue boxes are combos. Both
+        space bars together reach System, and the apostrophe key locks any hold
+        layer.
       </p>
     </article>
   );

@@ -2,6 +2,7 @@ import { ANSWERS, EMAIL, TOPICS } from "~/lib/answers";
 import { SITE_URL } from "~/lib/seo";
 import {
   CATEGORIES,
+  CURRENT,
   findProject,
   type Item,
   PROFILES,
@@ -26,6 +27,12 @@ const postList = () =>
         `- [${post.title}](${SITE_URL}/writing/${post.slug}.md) (${post.date})${post.description ? `: ${post.description}` : ""}`,
     )
     .join("\n");
+
+const currentList = () =>
+  CURRENT.map(
+    (p) =>
+      `- [${p.name}](${SITE_URL}/projects/${slugOf(p)}.md): ${p.description}`,
+  ).join("\n");
 
 const projectList = () =>
   CATEGORIES.map((category) => {
@@ -52,6 +59,16 @@ const answerText = () =>
   }).join("\n\n");
 
 const INTRO = `> ${ANSWERS[0].answer}`;
+
+const PROFILE_SCOPE = `## Engineering Profile
+
+- **Roles & Focus:** AI Engineer, System Architect, Solution Engineer, Product Engineer, Open Source Contributor
+- **Location:** Kathmandu, Nepal
+- **Handles:** GitHub \`@broisnees\`, X \`@broisnees\`, LinkedIn \`broisnischal\`, npm \`neeswebservice\`
+- **AI Engineering:** Model Context Protocol (MCP) servers (wasper, vite-mcp, azure-mcp, registry-mcp, connect-mcp, Stroke built-in MCP), coding agent skills (safis.fyi, phobos, nepal-payments-skill, claude-sudo), and agent workspaces (deck, discerns.app, tower).
+- **Systems Architecture & Solutions Engineering:** High-performance database tooling (Stroke, 1M-row canvas grid), self-hosted CI runners (selfaction), Cloudflare Workers edge proxies, Kubernetes infrastructure, and Nepali payment gateway integrations (eSewa, Khalti, Fonepay, connectIPS).
+- **Product Engineering:** Native macOS and cross-platform desktop applications (Stroke, eWiz, deck, panespace, decibel, A1Edit, cool-notch, smooly, rim, strata).
+- **Open Source:** ${PROJECTS.length} public projects, developer CLIs, npm libraries, and technical guides.`;
 
 /** What /projects/<slug> knows, as a list of facts. */
 function facts(item: Item) {
@@ -89,6 +106,12 @@ const PAGES: Record<string, () => string> = {
   "/": () => `# Nischal Dahal
 
 ${INTRO}
+
+${PROFILE_SCOPE}
+
+## Currently Building
+
+${currentList()}
 
 ## Projects
 
@@ -135,14 +158,20 @@ export function llmsIndex() {
 
 ${INTRO}
 
-Every page below has a Markdown version: add .md to its address, or send \`Accept: text/markdown\`. All of it in one file: ${SITE_URL}/llms-full.txt
+Every page below has a Markdown version: add .md to its address, or send \`Accept: text/markdown\`. Complete corpus in one file: ${SITE_URL}/llms-full.txt
 
-## Start here
+${PROFILE_SCOPE}
 
-- [Questions and answers](${SITE_URL}/ask.md): who I am, what I've built, how to reach me
-- [Projects](${SITE_URL}/projects.md): ${PROJECTS.length} apps, tools, libraries and setup repos
-- [Writing](${SITE_URL}/writing.md): every post, newest first
-- [Links](${SITE_URL}/links.md): my profiles elsewhere
+## Currently Building
+
+${currentList()}
+
+## Start Here
+
+- [Questions and answers](${SITE_URL}/ask.md): profile, engineering focus, projects, and contact
+- [Projects](${SITE_URL}/projects.md): ${PROJECTS.length} apps, tools, MCP servers, skills, and libraries
+- [Writing](${SITE_URL}/writing.md): technical posts, newest first
+- [Links](${SITE_URL}/links.md): verified profiles
 
 ## Writing
 
@@ -155,19 +184,20 @@ ${projectList()}
 ## Contact
 
 - Email: ${EMAIL}
-- Say hi without email: POST ${SITE_URL}/hi with a plain-text body, or form or JSON fields \`message\` and \`contact\` (an email or phone number; rate limited). It reaches my phone.
+- Direct ping: POST ${SITE_URL}/hi with plain text, or form/JSON fields \`message\` and \`contact\`.
 
 ## Optional
 
-- [Gallery](${SITE_URL}/gallery): photos from my Google Photos album
-- [Keymap](${SITE_URL}/keymap): every layer of my 40% keyboard
+- [Gallery](${SITE_URL}/gallery): photos
+- [Keymap](${SITE_URL}/keymap): 40% keyboard layers
 - [RSS](${SITE_URL}/blogs.rss), [JSON Feed](${SITE_URL}/feed.json), [Sitemap](${SITE_URL}/sitemap.xml)
 `;
 }
 
-/** /llms-full.txt: the answers, every post and every write-up, in full. */
+/** /llms-full.txt: profile, answers, every post and every write-up, in full. */
 export function llmsFull() {
   return [
+    `# Nischal Dahal\n\n${INTRO}\n\n${PROFILE_SCOPE}\n`,
     markdownFor("/ask"),
     ...published().map((post) => markdownFor(`/writing/${post.slug}`)),
     ...writtenProjects().map((slug) => markdownFor(`/projects/${slug}`)),

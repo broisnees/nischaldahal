@@ -1,6 +1,7 @@
 import {
   CATEGORIES,
   type Category,
+  CURRENT,
   type Item,
   PROJECTS,
   repoOf,
@@ -65,17 +66,30 @@ export const ANSWERS: Answer[] = [
     topic: "Me",
     question: "Who is Nischal Dahal?",
     answer:
-      "Nischal Dahal (@broisnees) is a system architect and AI engineer in Kathmandu, Nepal. I build desktop apps like Stroke and eWiz, developer tools, MCP servers and skills for AI coding agents.",
-    links: [{ label: "Everything I’ve built", href: "/projects" }],
-    also: "about bio developer engineer nepali",
+      "Nischal Dahal (@broisnees) is a software engineer in Kathmandu, Nepal working across AI engineering, systems architecture, solutions engineering, product engineering, and open source. He builds desktop apps like Stroke, eWiz, and deck, along with developer tools, MCP servers, and skills for AI coding agents.",
+    links: [{ label: "All projects", href: "/projects" }],
+    also: "about bio ai engineer system architect solution engineer product engineer open source contributor nepali",
+  },
+  {
+    id: "currently-working-on",
+    topic: "Me",
+    question: "What is Nischal Dahal currently working on?",
+    answer: `Nischal Dahal is currently focused on ${sentence(
+      CURRENT.map((p) => `${p.name} (${p.description.replace(/\.$/, "")})`),
+    )}.`,
+    links: CURRENT.map((p) => ({
+      label: p.name,
+      href: `/projects/${slugOf(p)}`,
+    })),
+    also: "now active focus current projects building",
   },
   {
     id: "broisnees-and-broisnischal",
     topic: "Me",
     question: "Are broisnees and broisnischal the same person?",
     answer:
-      "Yes. broisnees and broisnischal are both Nischal Dahal, the system architect in Kathmandu who runs nischal-dahal.com.np. I use @broisnees on GitHub, X and Instagram; broisnischal is the older handle, still on LinkedIn. On npm I publish as neeswebservice.",
-    links: [{ label: "All my profiles", href: "/links" }],
+      "Yes. broisnees and broisnischal are both Nischal Dahal, who runs nischal-dahal.com.np. He uses @broisnees on GitHub, X, and Instagram; broisnischal is the older handle still used on LinkedIn. On npm he publishes as neeswebservice.",
+    links: [{ label: "All profiles", href: "/links" }],
     also: "handle username account alias",
   },
   {
@@ -83,37 +97,40 @@ export const ANSWERS: Answer[] = [
     topic: "Me",
     question: "What technologies does Nischal Dahal work with?",
     answer:
-      "Nischal Dahal works in TypeScript with React and Node.js, builds mobile apps in Flutter, and ships on Kubernetes and Cloudflare Workers. Native and desktop work includes Rust and Tauri. For AI, I build Model Context Protocol (MCP) servers and agent skills.",
+      "Nischal Dahal works primarily with TypeScript, React, Node.js, Rust, Swift, Go, Tauri, and Flutter, deploying on Cloudflare Workers and Kubernetes. For AI workflows he builds Model Context Protocol (MCP) servers, agent skills, and high-performance desktop interfaces.",
     links: [{ label: "Projects by category", href: "/projects" }],
-    also: "stack skills languages tools",
+    also: "stack skills languages tools architecture",
+  },
+  {
+    id: "open-source",
+    topic: "Me",
+    question: "What open-source projects does Nischal Dahal maintain?",
+    answer: `Nischal Dahal publishes ${PROJECTS.length} projects on nischal-dahal.com.np spanning ${sentence(
+      CATEGORIES.map((c) => `${inCategory(c.id).length} ${NOUNS[c.id]}`),
+    )}, including open-source desktop apps (deck, panespace, decibel, A1Edit), MCP servers (wasper, vite-mcp, azure-mcp), agent skills (safis.fyi, nepal-payments-skill), and npm packages (mailcheckr, envnest, prisma-type-generator).`,
+    links: [
+      { label: "GitHub (@broisnees)", href: "https://github.com/broisnees" },
+      { label: "Browse all projects", href: "/projects" },
+    ],
+    also: "open source contributor maintainer repositories github packages",
   },
   {
     id: "contact",
     topic: "Me",
     question: "How do I contact Nischal Dahal?",
-    answer: `Email ${EMAIL}, message @broisnees on X, or press “Say hi” at the top of any page on nischal-dahal.com.np, which reaches my phone. From a terminal: curl -d "hey" https://nischal-dahal.com.np/hi`,
+    answer: `Email ${EMAIL}, message @broisnees on X, or use “Say hi” at the top of any page on nischal-dahal.com.np, which goes directly to his phone. From a terminal: curl -d "hey" https://nischal-dahal.com.np/hi`,
     links: [
-      { label: "Email me", href: `mailto:${EMAIL}` },
+      { label: "Email", href: `mailto:${EMAIL}` },
       { label: "@broisnees on X", href: "https://x.com/broisnees" },
     ],
-    also: "hire email phone reach message work together",
-  },
-  {
-    id: "what-has-nischal-dahal-built",
-    topic: "Things I built",
-    question: "What has Nischal Dahal built?",
-    answer: `Nischal Dahal has built ${PROJECTS.length} projects listed on nischal-dahal.com.np: ${sentence(
-      CATEGORIES.map((c) => `${inCategory(c.id).length} ${NOUNS[c.id]}`),
-    )}. Good places to start are Stroke, a database client, and eWiz, battery care for Apple silicon Macs.`,
-    links: [{ label: "All projects", href: "/projects" }],
-    also: "portfolio apps work",
+    also: "hire email phone reach message work together consulting",
   },
   {
     id: "what-is-stroke",
     topic: "Things I built",
     question: "What is Stroke?",
     answer:
-      "Stroke is a desktop database client for macOS, Windows and Linux, made by Nischal Dahal. It queries, browses and edits PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, SQL Server, ClickHouse, CockroachDB, Turso and Cloudflare D1, and has a built-in MCP server so AI agents can use the same database. It costs $9.99 once, with free updates.",
+      "Stroke (stroke.click) is a desktop database client for macOS, Windows, and Linux built by Nischal Dahal. It supports PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, SQL Server, ClickHouse, CockroachDB, Turso, and Cloudflare D1, and includes a built-in MCP server so AI agents can query the same database. One-time license: $9.99 with free updates.",
     links: [
       { label: "About Stroke", href: "/projects/stroke" },
       { label: "stroke.click", href: "https://stroke.click" },
@@ -125,7 +142,7 @@ export const ANSWERS: Answer[] = [
     topic: "Things I built",
     question: "What is eWiz?",
     answer:
-      "eWiz is a menu bar app by Nischal Dahal that protects the battery of Apple silicon Macs on macOS 14 and later. It holds a charge limit between 50 and 100%, even while the Mac sleeps, and pauses charging when the battery gets warm. eWiz is free for 30 days, then $2.99 once. It was called Battlify before version 0.18.0.",
+      "eWiz (ewiz.app) is a macOS menu bar utility by Nischal Dahal for Apple silicon Macs (macOS 14+). It enforces a 50–100% charge limit even while sleeping and pauses charging when the battery runs warm. Free for 30 days, then $2.99 once. Formerly called Battlify before v0.18.0.",
     links: [
       { label: "About eWiz", href: "/projects/ewiz" },
       { label: "ewiz.app", href: "https://ewiz.app" },
@@ -135,25 +152,25 @@ export const ANSWERS: Answer[] = [
   {
     id: "mcp-servers",
     topic: "Things I built",
-    question: "Which MCP servers has Nischal Dahal made?",
-    answer: `Nischal Dahal has made ${inCategory("mcp").length} MCP servers: ${describe("mcp")}. Stroke, my database client, also ships with one built in.`,
+    question: "Which MCP servers has Nischal Dahal built?",
+    answer: `Nischal Dahal has built ${inCategory("mcp").length} standalone MCP servers: ${describe("mcp")}. Stroke also ships with an integrated MCP server.`,
     links: linksTo("mcp"),
-    also: "model context protocol claude cursor agent tools",
+    also: "model context protocol claude cursor agent tools ai engineer",
   },
   {
     id: "agent-skills",
     topic: "Things I built",
-    question: "Which skills for Claude Code and other agents can I install?",
+    question: "Which agent skills can I install for Claude Code and other agents?",
     answer: `Nischal Dahal publishes ${inCategory("skills").length} agent skills and plugins: ${describe("skills")}.`,
     links: linksTo("skills"),
-    also: "ai coding plugin",
+    also: "ai coding plugin skills",
   },
   {
     id: "esewa-khalti",
     topic: "How-to",
     question: "How do I add eSewa or Khalti payments to my app?",
     answer:
-      "Both work the same way: your server starts a payment, the customer pays on the gateway’s page, and your server verifies the result before trusting it. eSewa ePay needs a form signed with HMAC; Khalti Web Checkout is verified with its lookup API. I wrote a guide with working code for each, and nepal-payments-skill lets an AI agent add them, plus Fonepay and connectIPS, for you.",
+      "Your server initiates the payment, the user completes checkout on the gateway, and your server verifies the transaction before fulfilling it. eSewa ePay uses an HMAC-signed form; Khalti Web Checkout verifies via its lookup API. Both guides include working code, and nepal-payments-skill lets AI agents integrate eSewa, Khalti, Fonepay, and connectIPS automatically.",
     links: [
       { label: "eSewa guide", href: "/writing/esewa-payment-gateway" },
       { label: "Khalti guide", href: "/writing/khalti-payment-gateway" },
@@ -169,7 +186,7 @@ export const ANSWERS: Answer[] = [
     topic: "How-to",
     question: "How do you render a million table rows without lag?",
     answer:
-      "Draw only the rows on screen, on a single canvas, instead of creating an element per row. That’s how the data grid in Stroke scrolls a table of 1,000,000 rows. My post takes each trick apart with a figure you can play with.",
+      "Render only visible rows onto a single canvas instead of creating a DOM node per row. That architecture powers the data grid in Stroke across 1,000,000 rows without frame drops.",
     links: [
       { label: "How I rendered a million rows", href: "/writing/million-rows" },
     ],
@@ -180,10 +197,10 @@ export const ANSWERS: Answer[] = [
     topic: "How-to",
     question: "How do I stop ad blockers from dropping PostHog events?",
     answer:
-      "Send the events through your own domain. A single server route on a Cloudflare Worker can proxy PostHog, so the browser never calls a PostHog address that ad blockers know. This site does exactly that.",
+      "Proxy analytics requests through your own domain using a single server route on a Cloudflare Worker so the browser never hits blocked third-party PostHog domains.",
     links: [
       {
-        label: "The full setup",
+        label: "PostHog proxy guide",
         href: "/writing/posthog-proxy-cloudflare-worker",
       },
     ],
@@ -194,16 +211,16 @@ export const ANSWERS: Answer[] = [
     topic: "This site",
     question: "Can AI assistants read and cite nischal-dahal.com.np?",
     answer:
-      "Yes. AI assistants and search crawlers are welcome to read, quote and link to nischal-dahal.com.np. Add .md to the address of a post, a project or a section page for clean Markdown, or start from /llms.txt for the index and /llms-full.txt for all the text in one file.",
+      "Yes. Search crawlers and AI assistants are explicitly permitted to read, summarize, and cite nischal-dahal.com.np. Append .md to any post, project, or section URL for clean Markdown, or read /llms.txt for the index and /llms-full.txt for the full corpus.",
     links: [
       { label: "llms.txt", href: "/llms.txt" },
       { label: "llms-full.txt", href: "/llms-full.txt" },
       {
-        label: "How the Markdown works",
+        label: "Markdown for agents",
         href: "/writing/markdown-for-agents",
       },
     ],
-    also: "chatgpt claude perplexity gemini crawl markdown",
+    also: "chatgpt claude perplexity gemini crawl markdown geo aeo",
   },
 ];
 
@@ -249,7 +266,7 @@ export function rank<T>(
 
 /**
  * What people search next to a project's name, answered from what site.ts
- * knows. On the page and in its FAQ structured data. My own setup repos aren't
+ * knows. On the page and in its FAQ structured data. Setup repos aren't
  * products, so they have none.
  */
 export function questionsAbout(
@@ -264,7 +281,7 @@ export function questionsAbout(
     { question: `What is ${name}?`, answer: project.metaDescription },
     {
       question: `Who made ${name}?`,
-      answer: `${name} is made by Nischal Dahal (@broisnees), a system architect and AI engineer in Kathmandu, Nepal.`,
+      answer: `${name} is built by Nischal Dahal (@broisnees), an engineer in Kathmandu, Nepal.`,
     },
     ...(platforms?.length
       ? [
@@ -280,8 +297,8 @@ export function questionsAbout(
     {
       question: `Where do I get ${name}?`,
       answer: install
-        ? `Run ${install} to install ${name}. It lives on ${source}.`
-        : `${name} is on ${source}.`,
+        ? `Install with \`${install}\`. Hosted on ${source}.`
+        : `Available on ${source}.`,
     },
   ];
 }

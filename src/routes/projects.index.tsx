@@ -10,8 +10,6 @@ import { absolute, AUTHOR, breadcrumbs, jsonLd, seo } from "~/lib/seo";
 import { CATEGORIES, FILTERS, type Filter, PROJECTS, slugOf } from "~/lib/site";
 import { cn } from "~/lib/utils";
 
-// `/projects?filter=mcp` shows one category; anything else is ignored.
-// `?q=mac` narrows the list by name, one-liner and platform.
 const searchSchema = z.object({
   filter: z.enum(FILTERS).optional().catch(undefined),
   q: z.string().trim().max(60).optional().catch(undefined),
@@ -20,10 +18,7 @@ const searchSchema = z.object({
 export const Route = createFileRoute("/projects/")({
   validateSearch: searchSchema,
   loaderDeps: ({ search }) => ({ filter: search.filter }),
-  // Not awaited: the list renders right away and star counts stream in after.
   loader: ({ deps }) => ({ stars: getStars(), filter: deps.filter }),
-  // Each category is its own page for search: its own title, description
-  // and canonical URL (/projects?filter=skills).
   head: ({ loaderData }) => {
     const category = CATEGORIES.find((c) => c.id === loaderData?.filter);
     const path = category ? `/projects?filter=${category.id}` : "/projects";
@@ -31,15 +26,23 @@ export const Route = createFileRoute("/projects/")({
       ? PROJECTS.filter((p) => p.category === category.id)
       : PROJECTS;
     const names = items
-      .slice(0, 5)
+      .slice(0, 6)
       .map((p) => p.name)
       .join(", ");
     return {
       ...seo({
         title: category ? `${category.title} by Nischal Dahal` : "Projects",
         description: category
-          ? `${category.blurb} ${names}${items.length > 5 ? " and more" : ""}.`
-          : "Apps, developer tools, MCP servers, agent skills and npm packages by Nischal Dahal: Stroke, eWiz, deck, panespace, safis and more.",
+          ? `${category.blurb} ${names}${items.length > 6 ? " and more" : ""}.`
+          : "Apps, developer tools, MCP servers, agent skills, and open-source npm packages by Nischal Dahal: Stroke, eWiz, safis, deck, panespace, decibel, and more.",
+        keywords: [
+          "Nischal Dahal projects",
+          "open source contributor",
+          "AI engineer projects",
+          "MCP servers",
+          "developer tools",
+          ...items.slice(0, 12).map((p) => p.name),
+        ],
         path,
         markdown: !category,
       }),
@@ -56,6 +59,7 @@ export const Route = createFileRoute("/projects/")({
                 "@type": "ListItem",
                 position: i + 1,
                 name: p.name,
+                description: p.description,
                 url: absolute(`/projects/${slugOf(p)}`),
               })),
             },
@@ -84,14 +88,13 @@ function Projects() {
     ? CATEGORIES.filter((c) => c.id === filter)
     : CATEGORIES;
 
-  // About 40 projects: a plain filter per keystroke costs well under a millisecond.
   const query = q?.toLowerCase();
   const matches = (category: Filter) =>
     PROJECTS.filter(
       (p) =>
         p.category === category &&
         (!query ||
-          `${p.name} ${p.description} ${p.platforms?.join(" ") ?? ""}`
+          `${p.name} ${p.description} ${p.tag ?? ""} ${p.platforms?.join(" ") ?? ""}`
             .toLowerCase()
             .includes(query)),
     );
@@ -103,60 +106,59 @@ function Projects() {
     <>
       <PageHeader
         title="Projects"
-        description="Apps, developer tools, agent skills and packages I’ve built."
-        aside={`${PROJECTS.length} projects`}
-      />
-
-      {/* A directory: categories on the left, projects on the right. On
-          narrow screens the categories become one swipeable row on top. */}
-      <div className="directory">
-        <Categories current={filter} />
-        <div className="min-w-0">
-          <div className="mb-8">
-            <SearchField
-              label="Search projects"
-              defaultValue={q}
-              onChange={(value) =>
-                navigate({
-                  search: (prev) => ({ ...prev, q: value.trim() || undefined }),
-                  replace: true,
-                  resetScroll: false,
-                })
-              }
-            />
-          </div>
-          {groups.length === 0 && (
-            <p className="text-muted">Nothing matches “{q}”.</p>
-          )}
-          {groups.map(({ category, items }) => {
-            return (
-              <section
-                key={category.id}
-                aria-labelledby={`cat-${category.id}`}
-                className="mb-12 last:mb-0"
-              >
-                <h2
-                  id={`cat-${category.id}`}
-                  className="mb-4 flex items-baseline gap-2.5"
-                >
-                  <span className="font-[550] text-fg">{category.title}</span>
-                  <span className="truncate text-sm text-muted">
-                    {category.blurb}
-                  </span>
-                </h2>
-                <ProjectIndex items={items} stars={stars} />
-              </section>
-            );
-          })}
+        description="Desktop apps, developer tools, MCP servers, agent skills, and open-source packages."
+        aside={`${PROJECTS.length} total`}
+      >
+        <div className="mt-5 space-y-3">
+          <Categories current={filter} />
+          <SearchField
+            label="Filter projects by name, description, or platform"
+            defaultValue={q}
+            onChange={(value) =>
+              navigate({
+                search: (prev) => ({ ...prev, q: value.trim() || undefined }),
+                replace: true,
+                resetScroll: false,
+              })
+            }
+          />
         </div>
-      </div>
+      </PageHeader>
+
+      {groups.length === 0 && (
+        <p className="text-sm text-muted">Nothing matches “{q}”.</p>
+      )}
+
+      {groups.map(({ category, items }) => (
+        <section
+          key={category.id}
+          aria-labelledby={`cat-${category.id}`}
+          className="mb-9 last:mb-0"
+        >
+          <h2
+            id={`cat-${category.id}`}
+            className="mb-2.5 flex items-baseline justify-between gap-3"
+          >
+            <span className="text-[0.8125rem] font-[600] text-fg">
+              {category.title}
+            </span>
+            <span className="truncate text-xs text-muted">
+              {category.blurb}
+            </span>
+          </h2>
+          <ProjectIndex items={items} stars={stars} />
+        </section>
+      ))}
     </>
   );
 }
 
 function Categories({ current }: { current?: Filter }) {
   return (
-    <nav aria-label="Categories" className="directory-nav">
+    <nav
+      aria-label="Categories"
+      className="scroll-row -mx-5 flex items-center gap-1 px-5 sm:mx-0 sm:flex-wrap sm:px-0"
+    >
       {FILTER_OPTIONS.map((option) => {
         const active = current === option.value;
         return (
@@ -168,17 +170,24 @@ function Categories({ current }: { current?: Filter }) {
             resetScroll={false}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex h-9 shrink-0 items-center gap-2.5 rounded-lg px-2.5 text-sm whitespace-nowrap text-muted transition-[color,background-color] duration-150 ease-out hover:bg-surface-hover hover:text-fg",
-              active && "bg-surface-hover text-fg",
+              "inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2.5 text-xs whitespace-nowrap transition-[color,background-color] duration-150 ease-out",
+              active
+                ? "bg-fg font-[550] text-bg"
+                : "bg-surface text-muted shadow-hairline-inset hover:bg-surface-hover hover:text-fg",
             )}
           >
             <Icon
               icon={option.value ? CATEGORY_ICONS[option.value] : option.icon}
-              size={15}
-              className={cn("shrink-0", active && "text-accent")}
+              size={12}
+              className="shrink-0"
             />
-            <span className="flex-1">{option.label}</span>
-            <span className="text-xs text-muted tabular-nums">
+            <span>{option.label}</span>
+            <span
+              className={cn(
+                "tabular-nums",
+                active ? "opacity-75" : "text-muted",
+              )}
+            >
               {count(option.value)}
             </span>
           </Link>

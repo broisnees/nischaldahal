@@ -3,26 +3,23 @@
 @import "@fontsource-variable/geist-mono";
 
 /*
- * Black, white and grays, no accent color. Theme is system by default
- * or pinned by data-theme on <html> (cookie, read server-side); color-scheme
- * picks the light-dark() value.
- * Text pairs, measured (dark / light):
- *   fg/bg 20.1 / 19.8 · text/bg 13.1 / 10.7 · muted/bg 6.5 / 5.6
- *   muted/surface-hover 5.7 / 4.9 · accent is fg
- * `faint` is decoration only (markers, underlines). Never text.
+ * Pure monochrome monochrome palette (black, white, neutrals), with one quiet
+ * status green for the active-work dot. Theme is system by default or pinned
+ * by data-theme on <html> (cookie, read server-side).
  */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #000000);
-  --surface: light-dark(#f6f7f9, #0b0b0c);
-  --surface-hover: light-dark(#eef0f3, #141416);
-  --line: light-dark(#e4e6ea, #1e1f22);
-  --faint: light-dark(#c4c8cf, #3a3d43);
-  --muted: light-dark(#64686f, #8b8f97);
-  --text: light-dark(#3b3e44, #c9ccd2);
-  --fg: light-dark(#0a0a0b, #fafafa);
+  --surface: light-dark(#f6f7f8, #0c0c0e);
+  --surface-hover: light-dark(#eeeff2, #151518);
+  --line: light-dark(#e6e7eb, #1d1e22);
+  --faint: light-dark(#c5c8d0, #3a3d45);
+  --muted: light-dark(#646870, #8a8e98);
+  --text: light-dark(#383b42, #c9ccd3);
+  --fg: light-dark(#09090b, #fafafa);
   --accent: var(--fg);
-  --hairline: light-dark(rgb(10 10 11 / 0.08), rgb(250 250 250 / 0.08));
+  --status: light-dark(#16a34a, #4ade80);
+  --hairline: light-dark(rgb(9 9 11 / 0.08), rgb(250 250 250 / 0.09));
   --image-outline: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
 }
 
@@ -35,7 +32,6 @@
 }
 
 @theme inline {
-  /* Inter for everything you read (the animations.dev feel), Geist Mono for code. */
   --font-sans:
     "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji";
@@ -51,8 +47,8 @@
   --color-accent: var(--accent);
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
+  --color-status: var(--status);
 
-  /* Hairlines as shadows: they sit on the surface instead of adding a box. */
   --shadow-hairline: 0 0 0 1px var(--hairline);
   --shadow-hairline-inset: inset 0 0 0 1px var(--hairline);
   --shadow-raised: 0 0 0 1px var(--hairline), 0 1px 2px rgb(0 0 0 / 0.2);
@@ -60,19 +56,12 @@
 
 @layer base {
   html {
-    /* 17px base, as a percentage so a reader's own font size still scales it.
-       Every size, gap and width in rem grows with it. */
-    font-size: 106.25%;
+    font-size: 100%;
     -webkit-text-size-adjust: 100%;
-    /* Outline-accurate glyphs: on Linux this skips the hinting that snaps
-       letters to the pixel grid and makes them look jagged. */
     text-rendering: geometricPrecision;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    /* Inter's optical sizes: the tight Display cut for headlines, the open
-       text cut for body copy, picked automatically by font size. */
     font-optical-sizing: auto;
-    /* Short and long pages keep the column in the same place. */
     scrollbar-gutter: stable;
   }
 
@@ -97,14 +86,23 @@
   }
 }
 
-/* Titles: Inter at 575, tight. */
+/* Titles: Inter at 575, tight tracking. */
 @utility display {
   font-weight: 575;
   letter-spacing: -0.025em;
   color: var(--fg);
 }
 
-/* Inline text link: font-metric underline that darkens on hover. */
+/* Section eyebrow / micro heading. */
+@utility label {
+  font-size: 0.75rem;
+  font-weight: 550;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Inline text link: subtle underline that darkens on hover. */
 @utility link {
   color: var(--fg);
   text-decoration-line: underline;
@@ -118,74 +116,13 @@
   }
 }
 
-/*
- * The grid every page shares: a narrow column for labels (section names, dates,
- * contents) and a wide one for content. The label stays in view while its
- * content scrolls. Narrow screens stack the two.
- */
-@utility split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
-
-  @media (min-width: 64rem) {
-    grid-template-columns: 13rem minmax(0, 1fr);
-    gap: 3rem;
-
-    & > :first-child {
-      position: sticky;
-      top: 2rem;
-      align-self: start;
-    }
-  }
-}
-
-/* A row that scrolls sideways instead of wrapping, with no visible scrollbar. */
+/* A row that scrolls sideways without showing a scrollbar. */
 @utility scroll-row {
   overflow-x: auto;
   scrollbar-width: none;
 
   &::-webkit-scrollbar {
     display: none;
-  }
-}
-
-/*
- * Projects directory. Wide screens: a sticky category sidebar beside the list,
- * on the same columns as .split. Narrow screens: the categories become one
- * swipeable row above the list.
- */
-.directory {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.75rem;
-
-  @media (min-width: 64rem) {
-    grid-template-columns: 13rem minmax(0, 1fr);
-    gap: 3rem;
-  }
-}
-
-.directory-nav {
-  display: flex;
-  gap: 0.25rem;
-  margin-inline: -1.25rem;
-  padding-inline: 1.25rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-
-  @media (min-width: 64rem) {
-    flex-direction: column;
-    position: sticky;
-    top: 2rem;
-    align-self: start;
-    margin-inline: 0;
-    padding-inline: 0;
-    overflow: visible;
   }
 }
 
@@ -197,7 +134,7 @@
   background: var(--surface);
   box-shadow: var(--shadow-hairline-inset);
   border-radius: 6px;
-  padding: 2px 4px;
+  padding: 2px 5px;
 }
 
 /* Input shell: soft surface and hairline; a clear ring while focused. */
@@ -208,46 +145,63 @@
 
   &:focus-within {
     box-shadow:
-      inset 0 0 0 1px color-mix(in oklab, var(--accent) 60%, transparent),
-      0 0 0 4px color-mix(in oklab, var(--accent) 16%, transparent);
+      inset 0 0 0 1px color-mix(in oklab, var(--accent) 55%, transparent),
+      0 0 0 3px color-mix(in oklab, var(--accent) 12%, transparent);
   }
 }
 
-/* The one filled action on a page: a solid pill in the text color. */
+/* The one filled action: a crisp monochrome pill. */
 @utility button-accent {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 2.25rem;
-  padding-inline: 1rem;
+  height: 2rem;
+  padding-inline: 0.875rem;
   border-radius: 999px;
   background: var(--fg);
   color: var(--bg);
-  font-weight: 575;
-  transition: scale 160ms ease-out;
+  font-weight: 550;
+  transition:
+    opacity 150ms ease-out,
+    scale 160ms ease-out;
+
+  &:hover {
+    opacity: 0.88;
+  }
 
   &:active {
     scale: 0.96;
   }
 }
 
-/* My drawing, filled with the text color so it's right in both themes. */
+/* Character drawing, filled with foreground so it adapts to light and dark mode. */
 .drawing {
   aspect-ratio: 1000 / 1080;
   background: var(--fg);
   mask: url("/character.svg") center / contain no-repeat;
 }
 
-/* Long-form body. Gray text, bright emphasis, tight semibold headings. */
+/* Quiet live indicator for active work. */
+.status-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 999px;
+  background: var(--status);
+  flex-shrink: 0;
+}
+
+/* Long-form body. Gray text, crisp emphasis, tight headings. */
 .post {
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
+  font-size: 1rem;
+  line-height: 1.65;
+  letter-spacing: -0.008em;
   color: var(--text);
   overflow-wrap: break-word;
 
   & > * + * {
-    margin-top: 1.25em;
+    margin-top: 1.15em;
   }
 
   & h1,
@@ -262,30 +216,30 @@
   }
 
   & h1 {
-    font-size: 1.75rem;
-    margin-top: 2em;
+    font-size: 1.5rem;
+    margin-top: 1.85em;
   }
 
   & h2 {
-    font-size: 1.5rem;
-    margin-top: 2em;
+    font-size: 1.25rem;
+    margin-top: 1.85em;
   }
 
   & h3 {
-    font-size: 1.1875rem;
-    margin-top: 1.75em;
+    font-size: 1.0625rem;
+    margin-top: 1.5em;
   }
 
   & h4 {
     color: var(--fg);
     font-weight: 575;
-    margin-top: 1.75em;
+    margin-top: 1.5em;
   }
 
   & h2 + *,
   & h3 + *,
   & h4 + * {
-    margin-top: 0.6em;
+    margin-top: 0.55em;
   }
 
   & a {
@@ -326,31 +280,30 @@
   }
 
   & li + li {
-    margin-top: 0.4em;
+    margin-top: 0.35em;
   }
 
   & li::marker {
-    color: var(--accent);
+    color: var(--muted);
   }
 
   & blockquote {
-    border-left: 2px solid var(--accent);
+    border-left: 2px solid var(--fg);
     padding-left: 1em;
     color: var(--fg);
   }
 
   & hr {
     border-color: var(--line);
-    margin: 3em 0;
+    margin: 2.5em 0;
   }
 
   & img {
-    border-radius: 12px;
+    border-radius: 10px;
     outline: 1px solid var(--image-outline);
     outline-offset: -1px;
   }
 
-  /* Fills the text column; on a phone a wide table scrolls sideways instead. */
   & table {
     width: 100%;
     font-size: 0.875rem;
@@ -370,7 +323,6 @@
     text-align: left;
     vertical-align: top;
 
-    /* Phones: readable columns that scroll, not words stacked one per line. */
     @media (max-width: 39.99rem) {
       min-width: 8rem;
     }
@@ -385,13 +337,11 @@
     @apply code-inline;
   }
 
-  /* Code: one quiet panel on the column edges. A filename, when there is one,
-     gets a slim header; otherwise the copy button floats in on hover. */
   & .code-figure {
-    margin-block: 1.75em;
+    margin-block: 1.5em;
     background: var(--surface);
     box-shadow: var(--shadow-hairline-inset);
-    border-radius: 12px;
+    border-radius: 10px;
     overflow: hidden;
   }
 
@@ -399,7 +349,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    height: 2.375rem;
+    height: 2.25rem;
     padding-inline: 0.875rem 0.375rem;
     border-bottom: 1px solid var(--hairline);
     font-family: var(--font-mono);
@@ -437,7 +387,7 @@
   & pre {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
-    line-height: 1.7;
+    line-height: 1.65;
     letter-spacing: 0;
     tab-size: 2;
     padding: 0.875rem 1rem;
@@ -459,21 +409,19 @@
   }
 }
 
-/* Text keeps to a readable measure; code, tables and images use the full column. */
 .post > :is(p, ul, ol, h1, h2, h3, h4, blockquote):not(:has(> img:only-child)) {
-  max-width: 43rem;
+  max-width: 44rem;
 }
 
-/* <Callout> in MDX: a quiet aside with an accent edge. */
 .post .callout {
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface);
   box-shadow: var(--shadow-hairline-inset);
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--fg);
   padding: 0.875rem 1rem;
 
   & > * + * {
-    margin-top: 0.75em;
+    margin-top: 0.65em;
   }
 }
 
@@ -482,15 +430,14 @@
   font-weight: 575;
 }
 
-/* Safis figures (@safis/react) in my palette and type. The canvas reads these
-   as plain colors, so each theme gets literal values, not light-dark(). */
+/* Safis figures (@safis/react) in palette and type. */
 .post .safis {
   --bg: #ffffff;
-  --ink: #0a0a0b;
-  --muted: #64686f;
-  --faint: #c4c8cf;
+  --ink: #09090b;
+  --muted: #646870;
+  --faint: #c5c8d0;
   --grid: #f0f1f3;
-  --rule: #e4e6ea;
+  --rule: #e6e7eb;
   --brass: #b5502f;
   --font-text: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-text);
@@ -502,10 +449,10 @@
   :root:not([data-theme="light"]) .post .safis {
     --bg: #000000;
     --ink: #fafafa;
-    --muted: #8b8f97;
-    --faint: #3a3d43;
+    --muted: #8a8e98;
+    --faint: #3a3d45;
     --grid: #121315;
-    --rule: #1e1f22;
+    --rule: #1d1e22;
     --brass: #d97757;
   }
 }
@@ -513,15 +460,14 @@
 :root[data-theme="dark"] .post .safis {
   --bg: #000000;
   --ink: #fafafa;
-  --muted: #8b8f97;
-  --faint: #3a3d43;
+  --muted: #8a8e98;
+  --faint: #3a3d45;
   --grid: #121315;
-  --rule: #1e1f22;
+  --rule: #1d1e22;
   --brass: #d97757;
 }
 
-/* Safis prose controls (<Scrub>, <SetLink>, <Term>) live in my own prose,
-   outside any .safis element, so they get the same look here. */
+/* Safis prose controls (<Scrub>, <SetLink>, <Term>). */
 .post {
   --c-red: light-dark(#d22d2d, #f47272);
   --c-green: light-dark(#18793e, #4fd185);
@@ -608,11 +554,7 @@
   margin-inline: calc(50% - var(--full) / 2);
 }
 
-/*
- * Gallery: an edge-to-edge masonry with no gaps or corners. Each photo shows a
- * blurred 32px copy first, then fades in sharp. Photos rest in grayscale;
- * hovering one brings its color back with a slow zoom while the rest dim.
- */
+/* Gallery masonry */
 .gallery {
   columns: 2;
   column-gap: 0;
@@ -698,11 +640,7 @@
   }
 }
 
-/* Gallery viewer: native <dialog>, dark glass backdrop, a short fade-and-scale in. */
-/*
- * Say hi popover. Grows out of the button's corner; closing is a quick fade
- * and lift. Visibility flips after the fade so it stays out of the tab order.
- */
+/* Say hi popover */
 .say-hi {
   transform-origin: top right;
   box-shadow:
@@ -741,7 +679,6 @@
   }
 }
 
-/* Say hi's sent note rises in. */
 .say-hi-in {
   transition:
     opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
@@ -757,6 +694,7 @@
   }
 }
 
+/* Gallery viewer */
 .lightbox {
   margin: auto;
   max-width: none;

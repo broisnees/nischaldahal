@@ -91,6 +91,12 @@ export const Route = createRootRoute({
         title: "Nischal Dahal (JSON Feed)",
         href: `${SITE_URL}/feed.json`,
       },
+      {
+        rel: "alternate",
+        type: "text/plain",
+        title: "Nischal Dahal (llms.txt)",
+        href: `${SITE_URL}/llms.txt`,
+      },
     ],
     scripts: [
       {
@@ -107,7 +113,7 @@ export const Route = createRootRoute({
   errorComponent: ({ error }) => (
     <Message title="Something broke." body="Try again in a moment.">
       {import.meta.env.DEV && (
-        <pre className="mt-8 overflow-x-auto rounded-lg bg-surface p-4 font-mono text-xs">
+        <pre className="mt-6 overflow-x-auto rounded-lg bg-surface p-4 font-mono text-xs">
           {error instanceof Error ? error.stack : String(error)}
         </pre>
       )}
@@ -116,13 +122,12 @@ export const Route = createRootRoute({
 });
 
 const NAV = [
-  { to: "/writing", label: "Writing" },
   { to: "/projects", label: "Projects" },
+  { to: "/writing", label: "Writing" },
   { to: "/ask", label: "Ask" },
   { to: "/links", label: "Links" },
 ] as const;
 
-/** Everything a visitor might look for, at the end of every page. */
 const FOOTER = [
   ...NAV,
   { to: "/gallery", label: "Gallery" },
@@ -135,7 +140,6 @@ const FOOTER = [
 
 /** The full HTML document. Header and main wrap every page, 404s included. */
 function RootDocument({ children }: { children: ReactNode }) {
-  // Undefined when the root itself errored; fall back to following the OS.
   const theme = Route.useLoaderData()?.theme ?? "system";
   useOutboundTags();
 
@@ -150,37 +154,35 @@ function RootDocument({ children }: { children: ReactNode }) {
       </head>
       {/* Extensions (e.g. "vsc-initialized") write to <body>; ignore that in hydration. */}
       <body
-        className="min-h-dvh font-sans text-base/[1.6] antialiased"
+        className="min-h-dvh font-sans text-[0.9375rem]/[1.6] antialiased"
         suppressHydrationWarning
       >
         <Analytics>
-          <div className="mx-auto max-w-[70rem] px-5 pt-6 pb-10 sm:px-8 sm:pt-8">
+          <div className="mx-auto max-w-[50rem] px-5 pt-5 pb-12 sm:px-8 sm:pt-7">
             <a
               href="#main"
               className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-bg focus:px-3 focus:py-2"
             >
               Skip to content
             </a>
-            <header className="flex flex-wrap items-center gap-x-5 gap-y-2 lg:gap-x-12">
+            <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line pb-4">
               <Link
                 to="/"
-                className="mr-auto font-[575] tracking-[-0.02em] text-fg lg:mr-0 lg:w-52"
+                className="mr-auto text-[0.9375rem] font-[600] tracking-[-0.02em] text-fg sm:mr-4"
               >
                 Nischal Dahal
               </Link>
-              {/* Link padding hangs outside the column so the words sit on its edges. */}
               <nav
                 aria-label="Main"
-                className="order-last -mx-2 flex w-full text-[0.9375rem] text-muted sm:order-none sm:w-auto lg:mr-auto"
+                className="order-last -mx-2 flex w-full items-center gap-0.5 text-sm text-muted sm:order-none sm:mr-auto sm:w-auto"
               >
                 {NAV.map((item) => (
                   <Link
                     key={item.to}
                     to={item.to}
-                    className="relative rounded-md px-2 py-1 transition-[color] duration-150 ease-out hover:text-fg"
+                    className="rounded-md px-2 py-1 transition-[color,background-color] duration-150 ease-out hover:bg-surface hover:text-fg"
                     activeProps={{
-                      className:
-                        "text-fg after:absolute after:-bottom-0.5 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-accent",
+                      className: "bg-surface text-fg font-[550]",
                     }}
                   >
                     {item.label}
@@ -195,45 +197,47 @@ function RootDocument({ children }: { children: ReactNode }) {
                   aria-label="GitHub"
                   className="grid size-8 place-items-center rounded-full text-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-surface-hover hover:text-fg active:scale-[0.96]"
                 >
-                  <Icon icon={GitHubMark} size={17} />
+                  <Icon icon={GitHubMark} size={16} />
                 </a>
                 <SayHi />
               </div>
             </header>
-            <main id="main" className="mt-12 sm:mt-20">
+
+            <main id="main" className="mt-7 sm:mt-9">
               {children}
             </main>
-            <footer className="split mt-28 border-t border-line pt-6">
-              <span className={`text-muted ${metaClass}`}>
-                Kathmandu <KathmanduTime />
-              </span>
-              <div className="flex flex-wrap items-start justify-between gap-6">
-                <nav
-                  aria-label="Footer"
-                  className="-mx-2 flex flex-wrap text-sm text-muted"
-                >
-                  {FOOTER.map((item) =>
-                    "to" in item ? (
-                      <Link
-                        key={item.label}
-                        to={item.to}
-                        className="rounded-md px-2 py-1 transition-[color] duration-150 ease-out hover:text-fg"
-                      >
-                        {item.label}
-                      </Link>
-                    ) : (
-                      <a
-                        key={item.label}
-                        href={item.href}
-                        className="rounded-md px-2 py-1 transition-[color] duration-150 ease-out hover:text-fg"
-                      >
-                        {item.label}
-                      </a>
-                    ),
-                  )}
-                </nav>
+
+            <footer className="mt-16 border-t border-line pt-6 sm:mt-20">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <span className={`text-muted ${metaClass}`}>
+                  Kathmandu · <KathmanduTime />
+                </span>
                 <ThemeSwitch theme={theme} />
               </div>
+              <nav
+                aria-label="Footer"
+                className="-mx-2 mt-3 flex flex-wrap gap-y-0.5 text-[0.8125rem] text-muted"
+              >
+                {FOOTER.map((item) =>
+                  "to" in item ? (
+                    <Link
+                      key={item.label}
+                      to={item.to}
+                      className="rounded-md px-2 py-1 transition-[color] duration-150 ease-out hover:text-fg"
+                    >
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      className="rounded-md px-2 py-1 transition-[color] duration-150 ease-out hover:text-fg"
+                    >
+                      {item.label}
+                    </a>
+                  ),
+                )}
+              </nav>
             </footer>
           </div>
         </Analytics>
