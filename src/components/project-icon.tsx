@@ -53,6 +53,7 @@ const LOGOS: Record<string, string> = {
   ewiz: "/project-icons/ewiz.png",
   discerns: "/project-icons/discerns.svg",
   safis: "/project-icons/safis.svg",
+  kleos: "/project-icons/kleos.svg",
   // No official icon yet: a mark of the moon Phobos orbiting Mars.
   phobos: "/project-icons/phobos.svg",
   // My own mark: a root prompt (#), which is what sudo gets you.

@@ -26,6 +26,7 @@ export const DEFAULT_KEYWORDS = [
   "smooly",
   "eWiz",
   "safis",
+  "kleos",
   "TypeScript",
   "Rust",
   "React",

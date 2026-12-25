@@ -422,6 +422,15 @@ export const PROJECTS: Item[] = [
 
   // Agent skills
   {
+    name: "kleos",
+    href: gh("kleos"),
+    description:
+      "Agent skill for SEO, GEO, AEO, and ads that gets websites found on Google and AI answers.",
+    tag: "SEO & GEO",
+    category: "skills",
+    install: "npx skills add broisnees/kleos -g",
+  },
+  {
     name: "safis.fyi",
     slug: "safis",
     href: "https://safis.fyi",
