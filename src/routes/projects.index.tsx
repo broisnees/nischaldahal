@@ -44,9 +44,8 @@ export const Route = createFileRoute("/projects/")({
         description: category
           ? `${category.blurb} ${names}${items.length > 6 ? " and more" : ""}.`
           : "Apps, developer tools, MCP servers, agent skills, and open-source npm packages by Nischal Dahal: Stroke, A1Edit, pentine, Purnima, smooly, eWiz, safis, and more.",
-        path: "/projects",
+        path,
         markdown: !category,
-        noindex: Boolean(category),
       }),
       scripts: [
         jsonLd(
@@ -139,6 +138,13 @@ function Projects() {
                 {items.length}
               </span>
             </h2>
+            {activeFilter && (
+              <p className="mb-4 max-w-[38rem] text-xs/[1.6] text-muted">
+                {category.blurb} Browse open-source releases, source
+                repositories, and install guides built by Nischal Dahal, or
+                switch back to all projects above.
+              </p>
+            )}
             <ProjectGrid items={items} stars={stars} />
           </section>
         ))}

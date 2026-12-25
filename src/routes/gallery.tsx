@@ -40,10 +40,11 @@ function Gallery() {
         }
       />
       <p className="mb-6 max-w-[38rem] text-xs/[1.6] text-muted">
-        Photographs from Kathmandu, travel, and everyday moments captured
-        between 2023 and 2025, streamed from my public Google Photos album.
-        Select any photograph to inspect it at full resolution or browse the
-        collection directly on Google Photos.
+        Photographs from Kathmandu, mountain trips, travel, and everyday moments
+        captured between 2023 and 2025, streamed directly from my public Google
+        Photos album. Select any photograph below to inspect it at full
+        resolution in the viewer, or open the full album directly on Google
+        Photos.
       </p>
       {/* The grid spans the whole viewport, edge to edge. */}
       <div className="full-bleed">
