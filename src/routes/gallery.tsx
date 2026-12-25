@@ -31,16 +31,20 @@ function Gallery() {
         title="Gallery"
         description={
           <>
-            Photographs from Kathmandu, travel, and everyday moments shot
-            between 2023 and 2025, streamed from my public Google Photos album.
-            Click any frame to inspect it full-size, or{" "}
+            Photos from my album.{" "}
             <a href={ALBUM_URL} className="link">
-              open the album directly in Google Photos
+              Open it in Google Photos
             </a>
             .
           </>
         }
       />
+      <p className="mb-6 max-w-[38rem] text-xs/[1.6] text-muted">
+        Photographs from Kathmandu, travel, and everyday moments captured
+        between 2023 and 2025, streamed from my public Google Photos album.
+        Select any photograph to inspect it at full resolution or browse the
+        collection directly on Google Photos.
+      </p>
       {/* The grid spans the whole viewport, edge to edge. */}
       <div className="full-bleed">
         <Await promise={photos} fallback={<Placeholder />}>

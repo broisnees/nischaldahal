@@ -44,16 +44,9 @@ export const Route = createFileRoute("/projects/")({
         description: category
           ? `${category.blurb} ${names}${items.length > 6 ? " and more" : ""}.`
           : "Apps, developer tools, MCP servers, agent skills, and open-source npm packages by Nischal Dahal: Stroke, A1Edit, pentine, Purnima, smooly, eWiz, safis, and more.",
-        keywords: [
-          "Nischal Dahal projects",
-          "open source contributor",
-          "AI engineer projects",
-          "MCP servers",
-          "developer tools",
-          ...items.slice(0, 12).map((p) => p.name),
-        ],
-        path,
+        path: "/projects",
         markdown: !category,
+        noindex: Boolean(category),
       }),
       scripts: [
         jsonLd(
