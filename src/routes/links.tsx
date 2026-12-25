@@ -44,10 +44,25 @@ const ICONS: Record<string, IconSvgElement> = {
   RSS: RssIcon,
 };
 
+const DESCRIPTIONS: Record<string, string> = {
+  GitHub: "Open-source apps, developer tools, MCP servers, and agent skills.",
+  X: "Product updates, build logs, and short notes.",
+  Instagram: "Photos and travel moments.",
+  npm: "Published TypeScript libraries and CLI packages.",
+  "Dart pub": "Published Dart and Flutter packages.",
+  Gists: "Quick scripts, configs, and snippets.",
+  Sponsor: "Support open-source desktop apps and tools on buymemomo.com.",
+  Gallery: "Photographs from Kathmandu and travels (2023 to 2025).",
+  RSS: "Subscribe to new technical writing in any feed reader.",
+};
+
 function Links() {
   return (
     <>
-      <PageHeader title="Links" description="Where to find me elsewhere." />
+      <PageHeader
+        title="Links"
+        description="Verified profiles, package registries, and feeds for Nischal Dahal (@broisnees)."
+      />
       <ul className={indexClass}>
         {PROFILES.map((p) => {
           const external = p.href.startsWith("http");
@@ -62,13 +77,20 @@ function Links() {
                 <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-surface text-fg shadow-hairline-inset">
                   <Icon icon={ICONS[p.name] ?? ArrowUpRight01Icon} size={16} />
                 </span>
-                <span className="min-w-0 flex-1 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
-                  <span className={`${nameClass} block text-[0.9375rem]`}>
-                    {p.name}
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline justify-between gap-4">
+                    <span className={`${nameClass} block text-sm`}>
+                      {p.name}
+                    </span>
+                    <span className="block truncate font-mono text-xs text-muted">
+                      {p.handle}
+                    </span>
                   </span>
-                  <span className="block truncate font-mono text-xs text-muted">
-                    {p.handle}
-                  </span>
+                  {DESCRIPTIONS[p.name] && (
+                    <span className="mt-0.5 block text-xs text-muted">
+                      {DESCRIPTIONS[p.name]}
+                    </span>
+                  )}
                 </span>
               </a>
             </li>

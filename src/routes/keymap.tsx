@@ -62,11 +62,18 @@ function Keymap() {
         />
       </div>
 
-      <p className="mt-8 max-w-[38rem] text-sm text-pretty text-muted">
-        Red keys are held to reach a layer, and blue boxes are combos. Both
-        space bars together reach System, and the apostrophe key locks any hold
-        layer.
-      </p>
+      <div className="mt-8 max-w-[38rem] space-y-2 text-sm text-pretty text-muted">
+        <p>
+          Red keys are held to reach a layer, and blue boxes are combos. Both
+          space bars together reach System, and the apostrophe key locks any
+          hold layer.
+        </p>
+        <p>
+          Six active layers cover Base typing, Nav arrows and editing, Symbols
+          for programming, Digits numpad, System controls, and Tmux window
+          switching on a 40% board.
+        </p>
+      </div>
     </article>
   );
 }

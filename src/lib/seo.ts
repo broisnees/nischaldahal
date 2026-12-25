@@ -57,6 +57,17 @@ type Seo = {
   noindex?: boolean;
 };
 
+/** Fit a page title cleanly inside Google's ~60 character display budget. */
+function buildTitle(title?: string) {
+  if (!title) return `${NAME} | AI Engineer & System Architect`;
+  const withName = `${title} | ${NAME}`;
+  if (withName.length <= 60) return withName;
+  const withHandle = `${title} | ${HANDLE}`;
+  if (withHandle.length <= 60) return withHandle;
+  if (title.length <= 60) return title;
+  return `${title.slice(0, 57).replace(/\s+\S*$/, "")}...`;
+}
+
 /** Meta tags and canonical link for a route's `head()`. */
 export function seo({
   title,
@@ -65,25 +76,20 @@ export function seo({
   type = "website",
   publishedTime,
   modifiedTime,
-  keywords,
   markdown = false,
   image = DEFAULT_IMAGE,
   imageAlt,
   noindex = false,
 }: Seo) {
-  const fullTitle = title
-    ? `${title} | ${NAME}`
-    : `${NAME} | AI Engineer, System Architect & Product Engineer`;
+  const fullTitle = buildTitle(title);
   const url = absolute(path);
   const imageUrl = absolute(image);
   const alt = imageAlt ?? title ?? NAME;
-  const keywordList = keywords?.length ? keywords : DEFAULT_KEYWORDS;
 
   return {
     meta: [
       { title: fullTitle },
       { name: "description", content: description },
-      { name: "keywords", content: keywordList.join(", ") },
       { name: "author", content: NAME },
       {
         name: "robots",
@@ -143,7 +149,7 @@ export function jsonLd(...nodes: Record<string, unknown>[]) {
     children: JSON.stringify({
       "@context": "https://schema.org",
       "@graph": nodes,
-    }),
+    }).replace(/</g, "\\u003c"),
   };
 }
 

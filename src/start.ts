@@ -2,12 +2,16 @@ import { createMiddleware, createStart } from "@tanstack/react-start";
 import { redirectFor } from "~/lib/redirects";
 import { SITE_URL } from "~/lib/seo";
 
-/** One canonical host: www.nischal-dahal.com.np 301s to the bare domain. */
+/** One canonical origin: http:// and www. 301 to https://nischal-dahal.com.np in one hop. */
 const canonicalHost = createMiddleware().server(({ request, next }) => {
-  const host = request.headers.get("host") ?? new URL(request.url).host;
-  if (host.startsWith("www.")) {
-    const url = new URL(request.url);
-    url.host = host.slice(4);
+  const url = new URL(request.url);
+  const host = request.headers.get("host") ?? url.host;
+  const isProd =
+    host === "nischal-dahal.com.np" || host === "www.nischal-dahal.com.np";
+  const proto =
+    request.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "");
+  if (isProd && (host.startsWith("www.") || proto === "http")) {
+    url.host = "nischal-dahal.com.np";
     url.protocol = "https:";
     return Response.redirect(url.toString(), 301);
   }

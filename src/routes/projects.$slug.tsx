@@ -72,21 +72,22 @@ export const Route = createFileRoute("/projects/$slug")({
       project.npm && `https://www.npmjs.com/package/${project.npm}`,
     ].filter((x): x is string => Boolean(x));
 
-    const keywords = [
-      project.name,
-      ...alternateName,
-      categoryTitle(project.category),
-      ...(project.platforms ?? []),
-      "Nischal Dahal",
-      "broisnees",
-      "open source",
-    ];
+    const offerPrice: Record<string, { price: string; name?: string }> = {
+      stroke: { price: "9.99", name: "One-time license (2 devices)" },
+      ewiz: { price: "2.99", name: "One-time license after 30-day free trial" },
+      a1edit: { price: "0", name: "Free and open source" },
+      pentine: { price: "0", name: "Free and open source" },
+      purnima: { price: "0", name: "Free" },
+      smooly: { price: "0", name: "Free and open source" },
+      kleos: { price: "0", name: "Free and open source (MIT)" },
+      safis: { price: "0", name: "Free and open source" },
+    };
+    const offer = offerPrice[project.slug];
 
     return {
       ...seo({
         title: project.metaTitle,
         description: project.metaDescription,
-        keywords,
         path: `/projects/${project.slug}`,
         type: project.hasWriteup ? "article" : "website",
         publishedTime: project.published,
@@ -111,7 +112,6 @@ export const Route = createFileRoute("/projects/$slug")({
                   : {}),
                 ...(logo ? { image: absolute(logo) } : {}),
                 sameAs: links,
-                keywords: keywords.join(", "),
                 ...(project.published
                   ? {
                       datePublished: project.published,
@@ -137,8 +137,19 @@ export const Route = createFileRoute("/projects/$slug")({
                   : {}),
                 ...(logo ? { image: absolute(logo) } : {}),
                 ...(project.install ? { installUrl: page } : {}),
+                ...(offer
+                  ? {
+                      offers: {
+                        "@type": "Offer",
+                        price: offer.price,
+                        priceCurrency: "USD",
+                        availability: "https://schema.org/InStock",
+                        url: project.href,
+                        ...(offer.name ? { name: offer.name } : {}),
+                      },
+                    }
+                  : {}),
                 sameAs: links,
-                keywords: keywords.join(", "),
                 ...(project.published
                   ? {
                       datePublished: project.published,

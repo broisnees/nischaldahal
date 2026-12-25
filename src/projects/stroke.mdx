@@ -1,26 +1,28 @@
 ---
-title: "Stroke: Native Desktop Database Client with Built-in MCP"
+title: "Stroke: Desktop Database Client & MCP"
 published: 2026-10-29
-updated: 2026-12-24
-description: Stroke (stroke.click) is a fast native desktop database client for macOS, Windows, and Linux supporting PostgreSQL, MySQL, SQLite, DuckDB, ClickHouse, and Cloudflare D1, with a built-in MCP server for AI agents.
+updated: 2026-12-25
+description: Stroke (stroke.click) is a native desktop database client for macOS, Windows, and Linux supporting 10+ SQL engines, a 1M-row canvas grid, and a built-in MCP server for $9.99 once.
 ---
 
-Stroke is a native desktop database client for macOS, Windows, and Linux. It lets you query, browse, and edit every database in one fast app, and exposes the same connection to AI coding agents through a built-in MCP server.
+Stroke is a native desktop database client for macOS, Windows, and Linux built by Nischal Dahal. It queries, browses, and edits 10 database engines in one local app and exposes the same live schema to AI coding agents via a built-in Model Context Protocol (MCP) server.
 
 Visit [stroke.click](https://stroke.click) to download.
 
-## Supported databases and providers
-
-Connect to **PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, SQL Server, ClickHouse, CockroachDB, Turso / LibSQL, and Cloudflare D1** (Redis in beta).
-
-Sign in with **Neon, Supabase, Prisma Postgres, PlanetScale, TiDB Cloud, Turso, Railway, Nile, Upstash, PostHog, or Cloudflare D1** to open databases in one click, or paste any connection string. Connections run locally from your machine and credentials stay on your device.
+| Spec | Details |
+|---|---|
+| Platforms | macOS (Apple silicon & Intel), Windows, Linux |
+| Engines | PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, SQL Server, ClickHouse, CockroachDB, Turso / LibSQL, Cloudflare D1 (Redis beta) |
+| Cloud sign-in | Neon, Supabase, Prisma Postgres, PlanetScale, TiDB Cloud, Turso, Railway, Nile, Upstash, PostHog, Cloudflare D1 |
+| Built-in MCP | Local endpoint at `http://127.0.0.1:4319/mcp` |
+| Pricing | $9.99 one-time license (2 devices, free updates, free trial without account) |
 
 ## Key features
 
-- **Fast data grid:** Smoothly scrolls a million rows with typed headers, sorting, filtering, inline editing, and staged apply/reset.
-- **SQL console & views:** Schema-aware autocomplete, query timing, and six instant views (table, JSON, text, chart, ERD, and map).
+- **1,000,000-row canvas grid:** Typed column headers, sorting, filtering, inline editing, and staged apply/reset with zero lag.
+- **SQL console & 6 result views:** Schema-aware autocomplete, query execution timing, and instant switches between table, JSON, text, chart, ERD, and map.
 - **Schema diagrams:** Generate ER diagrams, Mermaid markdown, foreign-key trees, data dictionaries, and DDL.
-- **Built-in MCP & AI chat:** Connect Claude, Cursor, or any MCP client to `http://127.0.0.1:4319/mcp` so agents share your live schema.
+- **Built-in MCP & AI chat:** Connect Claude, Cursor, or any MCP client to `http://127.0.0.1:4319/mcp` so agents share the exact schema on screen.
 
 ```json
 {
@@ -42,7 +44,3 @@ brew install --cask stroke-app/tap/stroke
 scoop bucket add stroke https://github.com/stroke-app/stroke
 scoop install stroke
 ```
-
-## Pricing
-
-$9.99 one-time license for up to two devices with free updates. Try every feature free with no account or card required.

@@ -1,12 +1,20 @@
 ---
-title: "kleos: Agent Skill for SEO, GEO, AEO, and Search Ads"
+title: "kleos: SEO, GEO & AEO Agent Skill"
 published: 2026-12-25
-description: kleos (broisnees/kleos) is an open-source agent skill for Claude Code, Codex, and other AI coding agents that audits websites, fixes SEO/GEO/AEO blockers, and measures visibility in Google, ChatGPT, Claude, Gemini, and Perplexity.
+description: kleos (broisnees/kleos) is an MIT-licensed agent skill for Claude Code, Codex, and AI coding agents that audits websites, fixes SEO/GEO/AEO blockers, and measures visibility in Google, ChatGPT, Claude, Gemini, and Perplexity.
 ---
 
-kleos is an open-source agent skill that helps get websites found on Google and cited in AI answers. It audits your site, fixes technical and content blockers across SEO, GEO, AEO, and search ads, and measures whether ChatGPT, Claude, Gemini, and Perplexity mention your brand.
+kleos is a free, open-source agent skill that helps websites rank on Google and get cited in AI answers. It audits live sites and codebases, fixes technical and content blockers across SEO, GEO, AEO, and search ads, and measures brand mentions across ChatGPT, Claude, Gemini, and Perplexity.
 
 Source: [broisnees/kleos](https://github.com/broisnees/kleos)
+
+| Spec | Details |
+|---|---|
+| Install | `npx skills add broisnees/kleos -g` |
+| Scope | SEO, GEO, AEO, Google Ads, and AI answer visibility measurement |
+| Bundled scripts | 7 zero-dependency Python 3.9+ scripts (`audit`, `compare`, `speed`, `ask`, `visibility`, `ads`, `bot_logs`) |
+| Compatibility | Claude Code, Codex, Antigravity, Cursor, and any Agent Skills tool |
+| License | MIT (free and open source) |
 
 ## Install
 
@@ -20,23 +28,10 @@ For Claude Code directly without prompts:
 npx skills add broisnees/kleos -g -a claude-code -y
 ```
 
-Drop `-g` to install for the current project only, or update anytime with `npx skills update kleos -g`.
-
-## Usage
-
-Start a session and ask in plain language or run `/kleos`:
-
-- `/kleos audit https://example.com and fix the blockers`
-- `Why doesn't ChatGPT mention my product?`
-- `Write Google ads for my business and check click budget limits`
-
 ## Bundled scripts
 
-Zero-dependency Python 3.9+ scripts in `skills/kleos/scripts/`:
-
-- **`audit.py`** crawls a site, lists SEO/GEO/AEO issues, and outputs fixes.
-- **`compare.py`** highlights topics competing pages cover that yours misses.
-- **`speed.py`** checks real-user Core Web Vitals via Google's free API.
+- **`audit.py`** crawls a live or local site, checks crawler access, SSR rendering, titles, canonicals, schema, and prints fixes.
+- **`compare.py`** compares your page against competing URLs to find missing coverage.
+- **`speed.py`** measures real-user Core Web Vitals via Google PageSpeed Insights.
 - **`ask.py` & `visibility.py`** query OpenAI, Claude, Gemini, and Perplexity and score brand mentions and citations.
-- **`ads.py`** validates Google Ads copy limits and click budgets.
-- **`bot_logs.py`** analyzes access logs to see which AI bots visit and what status codes they receive.
+- **`ads.py` & `bot_logs.py`** validate Google Ads copy/budgets and inspect real AI crawler visits in server logs.

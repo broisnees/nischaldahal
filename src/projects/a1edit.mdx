@@ -1,21 +1,29 @@
 ---
-title: "A1Edit: Free Open-Source Video Editor Like Premiere Pro"
+title: "A1Edit: Open-Source Video Editor"
 published: 2026-12-14
-updated: 2026-12-24
-description: A1Edit (a1edit.app) is a free, open-source, GPU-accelerated video editor for macOS, Windows, and Linux built in C++ and Qt Quick with Premiere Pro workflows, local AI masking, and an MCP server.
+updated: 2026-12-25
+description: A1Edit (a1edit.app) is a free, open-source, GPU-accelerated video editor for macOS, Windows, and Linux in C++ and Qt Quick with Premiere Pro workflows, local AI masking, and an MCP server.
 ---
 
-A1Edit is a free, open-source, GPU-accelerated video editor for macOS, Windows, and Linux. Written from scratch in C++ and Qt Quick, it brings Premiere Pro's familiar timeline, tools, panels, and shortcuts without a subscription.
+A1Edit is a free, open-source, GPU-accelerated video editor for macOS, Windows, and Linux. Written in C++ and Qt Quick, it brings Premiere Pro's familiar timeline, tools, panels, and keyboard shortcuts without a subscription.
 
 Website: [a1edit.app](https://a1edit.app) | Source: [panelab/a1edit](https://github.com/panelab/a1edit)
+
+| Spec | Details |
+|---|---|
+| Platforms | macOS, Windows, Linux |
+| Engine | C++ & Qt Quick; Metal, Vulkan, Direct3D 11, OpenGL compositing |
+| Hardware decode | VideoToolbox (macOS), NVDEC (NVIDIA), VAAPI (Linux), D3D11VA (Windows) |
+| Effects & AI | ~200 video/audio effects, OpenFX, local Object Mask tracking, 4 background-removal models |
+| Automation | Headless CLI (`--json`) and built-in MCP server (`a1edit mcp --attach`) |
+| Price | Free and open source |
 
 ## Key features
 
 - **Familiar editing workflow:** Selection, Ripple, Roll, Razor, Slip, Slide, nests, multi-cam, captions, proxies, and shortcut layouts for Premiere Pro, DaVinci Resolve, Final Cut Pro, and Avid.
-- **GPU-accelerated engine:** Hardware decoding (VideoToolbox, NVDEC, VAAPI, D3D11VA) and GPU compositing (Metal, Vulkan, Direct3D 11, OpenGL) for smooth scrubbing on heavy multi-track timelines.
-- **Color, effects, and audio:** Lumetri-style color wheels, curves, LUTs, scopes, ~200 video and audio effects, keyframes, OpenFX support, and track/clip audio mixing.
-- **Local AI tools:** One-click object masking with frame tracking and background removal running locally on CPU or NVIDIA GPU.
-- **CLI and MCP server:** Script edits headlessly or let AI coding agents control timelines directly.
+- **Multi-track speed:** Tested on 720 clips across 20 tracks at 2.8 ms per scroll step and 7.5 ms per zoom step, with off-screen clips skipped.
+- **Color, effects, and audio:** Lumetri-style color wheels, curves, LUTs, scopes, keyframes, and track/clip audio mixing.
+- **CLI and MCP server:** Script edits headlessly or drive the live timeline from an AI agent.
 
 ```bash
 a1edit new cut.a1edit intro.mp4 main.mp4
@@ -24,8 +32,6 @@ a1edit mcp --attach
 ```
 
 ## Install
-
-macOS and Linux:
 
 ```bash
 curl -fsSL https://a1edit.app/install.sh | sh

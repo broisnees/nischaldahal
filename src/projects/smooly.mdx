@@ -1,24 +1,29 @@
 ---
-title: "smooly: Smooth Scrolling & Mouse Remapping for macOS, Windows, and Linux"
+title: "smooly: Smooth Mouse Scrolling & Gestures"
 published: 2026-12-14
-updated: 2026-12-24
-description: smooly (smooly.pages.dev) is a free, open-source mouse utility for macOS, Windows, and Linux adding momentum scrolling, 65+ button actions, trackpad-style gestures, macros, and per-app profiles to any mouse.
+updated: 2026-12-25
+description: smooly (smooly.pages.dev) is a free, open-source mouse utility for macOS, Windows, and Linux adding 60 to 240 Hz momentum scrolling, 65+ button actions, gestures, macros, and per-app profiles.
 ---
 
-smooly is a free, open-source native utility that brings trackpad-smooth momentum scrolling, button remapping, gestures, and per-app profiles to any mouse on macOS, Windows, and Linux.
+smooly is a free, open-source native tray utility that brings trackpad-smooth momentum scrolling, button remapping, gestures, and per-app profiles to any mouse on macOS, Windows, and Linux.
 
 Website: [smooly.pages.dev](https://smooly.pages.dev) | Source: [panelab/smooly](https://github.com/panelab/smooly)
 
+| Spec | Details |
+|---|---|
+| Platforms | macOS 12+, Windows 10/11, Linux (X11 & Wayland / Hyprland) |
+| Native engines | CGEventTap (macOS), low-level hooks (Windows), evdev + uinput (Linux) |
+| Scrolling | Hybrid physical deceleration curve synced to 60 to 240 Hz displays |
+| Remapping | 65+ actions across Click, Double, Hold, Click + Scroll, Click + Drag, gestures, and macros |
+| Price | Free and open source |
+
 ## Key features
 
-- **Physical momentum scrolling:** Smooth, refresh-rate-paced scrolling (60 to 240 Hz) with natural deceleration that stops instantly on reverse scroll or click.
-- **Button remapping & gestures:** Map middle, side, and tilt buttons across Click, Double, Hold, Click + Scroll, and Click + Drag to 65+ actions, Spaces/Mission Control swipes, and macros.
-- **Per-app and per-mouse profiles:** Custom rules per application or connected mouse, with built-in awareness for CAD apps, Blender, and games.
-- **Lightweight native engine:** Platform-native C++ engines (CGEventTap on macOS, low-level hooks on Windows, evdev/uinput on Linux X11 & Wayland) with one small Qt Quick tray window.
+- **Physical momentum scrolling:** Smooth, refresh-rate-paced scrolling that stops dead on reverse scroll, click, or app switch.
+- **Button remapping & gestures:** Bind middle, side, and tilt buttons to 65+ actions, Spaces/Mission Control swipes, and custom keystroke macros.
+- **Per-app and per-mouse profiles:** Custom rules per application or device, with conflict suggestions for CAD apps, Blender, and games.
 
 ## Install
-
-macOS and Linux:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/panelab/smooly/master/install.sh | sh

@@ -31,9 +31,11 @@ function Gallery() {
         title="Gallery"
         description={
           <>
-            Photos from my album.{" "}
+            Photographs from Kathmandu, travel, and everyday moments shot
+            between 2023 and 2025, streamed from my public Google Photos album.
+            Click any frame to inspect it full-size, or{" "}
             <a href={ALBUM_URL} className="link">
-              Open it in Google Photos
+              open the album directly in Google Photos
             </a>
             .
           </>
